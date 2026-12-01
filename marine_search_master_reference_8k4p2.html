@@ -1,18 +1,18 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#087ea4"><title>MARINE SEARCH｜マスター</title><style>
 :root{--sea:#087ea4;--deep:#12394b;--foam:#effaff;--line:#c9e7f0;--coral:#ee745d}*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4fafc;color:var(--deep)}button,input,select,textarea{font:inherit}button,.btn{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 12px;color:inherit;cursor:pointer;min-height:40px}button.primary{background:var(--sea);color:white;border-color:var(--sea)}button.danger{color:#a53030;border-color:#edc3c3}.top{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid var(--line);padding:10px max(12px,calc((100vw - 1200px)/2));display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top strong{margin-right:auto;font-size:18px}.status{font-size:12px;color:#567}.wrap{max-width:1200px;margin:auto;padding:16px}.tabs{display:flex;gap:6px;overflow:auto;margin:0 0 12px;padding-bottom:4px}.tab{white-space:nowrap}.tab.on{background:var(--sea);color:white}.view{display:none}.view.on{display:block}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px #17546b0a}h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 4px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.muted{font-size:12px;color:#617b87}.card{border:1px solid var(--line);border-radius:15px;margin:9px 0;background:#fff;overflow:hidden}.cardhead{display:flex;gap:9px;align-items:center;padding:9px}.cardhead img{width:58px;height:50px;object-fit:contain;background:var(--foam);border-radius:9px}.cardhead .meta{min-width:0;flex:1}.cardbody{border-top:1px solid var(--line);padding:12px}.pose{display:grid;grid-template-columns:54px minmax(100px,1fr) auto;gap:8px;align-items:center;border:1px solid #e1eef2;border-radius:12px;padding:7px;margin:7px 0}.pose img{width:54px;height:48px;object-fit:contain}.hidden{display:none!important}.check{display:inline-flex;align-items:center;gap:5px;font-size:13px}.preview{width:100%;max-height:75vh;object-fit:contain;background:#eaf6f7;border:1px solid var(--line);touch-action:pan-x pan-y}.fieldcard{display:grid;grid-template-columns:100px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin:7px 0}.fieldcard img{width:100px;height:65px;object-fit:cover;border-radius:8px}.log{padding:10px;border-radius:10px;background:#f5fbfd;white-space:pre-wrap;font-size:13px}.stickyactions{position:sticky;bottom:0;background:#ffffffef;border-top:1px solid var(--line);padding:8px;z-index:3}.sortHandle{cursor:grab;touch-action:pan-y}.targetrow{display:flex;gap:8px;align-items:center;padding:7px;border-bottom:1px solid #e9f2f5}.targetrow img{width:42px;height:42px;object-fit:contain}.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#12394b;color:white;padding:10px 16px;border-radius:20px;z-index:30;display:none}.modal{position:fixed;inset:0;background:#062b3bb5;z-index:40;display:none;place-items:center;padding:12px}.modal.on{display:grid}.modalbox{background:white;border-radius:18px;padding:14px;width:min(920px,100%);max-height:95vh;overflow:auto}#areaCanvas{display:block;margin:8px auto;user-select:none;-webkit-user-select:none;width:100%;height:auto;max-height:none;object-fit:contain;background:#eaf6f7;touch-action:none;border:0}@media(max-width:650px){.wrap{padding:10px}.cardbody{padding:9px}.fieldcard{grid-template-columns:74px 1fr}.fieldcard img{width:74px}.fieldcard .actions{grid-column:1/-1}.cardhead .actions button{padding:6px}.top strong{width:100%}}
-</style></head><body><header class="top"><strong>🌊 MARINE SEARCH マスター</strong><span id="saveState" class="status">起動中</span><button onclick="save()">保存</button><button onclick="backupAll()">全バックアップ</button></header><main class="wrap"><nav class="tabs" id="tabs"></nav>
+.townGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:9px;margin:10px 0}.townGrid label{display:block}.townGrid input:not([type=checkbox]),.townGrid select{max-width:100%}.studio details, #areaModal details{margin:12px 0}.studio button{margin:3px}.townCompare,#cmpRows,.sizepics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.townCompare figure{margin:4px}.townCompare canvas{width:100%;height:auto}.townCompare pre,#genMsg{white-space:pre-wrap;font:inherit}.townCompare pre{font-size:12px}#areaViewport{width:100%;max-height:62vh;overflow:auto;background:#e5eef1}#areaCanvas{max-width:none;margin:0 auto}.sizecard{border:1px solid #b0d7dd;border-radius:10px;padding:9px}.sizecard>label{display:block}.sizecard input[type=number]{width:72px}.sizepics{grid-template-columns:1fr 1fr}.sizepics>div{height:110px;display:grid;place-items:center;overflow:auto;background:#eaf4f5}.sizepics img{max-width:none}#roiModal{z-index:55}#roiSurface{position:relative;width:fit-content;max-width:100%;touch-action:none}#roiImage{display:block;max-width:100%;max-height:58vh}#roiMark{position:absolute;border:2px solid #e05f22;pointer-events:none}#recReview[hidden]{display:none}.modalbox{min-width:0}.studio summary{cursor:pointer;font-weight:650}</style></head><body><header class="top"><strong>🌊 MARINE SEARCH マスター</strong><span id="saveState" class="status">起動中</span><button onclick="save()">保存</button><button onclick="backupAll()">全バックアップ</button></header><main class="wrap"><nav class="tabs" id="tabs"></nav>
 <section class="view on" id="dash"><div class="panel"><h2>ダッシュボード</h2><div id="stats" class="grid"></div><p class="muted">素材はこのブラウザのIndexedDBに保存されます。定期的にバックアップをダウンロードしてください。</p></div><div class="panel"><h2>運用メモ</h2><p>管理画面はPCまたはSafari/ChromeでHTTPS配信して使ってください。iPhoneの「ファイル」からHTMLを直接開く方法では、ブラウザ保存やZIP出力が制限される場合があります。</p></div></section>
-<section class="view" id="characters"><div class="panel"><h2>共通 MARINE ASSETS マスター</h2><p class="muted">共通マスターで使用先を「SEARCH」にしたキャラクター・ポーズ・背景を読み込みます。接続は同じブラウザ・同じHTTPSサイトで両方のマスターを開いてください。別の端末からは共通マスターの公開assets ZIPまたは全バックアップZIPを読み込めます。</p><div class="row"><label>使用先ゲーム <select id="commonGame"><option value="SEARCH">SEARCH</option></select></label><button class="primary" onclick="syncFromAssetsMaster()">共通マスターから同期</button><label class="btn">共通assets ZIPを読み込む<input type="file" accept=".zip,application/zip" hidden onchange="importCommonAssetsZip(this.files[0],this)"></label></div><div id="assetSyncStatus" class="log">未接続。共通マスターからの同期、または公開・バックアップZIPの読み込みができます。</div></div><div class="panel"><div class="row"><h2 style="margin-right:auto">キャラクター・ポーズ</h2><button class="primary" onclick="newChar()">＋ キャラクター追加</button><button onclick="allCards(true)">すべて展開</button><button onclick="allCards(false)">すべて折りたたむ</button></div><div class="grid"><div class="field"><label>検索</label><input id="charSearch" placeholder="名前・タグ・グループ" oninput="renderChars()"></div><div class="field"><label>一時表示順</label><select id="sortChar" onchange="renderChars()"><option value="manual">手動設定順</option><option value="name">名前順</option><option value="new">登録順（新しい順）</option><option value="old">登録順（古い順）</option><option value="poses">ポーズ数順</option></select></div><label class="check"><input id="persistUI" type="checkbox" checked onchange="saveUISetting()"> 操作状態を復元</label></div><div id="charList"></div></div></section>
+<section class="view" id="characters"><div class="panel"><h2>共通 MARINE ASSETS マスター</h2><p class="muted">共通マスターで使用先を「SEARCH」にしたキャラクター・ポーズ・背景を読み込みます。接続は同じブラウザ・同じHTTPSサイトで両方のマスターを開いてください。別の端末からは共通マスターの公開assets ZIPまたは全バックアップZIPを読み込めます。</p><div class="row"><label>使用先ゲーム <select id="commonGame"><option value="SEARCH">SEARCH</option></select></label><button class="primary" onclick="syncFromAssetsMaster()">共通マスターから同期</button><label class="btn">共通assets ZIPを読み込む<input type="file" accept=".zip,application/zip" hidden onchange="importCommonAssetsZip(this.files[0],this)"></label></div><div id="assetSyncStatus" class="log">未接続。共通マスターからの同期、または公開・バックアップZIPの読み込みができます。</div></div><div class="panel"><div class="row"><h2 style="margin-right:auto">キャラクター・ポーズ</h2><button onclick="openCompare()">サイズ比較</button><button class="primary" onclick="newChar()">＋ キャラクター追加</button><button onclick="allCards(true)">すべて展開</button><button onclick="allCards(false)">すべて折りたたむ</button></div><div class="grid"><div class="field"><label>検索</label><input id="charSearch" placeholder="名前・タグ・グループ" oninput="renderChars()"></div><div class="field"><label>一時表示順</label><select id="sortChar" onchange="renderChars()"><option value="manual">手動設定順</option><option value="name">名前順</option><option value="new">登録順（新しい順）</option><option value="old">登録順（古い順）</option><option value="poses">ポーズ数順</option></select></div><label class="check"><input id="persistUI" type="checkbox" checked onchange="saveUISetting()"> 操作状態を復元</label></div><div id="charList"></div></div></section>
 <section class="view" id="fields"><div class="panel"><div class="row"><h2 style="margin-right:auto">背景フィールド</h2><label class="btn">背景を追加<input type="file" accept="image/*" hidden onchange="addFields(this.files)"></label></div><div id="fieldList"></div></div></section>
-<section class="view" id="generator"><div class="panel"><h2>問題生成</h2><div class="grid"><div class="field"><label>問題名</label><input id="pName" value="マリンサーチ"></div><div class="field"><label for="printMessage">問題用紙の案内文</label><input id="printMessage" type="text" maxlength="60" value="このキャラクターを探してね！" oninput="editPrintMessage(this.value)" aria-describedby="printMessageHelp"><small id="printMessageHelp">60文字まで。空欄にすると印刷されません。</small></div><div class="field"><label>背景</label><select id="pField"></select></div><div class="field"><label>配置数</label><input id="pCount" type="number" value="25" min="1" max="300"></div><div class="field"><label>共通サイズ（背景短辺比 %）</label><input id="pSize" type="number" value="8" min="0.5" max="80" step="0.5"></div><div class="field"><label>サイズ変動</label><select id="pVar"><option value="0.2">±20%</option><option value="0">なし</option><option value="0.1">±10%</option><option value="0.3">±30%</option><option value="0.5">±50%</option></select></div><div class="field"><label>重複ルール</label><select id="pDup"><option value="pose">ポーズ違いのみ重複可</option><option value="char">キャラクター重複禁止</option><option value="free">重複自由</option></select></div><div class="field"><label for="overlapNumber">重なり許容率（%）</label><input id="overlapRange" aria-label="重なり許容率" type="range" min="0" max="100" value="15" oninput="overlapNumber.value=this.value" onchange="changeOverlap()"><input id="overlapNumber" type="number" min="0" max="100" value="15" onchange="changeOverlap()"></div><div class="field"><label for="overlapStyle">配置の好み</label><select id="overlapStyle" onchange="changeOverlap()"><option value="spread">空きを優先</option><option value="mixed">重なりも作る</option></select></div><div class="field"><label>探索対象数</label><input id="tCount" type="number" value="3" min="1" max="20"></div><div class="field"><label>乱数シード（空欄で自動）</label><input id="pSeed" placeholder="自動発行"></div><label class="check"><input id="charSizeOn" type="checkbox">キャラ基本サイズを適用</label><label class="check"><input id="poseSizeOn" type="checkbox">ポーズサイズを適用</label><label class="check"><input id="allowRotate" type="checkbox">回転を許可</label><label class="check"><input id="allowFlip" type="checkbox">左右反転を許可</label></div><div class="row" style="margin-top:10px"><button class="primary" onclick="generatePuzzle()">問題を生成</button><button onclick="newSeed()">シードを変える</button><button onclick="fixTargetPoses()">配置を保って正解を確認・修正</button><button onclick="savePuzzle()">問題を保存</button><button onclick="exportPrint()">印刷用PDF（問題・解答）</button></div><p class="muted">各見本と同じポーズは盤面に1体だけ配置します。ほかのポーズには選択した重複ルールを適用します。許容率は2体のうち小さい方の描画面積を基準にします。0%では判定用の透過マスクが重なる候補を除きます。複数のキャラで隠れる面積は合計でも各キャラの80%以内に制限します。</p><div id="genMsg" class="log">背景と使用可能な画像を登録してください。</div></div><div class="panel"><h2>配置の微調整</h2><div class="grid"><div class="field"><label>編集するキャラクター</label><select id="instancePick" onchange="selectInstance(this.value)"></select></div><div class="field"><label>位置 X（%）</label><input id="fineX" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>位置 Y（%）</label><input id="fineY" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>幅（背景短辺比 %）</label><input id="fineSize" type="number" step="0.1" min="0.1" max="100" oninput="applyFineEdit()"></div><div class="field"><label>角度</label><input id="fineAngle" type="number" step="1" min="-180" max="180" oninput="applyFineEdit()"></div></div><div class="row"><button onclick="nudgeSelected(-0.2,0)">← 0.2%</button><button onclick="nudgeSelected(0.2,0)">0.2% →</button><button onclick="nudgeSelected(0,-0.2)">↑ 0.2%</button><button onclick="nudgeSelected(0,0.2)">0.2% ↓</button></div></div><div class="panel"><div class="row"><h2 style="margin-right:auto">プレビュー</h2><button id="editToggle" onclick="toggleEditMode()">配置を手動編集：OFF</button></div><p class="muted">編集ON時はキャラクターをドラッグして位置を調整できます。移動した個体は固定扱いで保存されます。</p><canvas id="board" class="preview"></canvas></div><div class="panel"><h2>探索対象</h2><div id="targetList" class="grid"></div></div></section>
+<section class="view" id="generator"><div class="panel studio"><h2>街の配置アシスト</h2><div class="townGrid"><label>密集度 <select id="densityPreset"><option value="easy">ゆったり · 幼児向け</option><option value="normal">標準 · 小学生向け</option><option value="busy">にぎやか · 街の探索</option><option value="chaos">超密集 · 上級者向け</option></select></label><label>優先するもの <select id="densityAim"><option value="size">識別しやすいサイズ</option><option value="count">キャラクター数</option></select></label></div><div class="row"><button onclick="recommend('areas')">配置エリアのおすすめ</button><button onclick="recommend('norms')">サイズ補正のおすすめ</button><button onclick="recommend('density')">配置数・密集度のおすすめ</button><button onclick="recommend('all')">すべてのおすすめを適用…</button><button onclick="cancelTown()">中止</button><button id="recUndo" onclick="revertTown()">適用前に戻す</button></div><p id="recStatus" role="status">背景を選び、おすすめの試験配置を確認してください。</p><div hidden id="recReview"><div class="townCompare"><figure><figcaption>現在の設定で試験配置</figcaption><canvas id="recBefore"></canvas><pre id="recOldStats"></pre></figure><figure><figcaption>おすすめで試験配置</figcaption><canvas id="recAfter"></canvas><pre id="recNewStats"></pre></figure></div><div id="recOptions" class="townGrid"></div><button onclick="acceptTown()">選んだ項目を適用</button></div><details><summary>手動で調整・ロック</summary><div class="townGrid"><label>キャラ間の正規化 <input type="checkbox" id="autoChar"></label><label>同一キャラのポーズ正規化 <input type="checkbox" id="autoPose"></label><label>エリアの遠近を適用 <input type="checkbox" id="townDepth" checked></label><label>通常の最低可視率 % <input type="number" id="normalVis" value="60" min="0" max="100" step="1"></label><label>正解の最低可視率 % <input type="number" id="targetVis" value="85" min="0" max="100" step="1"></label><label>最小中心間隔（短辺 %） <input type="number" id="townSpacing" value="0" min="0" max="50" step="0.1"></label><label>使用範囲の基準 <select id="townContain"><option value="shape">描画部分全体</option><option value="center">中心位置</option></select></label><label>はみ出し許容 % <input type="number" id="townSpill" value="0" min="0" max="100" step="1"></label><label>回転上限 ° <input type="number" id="townAngle" value="13" min="0" max="180" step="1"></label><label>反転確率 % <input type="number" id="townFlip" value="50" min="0" max="100" step="1"></label><label>グループを限定 <input id="townGroup" placeholder="空欄で全て"></label><label>タグを限定 <input id="townTag" placeholder="空欄で全て"></label></div><h3>おすすめから保護する項目</h3><div id="recLocks" class="townGrid"></div></details><div class="row"><button onclick="if(currentField())openAreaEditor(pField.value)">選択背景の範囲を編集</button><button onclick="openCompare()">サイズ比較</button></div><details><summary>前景レイヤー</summary><label>背景と同じ縦横比の透過画像を登録 <input type="file" accept="image/png,image/webp" onchange="setForeground(this.files[0]);this.value=''"></label><button onclick="if(currentField()&&confirm('前景を外しますか？')){delete currentField().front;touch()}">前景を外す</button></details></div><div class="panel"><h2>問題生成</h2><div class="grid"><div class="field"><label>問題名</label><input id="pName" value="マリンサーチ"></div><div class="field"><label for="printMessage">問題用紙の案内文</label><input id="printMessage" type="text" maxlength="60" value="このキャラクターを探してね！" oninput="editPrintMessage(this.value)" aria-describedby="printMessageHelp"><small id="printMessageHelp">60文字まで。空欄にすると印刷されません。</small></div><div class="field"><label>背景</label><select id="pField"></select></div><div class="field"><label>配置数</label><input id="pCount" type="number" value="25" min="1" max="450"></div><div class="field"><label>共通サイズ（背景短辺比 %）</label><input id="pSize" type="number" value="8" min="0.5" max="80" step="0.5"></div><div class="field"><label>サイズ変動</label><select id="pVar"><option value="0.2">±20%</option><option value="0">なし</option><option value="0.1">±10%</option><option value="0.25">±25%</option><option value="0.35">±35%</option><option value="0.3">±30%</option><option value="0.5">±50%</option></select></div><div class="field"><label>重複ルール</label><select id="pDup"><option value="pose">ポーズ違いのみ重複可</option><option value="char">キャラクター重複禁止</option><option value="free">重複自由</option></select></div><div class="field"><label for="overlapNumber">重なり許容率（%）</label><input id="overlapRange" aria-label="重なり許容率" type="range" min="0" max="100" value="15" oninput="overlapNumber.value=this.value" onchange="changeOverlap()"><input id="overlapNumber" type="number" min="0" max="100" value="15" onchange="changeOverlap()"></div><div class="field"><label for="overlapStyle">配置の好み</label><select id="overlapStyle" onchange="changeOverlap()"><option value="spread">空きを優先</option><option value="mixed">重なりも作る</option></select></div><div class="field"><label>探索対象数</label><input id="tCount" type="number" value="3" min="1" max="20"></div><div class="field"><label>乱数シード（空欄で自動）</label><input id="pSeed" placeholder="自動発行"></div><label class="check"><input id="charSizeOn" type="checkbox">キャラ基本サイズを適用</label><label class="check"><input id="poseSizeOn" type="checkbox">ポーズサイズを適用</label><label class="check"><input id="allowRotate" type="checkbox">回転を許可</label><label class="check"><input id="allowFlip" type="checkbox">左右反転を許可</label></div><div class="row" style="margin-top:10px"><button class="primary" onclick="generatePuzzle()">問題を生成</button><button onclick="newSeed()">シードを変える</button><button onclick="fixTargetPoses()">配置を保って正解を確認・修正</button><button onclick="auditCurrent()">配置品質を再確認</button><button onclick="savePuzzle()">問題を保存</button><button onclick="exportPrint()">印刷用PDF（問題・解答）</button></div><p class="muted">各見本と同じポーズは盤面に1体だけ配置します。ほかのポーズには選択した重複ルールを適用します。許容率は2体のうち小さい方の描画面積を基準にします。0%では判定用の透過マスクが重なる候補を除きます。通常と正解に指定した最低可視率も判定します。</p><div id="genMsg" class="log">背景と使用可能な画像を登録してください。</div></div><div class="panel"><h2>配置の微調整</h2><div class="grid"><div class="field"><label>編集するキャラクター</label><select id="instancePick" onchange="selectInstance(this.value)"></select></div><div class="field"><label>位置 X（%）</label><input id="fineX" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>位置 Y（%）</label><input id="fineY" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>幅（背景短辺比 %）</label><input id="fineSize" type="number" step="0.1" min="0.1" max="100" oninput="applyFineEdit()"></div><div class="field"><label>角度</label><input id="fineAngle" type="number" step="1" min="-180" max="180" oninput="applyFineEdit()"></div></div><div class="row"><button onclick="nudgeSelected(-0.2,0)">← 0.2%</button><button onclick="nudgeSelected(0.2,0)">0.2% →</button><button onclick="nudgeSelected(0,-0.2)">↑ 0.2%</button><button onclick="nudgeSelected(0,0.2)">0.2% ↓</button></div></div><div class="panel"><div class="row"><h2 style="margin-right:auto">プレビュー</h2><button id="editToggle" onclick="toggleEditMode()">配置を手動編集：OFF</button></div><p class="muted">編集ON時はキャラクターをドラッグして位置を調整できます。移動した個体は固定扱いで保存されます。</p><canvas id="board" class="preview"></canvas></div><div class="panel"><h2>探索対象</h2><div id="targetList" class="grid"></div></div></section>
 <section class="view" id="saved"><div class="panel"><div class="row"><h2 style="margin-right:auto">保存済み問題</h2></div><div id="puzzleList"></div></div></section>
 <section class="view" id="export"><div class="panel"><h2>Web公開・画像圧縮</h2><h3>公開版のランダム生成条件</h3><p>「問題生成」で条件を調整し、ここで公開用に保存します。公開版では開始時と「新しい問題」を押すたびに新しく抽選します。</p><div class="row"><label>公開する背景 <select id="publicScope" onchange="applyPublicRules()"><option value="one">問題生成で選択した背景のみ</option><option value="all">有効な背景すべて</option></select></label><button onclick="applyPublicRules()">現在の生成条件を公開用に保存</button></div><p id="publicSummary"></p><p>公開ZIPには公開設定が有効な背景とキャラクターだけを含めます。登録時の原画像は保持し、出力用のWebPは別途作ります。</p><div class="row"><button class="primary" onclick="exportPublic()">GitHub Pages用ZIPを作成</button><label class="check"><input id="webpQuality" type="number" min="40" max="100" value="90" style="width:70px"> WebP画質</label></div><div id="exportMsg" class="log"></div></div></section>
 <section class="view" id="data"><div class="panel"><h2>バックアップ・復元</h2><p>バックアップは原画像を含むZIPです。復元は検証後に読み込みます。追加インポートはIDが重複したデータを読み飛ばします。</p><div class="row"><button onclick="backupAll()">全データをZIP保存</button><button onclick="backupJSON()">設定JSONのみ</button><label class="btn">バックアップを復元<input type="file" accept=".zip,application/zip" hidden onchange="restoreZip(this.files[0])"></label><button class="danger" onclick="clearAll()">全データを削除</button></div><div id="dataMsg" class="log"></div></div></section>
-<section class="view" id="help"><div class="panel"><h2>操作・公開手順</h2><div id="helpText"></div></div></section>
-</main><div id="toast" class="toast"></div><div id="areaModal" class="modal"><div class="modalbox"><div class="row"><h2 style="margin-right:auto">配置エリア設定</h2><button onclick="closeAreaEditor()">閉じる</button></div><p class="muted">使用したい範囲をドラッグで囲みます。何か所でも追加できます。枠を直すときは下の一覧で「編集」を選び、白い丸をドラッグします。角で縦横、辺の中央で片方向、枠の内側で位置を調整できます。自動配置は赤い禁止範囲を避け、キャラ画像全体が収まる空き場所を優先します。黄色は少し多めに配置したい場所に使います。</p><div class="row"><label>操作 <select id="areaMode"><option value="add">新しい枠を描く</option><option value="edit">既存の枠を編集</option></select></label><label>追加するエリア <select id="areaType"><option value="allow">使用エリア（複数可）</option><option value="avoid">配置禁止</option><option value="priority">配置優先</option></select></label><button class="danger" onclick="clearAreas()">全エリアを消去</button></div><svg id="areaCanvas" xmlns="http://www.w3.org/2000/svg" aria-label="背景と配置エリア"><image id="areaArt" x="0" y="0"></image><g id="areaOverlay" pointer-events="none"></g></svg><div id="areaList"></div></div></div>
+<section class="view" id="help"><div class="panel"><h2>操作・公開手順</h2><div id="helpText"></div><h3>街の配置アシストの使い方</h3><ol><li>「問題生成・編集」で背景と正解数を選びます。「にぎやか」などの密集度と、数・識別サイズの優先を選んでください。</li><li>「すべてのおすすめを適用…」で現在と提案を試験配置します。緑は使用候補、水色は奥、黄は優先、赤は障害物候補です。チェックを外すと選択項目だけで再試験します。最後に「選んだ項目を適用」を押します。</li><li>背景ごとにルールを保存します。本体や道具の境目が難しい画像は「サイズ比較」でキャラを選び、「本体の基準範囲」を囲み直して一括補正してください。正解の顔は別途「正解の重要部分」を指定できます。</li><li>エリアの「操作」で描画と編集を切り替えます。同じ条件で結合すると離れた場所も一つの範囲として扱います。消しゴムで穴を開け、分割線で二つに分けられます。拡大中の移動には「拡大中の移動」を選びます。</li><li>「問題を生成」で確認し、必要なら手動移動後に「配置品質を再確認」してください。PDFは問題と解答の2ページです。公開する場合はWeb公開画面で生成条件を保存し直し、ZIPを更新します。</li></ol><h3>解析と表示の精度</h3><p>背景の解析は端末内で色・明度・近隣の色の変化・形状から遊泳空間、広場、通路、障害物を推定します。階段・入口・バルコニーの意味や正確な奥行きは作者が指定してください。用途と一致するポーズタグは、その区画に出やすくなります。</p><p>ブラシ・結合・分割は長辺400セル相当、配置と可視率は長辺640セル相当で計算するため、極細の輪郭や小さな穴は誤差が出ます。前景は不透明度50%以上を遮蔽として扱います。試験配置の難易度と印刷サイズは推定です。正解の一意性はポーズIDと同一画像ファイルの内容で判定します。別形式に再保存した見た目の同じ絵は作者が除外してください。</p><p>エリア編集の取消履歴は編集画面を開いている間の直近30操作、おすすめの取消は同じ背景で直前の適用が対象です。変更前の状態を長期保管する場合は全バックアップを利用してください。</p><h3>この版の確認範囲</h3><p>仮素材で120体・450体を配置し、別計算による各個体の可視画素数、正解の一意性、禁止領域、重なり上限を確認しました。旧矩形の読込、頂点編集、結合・切断・穴あけ、補正のロック・取消、背景設定の復元、画像入りZIPの往復、2ページPDF、公開プレイヤーでの再生成も自動テストの対象です。</p><p>iPhone Safariでの指操作、実機のメモリ使用量と速度、物理プリンターの紙面、患者さんによる難易度は未検証です。450体はテスト用背景での結果で、どの背景でも配置できる数ではありません。</p></div></section>
+</main><div id="toast" class="toast"></div><div id="areaModal" class="modal"><div class="modalbox"><div class="row"><h2>配置エリア設定</h2><button onclick="closeAreaEditor()">閉じる</button></div><div class="townGrid"><label>操作 <select id="areaMode"><option value="rect">長方形を追加</option><option value="poly">多角形をタップ</option><option value="free">フリーハンド</option><option value="brush">ブラシで追加</option><option value="erase">消しゴム・穴あけ</option><option value="split">線で分割</option><option value="move">選択範囲を移動</option><option value="scale">辺・角で拡大縮小</option><option value="vertex">頂点をドラッグ</option><option value="edge">辺をタップして頂点追加</option><option value="dropVertex">頂点をタップして削除</option><option value="pan">拡大中の移動</option></select></label><label>追加する種類 <select id="areaType"><option value="allow">配置可能</option><option value="avoid">禁止</option><option value="priority">優先</option></select></label><label>選択中の範囲 <select id="areaPick" onchange="selectedArea=this.value;polygonDraft=[];refreshAreas()"></select></label><label>表示倍率 <input id="areaZoom" type="range" min="1" max="5" step=".25" value="1" oninput="zoomArea()"></label><label>ブラシ径（背景幅%） <input type="number" id="brushSize" value="3" min="0.2" max="50" step="0.2"></label></div><div class="row"><button onclick="finishPolygon()">多角形を確定</button><button onclick="convertArea()">長方形を多角形に</button><button onclick="bitmapEdit('merge')">同じ条件の範囲を結合</button><button onclick="areaHistory(false)">取消</button><button onclick="areaHistory(true)">やり直す</button><button onclick="eraseZone()">範囲を削除</button><button onclick="if(confirm('全範囲を消去しますか？'))commitAreas([])">全消去</button></div><small>ブラシ・消しゴム・分割は選択中の範囲に適用。分割線は範囲の端から反対側の端まで引いてください。</small><div id="areaViewport"><svg id="areaCanvas" xmlns="http://www.w3.org/2000/svg"><image id="areaArt" x="0" y="0"></image><g id="areaOverlay" pointer-events="none"></g></svg></div><output id="areaMeasure"></output><details><summary>選択した区画の性質</summary><div class="townGrid"><label>自動抽出後もこの範囲を保持 <input type="checkbox" id="zoneLocked"></label><label>用途 <select id="areaKind"><option value="自由">自由</option><option value="広場">広場</option><option value="道路">道路</option><option value="階段">階段</option><option value="入口">入口</option><option value="橋">橋</option><option value="バルコニー">バルコニー</option><option value="遊泳">遊泳</option><option value="障害物">障害物</option></select></label><label>奥行き <select id="areaDepth"><option value="-1">奥</option><option value="0">中央</option><option value="1">手前</option></select></label><label>サイズ倍率 <input type="number" id="zoneScale" value="1" min="0.1" max="8" step="0.1"></label><label>密集度 <input type="number" id="zoneDensity" value="1" min="0" max="10" step="0.1"></label><label>出現比率 <input type="number" id="zoneWeight" value="1" min="0" max="10" step="0.1"></label><label>優先度 <input type="number" id="zonePriority" value="1" min="0" max="10" step="0.1"></label><label>回転上限 ° <input type="number" id="zoneAngle" value="180" min="0" max="180" step="0.1"></label><label>集団発生率 % <input type="number" id="zoneCluster" value="25" min="0" max="100" step="0.1"></label></div><button onclick="setZoneProps()">区画の設定を保存</button></details></div></div><div class="modal" id="sizeModal"><div class="modalbox"><div class="row"><h2>サイズ比較</h2><button onclick="sizeModal.classList.remove('on')">閉じる</button></div><p>左が補正前、右が正規化後。同じ画像幅を基準に比較します。固有の体格はキャラクター管理の基本倍率で設定できます。</p><div class="townGrid"><label>表示範囲 <select id="cmpChar" onchange="renderCompare()"></select></label><label>基準キャラクター <select id="cmpRef" onchange="state.settings.referenceChar=this.value;touch()"></select></label><label>このキャラの基準ポーズ <select id="cmpRep" onchange="const c=state.characters.find(c=>c.id===cmpChar.value);(c.norm||={}).ref=this.value;touch()"></select></label><label>新規ポーズ登録時に補正 <input id="cmpAuto" type="checkbox" onchange="state.settings.onImportNorm=this.checked;touch()"></label></div><div class="row"><button onclick="batchNorm('apply')">選択分を一括補正</button><button onclick="batchNorm('reset')">倍率を1に戻す</button><button onclick="batchNorm('undo')">操作を取り消す</button></div><p id="cmpStatus"></p><div id="cmpRows"></div></div></div><div class="modal" id="roiModal"><div class="modalbox"><h2>サイズ算出用の本体範囲</h2><p>画像上で本体を囲んでください。道具やエフェクトを含む元画像はそのまま表示されます。</p><div id="roiSurface"><img id="roiImage"><i id="roiMark"></i></div><div class="row"><button id="roiClear">全体</button><button id="roiSave">保存</button><button onclick="roiModal.classList.remove('on')">閉じる</button></div></div></div>
 <script>
 const DB='marineSearchMaster_v1',STORE='records',ID=()=>crypto.randomUUID?crypto.randomUUID():('id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));let db,state={characters:[],fields:[],puzzles:[],settings:{restoreUI:true,open:{}}},lastPuzzle=null,blobs=new Map();const tabs=[['dash','ダッシュボード'],['characters','キャラクター管理'],['fields','背景フィールド'],['generator','問題生成・編集'],['saved','保存済み問題'],['export','Web公開・圧縮'],['data','バックアップ・復元'],['help','操作説明']];
-function openDB(){return new Promise((ok,no)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbGet(){return new Promise((ok,no)=>{let q=db.transaction(STORE).objectStore(STORE).get('state');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbPut(v){return new Promise((ok,no)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,'state');tx.oncomplete=()=>ok();tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)})}async function init(){db=await openDB();let s=await dbGet();if(s){state={...state,...s};if(state.settings.restoreUI===false)state.settings.open={};for(const c of state.characters||[])for(const p of c.poses||[])if(p.blob instanceof Blob)p.url=URL.createObjectURL(p.blob);for(const f of state.fields||[])if(f.blob instanceof Blob)f.url=URL.createObjectURL(f.blob)}overlapNumber.value=overlapRange.value=state.settings.overlap?.percent??15;overlapStyle.value=state.settings.overlap?.style||'spread';tabs.forEach(([id,n],i)=>{let b=document.createElement('button');b.className='tab'+(!i?' on':'');b.textContent=n;b.onclick=()=>showTab(id,b);document.querySelector('#tabs').append(b)});document.querySelector('#helpText').innerHTML='<ol><li>キャラクター管理で共通 MARINE ASSETS マスターからSEARCH素材を同期するか、共通assets ZIPを読み込みます。同期素材は問題生成側へ画像スナップショットを取り込み、再同期で更新します。</li><li>背景フィールドに背景画像を追加します。</li><li>問題生成で背景・数・サイズ・重複ルールを指定して生成し、対象と配置を確認して保存します。</li><li>公開ZIPを解凍してGitHub Pagesのリポジトリに配置し、コミット・プッシュします。</li><li>変更時はZIPを解凍し、同じassets/dataファイルを更新してください。過去に公開したが現在不要なassetsは利用状況を確認して手動削除してください。</li></ol><p>公開ページの位置情報・JavaScriptパスワードはアクセス制限にはなりません。秘密情報は公開データに含めないでください。</p>';document.querySelector('#persistUI').checked=state.settings.restoreUI!==false;renderAll();document.querySelector('#saveState').textContent='保存済み'}function showTab(id,b){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function openDB(){return new Promise((ok,no)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbGet(){return new Promise((ok,no)=>{let q=db.transaction(STORE).objectStore(STORE).get('state');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbPut(v){return new Promise((ok,no)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,'state');tx.oncomplete=()=>ok();tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)})}async function init(){db=await openDB();let s=await dbGet();if(s){state={...state,...s};if(state.settings.restoreUI===false)state.settings.open={};for(const c of state.characters||[])for(const p of c.poses||[])if(p.blob instanceof Blob)p.url=URL.createObjectURL(p.blob);for(const f of state.fields||[])if(f.blob instanceof Blob)f.url=URL.createObjectURL(f.blob)}overlapNumber.value=overlapRange.value=state.settings.overlap?.percent??15;overlapStyle.value=state.settings.overlap?.style||'spread';tabs.forEach(([id,n],i)=>{let b=document.createElement('button');b.className='tab'+(!i?' on':'');b.textContent=n;b.onclick=()=>showTab(id,b);document.querySelector('#tabs').append(b)});document.querySelector('#helpText').innerHTML='<ol><li>キャラクター管理で共通 MARINE ASSETS マスターからSEARCH素材を同期するか、共通assets ZIPを読み込みます。同期素材は問題生成側へ画像スナップショットを取り込み、再同期で更新します。</li><li>背景フィールドに背景画像を追加します。</li><li>問題生成で背景・数・サイズ・重複ルールを指定して生成し、対象と配置を確認して保存します。</li><li>公開ZIPを解凍してGitHub Pagesのリポジトリに配置し、コミット・プッシュします。</li><li>変更時はZIPを解凍し、同じassets/dataファイルを更新してください。過去に公開したが現在不要なassetsは利用状況を確認して手動削除してください。</li></ol><p>公開ページの位置情報・JavaScriptパスワードはアクセス制限にはなりません。秘密情報は公開データに含めないでください。</p>';document.querySelector('#persistUI').checked=state.settings.restoreUI!==false;Object.assign(defaultRules,{overlap:+overlapNumber.value,style:overlapStyle.value});renderAll();document.querySelector('#saveState').textContent='保存済み'}function showTab(id,b){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 async function save(){try{let disk=structuredClone(state);for(const c of disk.characters||[])for(const p of c.poses||[])delete p.url;for(const f of disk.fields||[])delete f.url;await dbPut(disk);document.querySelector('#saveState').textContent='保存済み';toast('保存しました')}catch(e){document.querySelector('#saveState').textContent='保存失敗';alert('保存できませんでした。空き容量を確認して、ZIPバックアップを実行してください。')}}function touch(){document.querySelector('#saveState').textContent='未保存';save()}function toast(s){let t=document.querySelector('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function saveUISetting(){state.settings.restoreUI=persistUI.checked;touch()}function allCards(v){state.characters.forEach(c=>state.settings.open[c.id]=v);renderChars();touch()}
 function dataURL(blob){return new Promise((ok,no)=>{let r=new FileReader;r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(blob)})}function loadImage(src){return new Promise((ok,no)=>{let im=new Image;im.onload=()=>ok(im);im.onerror=()=>no(Error('画像を読み込めません'));im.src=src})}async function addAsset(file,kind){let blob=file,src=await dataURL(blob);let im=await loadImage(src);return{id:ID(),name:file.name,kind,type:file.type||'image/png',blob,width:im.width,height:im.height,size:file.size,createdAt:Date.now()}}
 function newChar(){let c={id:ID(),name:'新しいキャラクター',en:'',tags:'',group:'',enabled:true,searchable:true,allowFlip:false,allowRotate:false,weight:1,maxCount:3,size:1,poses:[],createdAt:Date.now(),updatedAt:Date.now(),order:state.characters.length};state.characters.push(c);state.settings.open[c.id]=true;renderChars();touch();document.querySelector(`[data-id="${c.id}"] .name`).focus()}
@@ -21,77 +21,16 @@ function renderChars(){let active=document.activeElement,focusCard=active?.close
 function patchChar(id,k,v,commit=true){let c=state.characters.find(x=>x.id===id);if(!c)return;c[k]=v;c.updatedAt=Date.now();let card=document.querySelector(`[data-id="${id}"]`);if(k==='name'||k==='tags')card.querySelector('.cardhead .meta b').textContent=c.name;if(commit){touch();renderChars()}else touch()}
 function patchPose(cid,pid,k,v,commit=true){let p=state.characters.find(x=>x.id===cid).poses.find(x=>x.id===pid);p[k]=v;if(k==='name')p.updatedAt=Date.now();if(commit){touch();renderChars()}else touch()}
 function toggleCard(id){state.settings.open[id]=!state.settings.open[id];renderChars();touch()}function moveChar(id,d){let i=state.characters.findIndex(c=>c.id===id),j=Math.max(0,Math.min(state.characters.length-1,i+d));if(i<0||i===j)return;[state.characters[i],state.characters[j]]=[state.characters[j],state.characters[i]];state.characters.forEach((c,k)=>c.order=k);renderChars();touch()}let dragId=null;function wireCardDrag(){document.querySelectorAll('.sortHandle').forEach(h=>{h.disabled=!!charSearch.value||sortChar.value!=='manual';h.title=h.disabled?'手動設定順・検索なしで並べ替えできます':'長押しして並べ替え';h.onpointerdown=e=>{if(h.disabled)return;let card=h.closest('.card');dragId=card.dataset.id;h.setPointerCapture(e.pointerId);h.onpointermove=ev=>{let el=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.card');if(el&&el.dataset.id!==dragId){let from=state.characters.findIndex(c=>c.id===dragId),to=state.characters.findIndex(c=>c.id===el.dataset.id);state.characters.splice(to,0,state.characters.splice(from,1)[0]);renderChars()}};h.onpointerup=()=>{dragId=null;touch()}}})}
-async function addPose(cid){let inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>addPoses(cid,inp.files);inp.click()}async function addPoses(cid,files){if(!files?.length)return;let c=state.characters.find(x=>x.id===cid);for(const f of files){try{let a=await addAsset(f,'character');c.poses.push({...a,name:f.name.replace(/\.[^.]+$/,''),scale:1,enabled:true,allowFlip:false,allowRotate:false,order:c.poses.length,version:1,url:await dataURL(a.blob)});blobs.set(a.id,a.blob)}catch(e){alert(`${f.name}: ${e.message}`)}}c.updatedAt=Date.now();state.settings.open[cid]=true;renderChars();touch()}
+async function addPose(cid){let inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>addPoses(cid,inp.files);inp.click()}async function addPoses(cid,files){if(!files?.length)return;let c=state.characters.find(x=>x.id===cid),start=c.poses.length;for(const f of files){try{let a=await addAsset(f,'character');c.poses.push({...a,name:f.name.replace(/\.[^.]+$/,''),scale:1,enabled:true,allowFlip:false,allowRotate:false,order:c.poses.length,version:1,url:await dataURL(a.blob)});blobs.set(a.id,a.blob)}catch(e){alert(`${f.name}: ${e.message}`)}}await autoNewPoses(c,c.poses.slice(start));c.updatedAt=Date.now();state.settings.open[cid]=true;renderChars();touch()}
 function setRepresentative(cid,pid){let c=state.characters.find(x=>x.id===cid);c.representative=pid;renderChars();touch()}function duplicateChar(id){let c=structuredClone(state.characters.find(x=>x.id===id));c.id=ID();c.name+=' コピー';c.createdAt=Date.now();c.poses.forEach(p=>{p.id=ID();p.url=state.characters.find(x=>x.id===id).poses.find(y=>y.name===p.name)?.url});state.characters.push(c);state.settings.open[c.id]=true;renderChars();touch()}function deleteChar(id){let c=state.characters.find(x=>x.id===id),affected=state.puzzles.filter(p=>p.instances.some(i=>i.charId===id)).length;if(confirm(`「${c.name}」を削除しますか？${affected?` 保存済み問題${affected}件で参照されています。問題側には画像を埋め込んで保持します。`:''}`)){state.characters=state.characters.filter(x=>x.id!==id);delete state.settings.open[id];renderAll();touch()}}function deletePose(cid,pid){let c=state.characters.find(x=>x.id===cid);if(!confirm('このポーズを削除しますか？'))return;c.poses=c.poses.filter(p=>p.id!==pid);if(c.representative===pid)c.representative=c.poses[0]?.id;renderChars();touch()}
-async function addFields(files){for(const f of files){try{let a=await addAsset(f,'background');state.fields.push({...a,name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(a.blob),enabled:true,order:state.fields.length,version:1});blobs.set(a.id,a.blob)}catch(e){alert(e.message)}}renderFields();renderFieldSelect();touch()}function renderFields(){fieldList.innerHTML=state.fields.map(f=>`<div class="fieldcard"><img src="${f.url}"><div><input value="${esc(f.name)}" onchange="renameField('${f.id}',this.value)"><div class="muted">${f.width}×${f.height} ・ ${(f.size/1024).toFixed(0)} KB <label class="check"><input type="checkbox" ${f.enabled?'checked':''} onchange="fieldEnabled('${f.id}',this.checked)">有効</label></div></div><div class="actions row"><button onclick="moveField('${f.id}',-1)">↑</button><button onclick="moveField('${f.id}',1)">↓</button><button onclick="openAreaEditor('${f.id}')">使用エリア設定（${(f.areas||[]).filter(a=>a.type==='allow').length}）</button><button class="danger" onclick="deleteField('${f.id}')">削除</button></div></div>`).join('')||'<p class="muted">背景フィールド未登録</p>'}function renameField(id,n){let f=state.fields.find(x=>x.id===id);f.name=n;touch()}function fieldEnabled(id,v){state.fields.find(x=>x.id===id).enabled=v;renderFieldSelect();touch()}function moveField(id,d){let i=state.fields.findIndex(x=>x.id===id),j=Math.max(0,Math.min(state.fields.length-1,i+d));[state.fields[i],state.fields[j]]=[state.fields[j],state.fields[i]];renderFields();touch()}function deleteField(id){let n=state.puzzles.filter(p=>p.fieldId===id).length;if(confirm(`背景を削除しますか？${n?` 保存済み問題${n}件が参照しています。`:''}`)){state.fields=state.fields.filter(x=>x.id!==id);renderFields();renderFieldSelect();touch()}}function renderFieldSelect(){pField.innerHTML=state.fields.filter(f=>f.enabled).map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}
+async function addFields(files){for(const f of files){try{let a=await addAsset(f,'background');state.fields.push({...a,name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(a.blob),enabled:true,order:state.fields.length,version:1});blobs.set(a.id,a.blob)}catch(e){alert(e.message)}}renderFields();renderFieldSelect();touch()}function renderFields(){fieldList.innerHTML=state.fields.map(f=>`<div class="fieldcard"><img src="${f.url}"><div><input value="${esc(f.name)}" onchange="renameField('${f.id}',this.value)"><div class="muted">${f.width}×${f.height} ・ ${(f.size/1024).toFixed(0)} KB <label class="check"><input type="checkbox" ${f.enabled?'checked':''} onchange="fieldEnabled('${f.id}',this.checked)">有効</label></div></div><div class="actions row"><button onclick="moveField('${f.id}',-1)">↑</button><button onclick="moveField('${f.id}',1)">↓</button><button onclick="openAreaEditor('${f.id}')">使用エリア設定（${(f.areas||[]).filter(a=>a.type==='allow').length}）</button><button class="danger" onclick="deleteField('${f.id}')">削除</button></div></div>`).join('')||'<p class="muted">背景フィールド未登録</p>'}function renameField(id,n){let f=state.fields.find(x=>x.id===id);f.name=n;touch()}function fieldEnabled(id,v){state.fields.find(x=>x.id===id).enabled=v;renderFieldSelect();touch()}function moveField(id,d){let i=state.fields.findIndex(x=>x.id===id),j=Math.max(0,Math.min(state.fields.length-1,i+d));[state.fields[i],state.fields[j]]=[state.fields[j],state.fields[i]];renderFields();touch()}function deleteField(id){let n=state.puzzles.filter(p=>p.fieldId===id).length;if(confirm(`背景を削除しますか？${n?` 保存済み問題${n}件が参照しています。`:''}`)){state.fields=state.fields.filter(x=>x.id!==id);renderFields();renderFieldSelect();touch()}}function renderFieldSelect(){const previous=pField.value;pField.innerHTML=state.fields.filter(f=>f.enabled).map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');if([...pField.options].some(o=>o.value===previous))pField.value=previous;restoreTown()}
 function setCommonGames(games){let sel=document.getElementById('commonGame'),prior=sel.value||'SEARCH';sel.innerHTML=[...new Set(games||['SEARCH'])].map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');sel.value=(games||[]).includes(prior)?prior:(games||[]).includes('SEARCH')?'SEARCH':(games||[])[0]||'SEARCH'}
 function reqValue(r){return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function openExistingAssetsDB(){return new Promise((ok,no)=>{let q=indexedDB.open('marine-assets-master-v1');q.onupgradeneeded=()=>{try{q.transaction.abort()}catch(e){}no(Error('共通MARINE ASSETSマスターの保存データがこのサイトにありません。両方を同じブラウザ・同じHTTPSサイトで開くか、assets ZIPを読み込んでください。'))};q.onsuccess=()=>{if(!q.result.objectStoreNames.contains('meta')||!q.result.objectStoreNames.contains('blobs')){q.result.close();no(Error('共通assetsデータベースの形式を確認できません'))}else ok(q.result)};q.onerror=()=>no(q.error||Error('共通assetsマスターへ接続できません'))})}
 async function syncFromAssetsMaster(){let status=document.getElementById('assetSyncStatus');status.textContent='共通マスターを確認中…';let adb;try{adb=await openExistingAssetsDB();let meta=await reqValue(adb.transaction('meta','readonly').objectStore('meta').get('state'));if(!meta||meta.schema!==1||!Array.isArray(meta.chars)||!Array.isArray(meta.assets))throw Error('共通マスターの素材データが見つかりません');setCommonGames(meta.games);let game=document.getElementById('commonGame').value,cs=meta.chars.filter(c=>c.enabled!==false&&(c.games||[]).includes(game)),ids=new Set(cs.map(c=>c.id)),aa=meta.assets.filter(a=>a.enabled!==false&&((a.kind==='pose'&&ids.has(a.parent))||(a.kind==='background'&&!a.parent))&&(a.games===null?(meta.chars.find(c=>c.id===a.parent)?.games||[]):(a.games||[])).includes(game));if(!aa.length)throw Error(`使用先「${game}」の有効なポーズ／背景素材がありません`);let tx=adb.transaction('blobs','readonly'),store=tx.objectStore('blobs'),loaded=new Map();await Promise.all(aa.map(async a=>{let b=await reqValue(store.get(a.id+':original'));if(!b)b=await reqValue(store.get(a.id+':web'));if(b)loaded.set(a.id,b)}));adb.close();adb=null;let result=await mergeCommonAssets(meta.chars,aa,game,a=>loaded.get(a.id),'common');status.textContent=`共通マスターから同期しました（${game}）：キャラクター ${result.characters}件、ポーズ ${result.poses}件、背景 ${result.fields}件${result.missing?`、画像欠落 ${result.missing}件`:''}。更新後は「保存」を押すか自動保存を待ってください。`}catch(e){adb?.close();status.textContent='同期できませんでした：'+e.message}}
 async function importCommonAssetsZip(file,input){if(!file)return;let status=document.getElementById('assetSyncStatus');status.textContent='共通assets ZIPを確認中…';try{let entries=await readZip(file);if(entries.some(x=>x.name==='update-info.json')){let info=entries.find(x=>x.name==='update-info.json');try{let update=JSON.parse(new TextDecoder().decode(info.bytes));if(update.mode==='delta')throw Error('差分ZIPは直接取り込めません。共通マスターの全体ZIPまたは全バックアップZIPを使用してください')}catch(e){if(e.message.includes('差分ZIP'))throw e}}let mimeFor=n=>/\.webp$/i.test(n)?'image/webp':/\.png$/i.test(n)?'image/png':/\.jpe?g$/i.test(n)?'image/jpeg':'',byName=new Map(entries.map(x=>[x.name,new Blob([x.bytes],{type:mimeFor(x.name)})])),masterEntry=byName.get('master.json'),manifestEntry=byName.get('data/marine-assets.json')||byName.get('assets.json');let chars,assets,games,blobLoader,source='web';if(masterEntry){let m=JSON.parse(await masterEntry.text());if(m.schema!==1||!Array.isArray(m.chars)||!Array.isArray(m.assets))throw Error('共通マスターのバックアップ形式が未対応です');chars=m.chars;assets=m.assets;games=m.games||['SEARCH'];source='original';blobLoader=async a=>{let b=byName.get(`blobs/${a.id}/original`)||byName.get(`blobs/${a.id}/web`);return b?new Blob([b],{type:b.type||a.originalType||a.webType||'image/png'}):null}}else if(manifestEntry){let d=JSON.parse(await manifestEntry.text());if(d.schema!==1||!Array.isArray(d.assets)||!Array.isArray(d.characters))throw Error('公開assets ZIPの形式が未対応です');chars=d.characters;assets=d.assets;games=d.games||['SEARCH'];blobLoader=async a=>{let b=a.path?byName.get(a.path):null;return b?new Blob([b],{type:b.type||a.webType||'image/png'}):null}}else throw Error('master.json または data/marine-assets.json が見つかりません。共通マスターのバックアップZIP／公開assets ZIPを選んでください');setCommonGames(games);let game=document.getElementById('commonGame').value;if(!games.includes(game))game=games[0];document.getElementById('commonGame').value=game;let result=await mergeCommonAssets(chars,assets,game,blobLoader,source);status.textContent=`assets ZIPから読み込みました（${game}）：キャラクター ${result.characters}件、ポーズ ${result.poses}件、背景 ${result.fields}件${result.missing?`、画像欠落 ${result.missing}件`:''}。${source==='web'?'ZIPのWeb用画像を素材スナップショットとして保存しました。':'原画像を保存しました。'}`}catch(e){status.textContent='ZIP読み込み失敗：'+e.message}finally{if(input)input.value=''}}
-async function mergeCommonAssets(sourceChars,sourceAssets,game,loadBlob,sourceType){let charById=new Map(sourceChars.map(c=>[c.id,c])),eligibleChars=sourceChars.filter(c=>c.enabled!==false&&(c.games||[]).includes(game)),ids=new Set(eligibleChars.map(c=>c.id));let selected=sourceAssets.filter(a=>a.enabled!==false&&((a.kind==='pose'&&ids.has(a.parent))||(a.kind==='background'&&!a.parent))&&(a.games===null?(charById.get(a.parent)?.games||[]):(a.games||[])).includes(game));let missing=0,addedChars=0,addedPoses=0,addedFields=0,charMap=new Map(),poseMap=new Map(),usedPoseIds=new Set(state.characters.flatMap(c=>c.poses.map(p=>p.id)));for(const sc of eligibleChars){let c=state.characters.find(x=>x.sourceAssetId===sc.id);if(!c){let id=state.characters.some(x=>x.id===sc.id)?ID():sc.id;c={id,sourceAssetId:sc.id,poses:[],createdAt:Date.now(),order:state.characters.length};state.characters.push(c);addedChars++}Object.assign(c,{sourceAssetId:sc.id,sourceRevision:sc.revision||sc.updated||'',name:sc.name,en:sc.english||'',tags:sc.tags||'',group:sc.group||'',motif:sc.motif||'',size:(Number(sc.scale)||100)/100,weight:Number.isFinite(Number(sc.weight))?Number(sc.weight):1,maxCount:Number(sc.maxCount)||0,searchable:sc.target!==false,allowFlip:!!sc.flip,allowRotate:!!sc.rotate,enabled:sc.enabled!==false,updatedAt:Date.now()});if(!Array.isArray(c.poses))c.poses=[];charMap.set(sc.id,c)}for(const a of selected.filter(x=>x.kind==='pose')){let c=charMap.get(a.parent);if(!c)continue;let b=await loadBlob(a);if(!b){missing++;continue}let p=c.poses.find(x=>x.sourceAssetId===a.id);if(!p){let id=!usedPoseIds.has(a.id)?a.id:ID();p={id,sourceAssetId:a.id,createdAt:Date.now(),order:c.poses.length};c.poses.push(p);usedPoseIds.add(id);addedPoses++}if(p.url?.startsWith('blob:'))URL.revokeObjectURL(p.url);Object.assign(p,{sourceAssetId:a.id,sourceRevision:a.revision||a.updated||'',name:a.name,blob:b,url:URL.createObjectURL(b),size:b.size,width:a.width||a.webWidth||0,height:a.height||a.webHeight||0,scale:(Number(a.scale)||100)/100,weight:Number.isFinite(Number(a.weight))?Number(a.weight):1,maxCount:Number(a.maxCount)||0,enabled:a.enabled!==false,searchable:a.target!==false,allowFlip:!!a.flip,allowRotate:!!a.rotate,role:a.role||'',tags:a.tags||'',version:Number(a.revision)||1,updatedAt:Date.now()});poseMap.set(a.id,p.id)}for(const sc of eligibleChars){let c=charMap.get(sc.id);let rep=poseMap.get(sc.representative)||c.poses.find(p=>p.sourceAssetId===sc.representative)?.id;if(rep)c.representative=rep;c.poses.sort((a,b)=>a.order-b.order)}for(const a of selected.filter(x=>x.kind==='background')){let b=await loadBlob(a);if(!b){missing++;continue}let f=state.fields.find(x=>x.sourceAssetId===a.id);if(!f){let id=!state.fields.some(x=>x.id===a.id)?a.id:ID();f={id,sourceAssetId:a.id,createdAt:Date.now(),order:state.fields.length,areas:[]};state.fields.push(f);addedFields++}if(f.url?.startsWith('blob:'))URL.revokeObjectURL(f.url);Object.assign(f,{sourceAssetId:a.id,sourceRevision:a.revision||a.updated||'',name:a.name,blob:b,url:URL.createObjectURL(b),size:b.size,width:a.width||a.webWidth||0,height:a.height||a.webHeight||0,enabled:a.enabled!==false,version:Number(a.revision)||1,sourceType});if(!Array.isArray(f.areas))f.areas=[]}state.characters.forEach((c,i)=>c.order=i);renderAll();touch();return{characters:addedChars||eligibleChars.length,poses:selected.filter(x=>x.kind==='pose').length,fields:addedFields||selected.filter(x=>x.kind==='background').length,missing}}
-// Rectangles use background-relative coordinates. X strips represent the union of
-// allowed rectangles after subtracting exclusions, including shared boundaries.
-function sortedCuts(values) {
-  return [...new Set(values.filter(n => n >= 0 && n <= 1))].sort((a,b) => a-b);
-}
-function fieldStrips(areas) {
-  const allowed = areas.filter(a => a.type === 'allow');
-  const excluded = areas.filter(a => a.type === 'avoid');
-  const rectangles = [...allowed, ...excluded];
-  const xs = sortedCuts([0,1,...rectangles.flatMap(a => [a.x,a.x+a.w])]);
-  const strips = [];
-  for (let i=1; i<xs.length; i++) {
-    const x = (xs[i-1]+xs[i])/2;
-    const crosses = a => x >= a.x && x <= a.x+a.w;
-    const allow = allowed.filter(crosses), avoid = excluded.filter(crosses);
-    const ys = sortedCuts([0,1,...[...allow,...avoid].flatMap(a => [a.y,a.y+a.h])]);
-    const runs = [];
-    for (let j=1; j<ys.length; j++) {
-      const y = (ys[j-1]+ys[j])/2;
-      const contains = a => y >= a.y && y <= a.y+a.h;
-      if ((allowed.length && !allow.some(contains)) || avoid.some(contains)) continue;
-      if (runs.length && runs.at(-1)[1] === ys[j-1]) runs.at(-1)[1]=ys[j];
-      else runs.push([ys[j-1],ys[j]]);
-    }
-    strips.push({left:xs[i-1],right:xs[i],runs});
-  }
-  return strips;
-}
-function safeRows(strips, x, halfW, halfH) {
-  const epsilon=1e-10;
-  if (x-halfW < -epsilon || x+halfW > 1+epsilon || halfH > .5+epsilon) return [];
-  let rows=[[halfH,1-halfH]];
-  for (const strip of strips) {
-    if (strip.right <= x-halfW+epsilon || strip.left >= x+halfW-epsilon) continue;
-    const next=[];
-    for (const [lo,hi] of rows) for (const [a,b] of strip.runs) {
-      const start=Math.max(lo,a+halfH), end=Math.min(hi,b-halfH);
-      if (end>=start-epsilon) next.push([start,Math.max(start,end)]);
-    }
-    rows=next;
-    if (!rows.length) break;
-  }
-  return rows;
-}
-function rotatedHalfSize(size, aspect, angle, field) {
-  const cos=Math.abs(Math.cos(angle)), sin=Math.abs(Math.sin(angle));
-  return {w:(cos+sin*aspect)*size/(2*field.width),h:(sin+cos*aspect)*size/(2*field.height)};
-}
-function placementCells(strips, half) {
-  const cuts=sortedCuts([0,1,...strips.flatMap(s => [s.left-half.w,s.left+half.w,s.right-half.w,s.right+half.w])]);
-  const cells=[];
-  function add(left,right) {
-    for (const [top,bottom] of safeRows(strips,(left+right)/2,half.w,half.h)) {
-      cells.push({left,right,top,bottom,weight:Math.max(1e-10,right-left)*Math.max(1e-10,bottom-top)});
-    }
-  }
-  for (let i=1;i<cuts.length;i++) add(cuts[i-1],cuts[i]);
-  if (!cells.length) cuts.forEach(x=>add(x,x)); // An exact fit can have only one centre.
-  return cells;
-}
-// Masks share a 1024-pixel analysis grid on the field's long side.
-// Runs contain only pixels with visible alpha, after flip, scale and rotation.
+async function mergeCommonAssets(sourceChars,sourceAssets,game,loadBlob,sourceType){let charById=new Map(sourceChars.map(c=>[c.id,c])),eligibleChars=sourceChars.filter(c=>c.enabled!==false&&(c.games||[]).includes(game)),ids=new Set(eligibleChars.map(c=>c.id));let selected=sourceAssets.filter(a=>a.enabled!==false&&((a.kind==='pose'&&ids.has(a.parent))||(a.kind==='background'&&!a.parent))&&(a.games===null?(charById.get(a.parent)?.games||[]):(a.games||[])).includes(game));const previousPoses=new Set(state.characters.flatMap(c=>c.poses.map(p=>p.id)));let missing=0,addedChars=0,addedPoses=0,addedFields=0,charMap=new Map(),poseMap=new Map(),usedPoseIds=new Set(state.characters.flatMap(c=>c.poses.map(p=>p.id)));for(const sc of eligibleChars){let c=state.characters.find(x=>x.sourceAssetId===sc.id);if(!c){let id=state.characters.some(x=>x.id===sc.id)?ID():sc.id;c={id,sourceAssetId:sc.id,poses:[],createdAt:Date.now(),order:state.characters.length};state.characters.push(c);addedChars++}Object.assign(c,{sourceAssetId:sc.id,sourceRevision:sc.revision||sc.updated||'',name:sc.name,en:sc.english||'',tags:sc.tags||'',group:sc.group||'',motif:sc.motif||'',size:(Number(sc.scale)||100)/100,weight:Number.isFinite(Number(sc.weight))?Number(sc.weight):1,maxCount:Number(sc.maxCount)||0,searchable:sc.target!==false,allowFlip:!!sc.flip,allowRotate:!!sc.rotate,enabled:sc.enabled!==false,updatedAt:Date.now()});if(!Array.isArray(c.poses))c.poses=[];charMap.set(sc.id,c)}for(const a of selected.filter(x=>x.kind==='pose')){let c=charMap.get(a.parent);if(!c)continue;let b=await loadBlob(a);if(!b){missing++;continue}let p=c.poses.find(x=>x.sourceAssetId===a.id);if(!p){let id=!usedPoseIds.has(a.id)?a.id:ID();p={id,sourceAssetId:a.id,createdAt:Date.now(),order:c.poses.length};c.poses.push(p);usedPoseIds.add(id);addedPoses++}if(p.url?.startsWith('blob:'))URL.revokeObjectURL(p.url);Object.assign(p,{sourceAssetId:a.id,sourceRevision:a.revision||a.updated||'',name:a.name,blob:b,url:URL.createObjectURL(b),size:b.size,width:a.width||a.webWidth||0,height:a.height||a.webHeight||0,scale:(Number(a.scale)||100)/100,weight:Number.isFinite(Number(a.weight))?Number(a.weight):1,maxCount:Number(a.maxCount)||0,enabled:a.enabled!==false,searchable:a.target!==false,allowFlip:!!a.flip,allowRotate:!!a.rotate,role:a.role||'',tags:a.tags||'',version:Number(a.revision)||1,updatedAt:Date.now()});poseMap.set(a.id,p.id)}for(const sc of eligibleChars){let c=charMap.get(sc.id);let rep=poseMap.get(sc.representative)||c.poses.find(p=>p.sourceAssetId===sc.representative)?.id;if(rep)c.representative=rep;c.poses.sort((a,b)=>a.order-b.order)}for(const a of selected.filter(x=>x.kind==='background')){let b=await loadBlob(a);if(!b){missing++;continue}let f=state.fields.find(x=>x.sourceAssetId===a.id);if(!f){let id=!state.fields.some(x=>x.id===a.id)?a.id:ID();f={id,sourceAssetId:a.id,createdAt:Date.now(),order:state.fields.length,areas:[]};state.fields.push(f);addedFields++}if(f.url?.startsWith('blob:'))URL.revokeObjectURL(f.url);Object.assign(f,{sourceAssetId:a.id,sourceRevision:a.revision||a.updated||'',name:a.name,blob:b,url:URL.createObjectURL(b),size:b.size,width:a.width||a.webWidth||0,height:a.height||a.webHeight||0,enabled:a.enabled!==false,version:Number(a.revision)||1,sourceType});if(!Array.isArray(f.areas))f.areas=[]}if(state.settings.onImportNorm){const added=state.characters.flatMap(c=>c.poses.filter(p=>!previousPoses.has(p.id)));if(added.length){try{const n=await normsFor(state.characters.filter(c=>c.enabled));for(const p of added)if(n.out[p.id]&&!p.norm?.lock)(p.norm||={}).factor=n.out[p.id]}catch(e){alert('素材は取り込みました。サイズ比較で補正を確認してください。')}}}state.characters.forEach((c,i)=>c.order=i);renderAll();touch();return{characters:addedChars||eligibleChars.length,poses:selected.filter(x=>x.kind==='pose').length,fields:addedFields||selected.filter(x=>x.kind==='background').length,missing}}
+
 function makeMask(image,size,rotation,flip,scale) {
   const width=size*scale,height=width*image.height/image.width;
   const cos=Math.abs(Math.cos(rotation)),sin=Math.abs(Math.sin(rotation));
@@ -135,172 +74,138 @@ function changeOverlap(){
   overlapNumber.value=value;overlapRange.value=value;
   state.settings.overlap={percent:value,style:overlapStyle.value};touch();
 }
-function chooseVacancy(cells, half, field, placed, priority, rnd, mask, limits) {
-  const total=cells.reduce((sum,c)=>sum+c.weight,0);
-  const candidates=[];
-  const cluster=limits.style==='mixed'&&limits.percent>0&&placed.length&&rnd()<.65;
-  for (let attempt=0;attempt<72;attempt++) {
-    let ticket=rnd()*total, cell=cells[cells.length-1];
-    for (const candidate of cells) { ticket-=candidate.weight; if(ticket<=0){cell=candidate;break;} }
-    const x=cell.left+(cell.right-cell.left)*rnd(), y=cell.top+(cell.bottom-cell.top)*rnd();
-    let clearance=Infinity;
-    for (const other of placed) {
-      const dx=Math.abs(x-other.x)*field.width, dy=Math.abs(y-other.y)*field.height;
-      const gapX=dx-(half.w+other.half.w)*field.width, gapY=dy-(half.h+other.half.h)*field.height;
-      const gap=Math.hypot(Math.max(0,gapX),Math.max(0,gapY))+Math.min(0,Math.max(gapX,gapY));
-      clearance=Math.min(clearance,gap);
-    }
-    const preferred=priority.some(a=>x>=a.x && x<=a.x+a.w && y>=a.y && y<=a.y+a.h);
-    const score=(placed.length?(cluster?-Math.abs(clearance+Math.min(half.w*field.width,half.h*field.height)*limits.percent/100):clearance):0)+(preferred ? .06*Math.min(field.width,field.height):0);
-    candidates.push({x,y,score});
-  }
-  let fallback=null;
-  for(const point of candidates.sort((a,b)=>b.score-a.score)){
-    const stencil={mask,left:Math.round(point.x*field.width*limits.scale-mask.w/2),top:Math.round(point.y*field.height*limits.scale-mask.h/2)};
-    const hits=[];
-    for(const other of placed){
-      const pixels=overlapStats(stencil,other.stencil);
-      if(pixels>Math.min(mask.area,other.stencil.mask.area)*limits.percent/100 ||
-         pixels+other.hidden>other.stencil.mask.area*.8)break;
-      hits.push(pixels);
-    }
-    if(hits.length===placed.length){
-      // Summing pair intersections is conservative when three sprites share pixels.
-      const result={x:point.x,y:point.y,stencil};
-      if(cluster && !hits.some(Boolean)){fallback ||= result;continue}
-      hits.forEach((n,i)=>placed[i].hidden+=n);
-      return result;
-    }
-  }
-  return fallback;
+
+const areaCanvas=document.getElementById('areaCanvas'),areaModal=document.getElementById('areaModal'),areaOverlay=document.getElementById('areaOverlay');
+const areaMode=document.getElementById('areaMode'),areaType=document.getElementById('areaType');
+let areaFieldId='',selectedArea='',areaWidth=1,areaHeight=1,gesture=null,polygonDraft=[],areaUndo=[],areaRedo=[],areaToken=0;
+function areaField(){return state.fields.find(f=>f.id===areaFieldId)}
+function selectedZone(){return areaField()?.areas?.find(a=>a.id===selectedArea)}
+function areaPoint(e){const p=areaCanvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(areaCanvas.getScreenCTM().inverse());return [Math.max(0,Math.min(1,q.x/areaWidth)),Math.max(0,Math.min(1,q.y/areaHeight))]}
+function svgPath(rings){return rings.map(r=>r.map(([x,y],i)=>(i?'L':'M')+(x*areaWidth)+' '+(y*areaHeight)).join(' ')+'Z').join(' ')}
+function commitAreas(next){
+  areaUndo.push(structuredClone(areaField().areas));if(areaUndo.length>30)areaUndo.shift();areaRedo=[];
+  areaField().areas=next;gesture=null;polygonDraft=[];refreshAreas();touch();
 }
-const areaCanvas=document.getElementById('areaCanvas');
-const areaModal=document.getElementById('areaModal');
-const areaType=document.getElementById('areaType');
-const areaList=document.getElementById('areaList');
-const areaMode=document.getElementById('areaMode');
-const areaArt=document.getElementById('areaArt');
-const areaOverlay=document.getElementById('areaOverlay');
-let areaFieldId='', selectedArea='', gesture=null, areaTicket=0;
-let areaWidth=1, areaHeight=1;
-const areaField=()=>state.fields.find(f=>f.id===areaFieldId);
-const clampArea=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
+function areaHistory(redo){
+  const from=redo?areaRedo:areaUndo,to=redo?areaUndo:areaRedo;if(!from.length)return;
+  to.push(areaField().areas);areaField().areas=from.pop();gesture=null;polygonDraft=[];refreshAreas();touch();
+}
 async function openAreaEditor(id){
-  const ticket=++areaTicket, field=state.fields.find(f=>f.id===id);
-  try {
-    const image=await loadImage(field.url);
-    if(ticket!==areaTicket)return;
-    areaFieldId=id; field.areas ||= []; gesture=null; selectedArea='';
-    areaWidth=image.naturalWidth; areaHeight=image.naturalHeight;
-    areaCanvas.setAttribute('viewBox',[0,0,areaWidth,areaHeight].join(' '));
-    areaCanvas.style.aspectRatio=areaWidth+' / '+areaHeight;
-    areaCanvas.style.width='min(100%, '+(65*areaWidth/areaHeight)+'vh)';
-    areaArt.setAttribute('width',areaWidth); areaArt.setAttribute('height',areaHeight);
-    areaArt.setAttribute('href',field.url);
-    areaMode.value='add';areaModal.classList.add('on');renderAreaList();drawAreas();
-  }catch(error){alert('背景を開けませんでした。画像を確認してください。')}
+  const token=++areaToken,f=state.fields.find(x=>x.id===id);
+  try{const im=await loadImage(f.url);if(token!==areaToken)return;
+    areaFieldId=id;f.areas||=[];areaWidth=im.naturalWidth;areaHeight=im.naturalHeight;selectedArea=f.areas[0]?.id||'';
+    gesture=null;areaUndo=[];areaRedo=[];polygonDraft=[];areaMode.value='rect';areaZoom.value=1;
+    areaCanvas.setAttribute('viewBox','0 0 '+areaWidth+' '+areaHeight);
+    areaArt.setAttribute('width',areaWidth);areaArt.setAttribute('height',areaHeight);areaArt.setAttribute('href',f.url);
+    areaModal.classList.add('on');zoomArea();refreshAreas();
+  }catch(e){alert('背景を開けませんでした。画像を確認してください。')}
 }
-function closeAreaEditor(){++areaTicket;gesture=null;areaModal.classList.remove('on');renderFields()}
-function areaPoint(e){
-  const point=areaCanvas.createSVGPoint();
-  point.x=e.clientX;point.y=e.clientY;
-  const local=point.matrixTransform(areaCanvas.getScreenCTM().inverse());
-  return {x:clampArea(local.x/areaWidth),y:clampArea(local.y/areaHeight)};
-}
-const areaGrips=[['nw',0,0],['n',.5,0],['ne',1,0],['e',1,.5],['se',1,1],['s',.5,1],['sw',0,1],['w',0,.5]];
-function gripPositions(a){
-  return areaGrips.map(([key,u,v])=>({key,x:(a.x+u*a.w)*areaWidth,y:(a.y+v*a.h)*areaHeight}));
-}
-function svgScale(){return Math.max(.00001,Math.hypot(areaCanvas.getScreenCTM().a,areaCanvas.getScreenCTM().b))}
+function closeAreaEditor(){++areaToken;gesture=null;polygonDraft=[];areaModal.classList.remove('on');renderFields()}
+function zoomArea(){const viewport=document.getElementById('areaViewport');areaCanvas.style.width=Math.max(1,Math.min(viewport.clientWidth,innerHeight*.59*areaWidth/areaHeight)*Number(areaZoom.value))+'px';areaCanvas.style.aspectRatio=areaWidth+'/'+areaHeight;drawAreas()}
 function drawAreas(){
   if(!areaField()||!areaModal.classList.contains('on'))return;
-  const items=areaField().areas.map(a=>gesture?.id===a.id?gesture.draft:a);
-  if(gesture?.action==='add')items.push(gesture.draft);
-  const colors={allow:'#15864b',avoid:'#c53737',priority:'#bc850b'};
-  let markup='';
-  for(const a of items){
-    const color=colors[a.type]||colors.allow;
-    markup+='<rect x="'+(a.x*areaWidth)+'" y="'+(a.y*areaHeight)+'" width="'+(a.w*areaWidth)+'" height="'+(a.h*areaHeight)+'" fill="'+color+'" fill-opacity=".23" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  let html='',items=areaField().areas,sel=selectedZone();const matrix=areaCanvas.getScreenCTM();if(!matrix)return;
+  const unit=1/Math.max(.0001,Math.hypot(matrix.a,matrix.b));
+  function dot(x,y,color){html+='<circle cx="'+x*areaWidth+'" cy="'+y*areaHeight+'" r="'+4.5*unit+'" fill="white" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/>'}
+  for(const raw of items){
+    const a=gesture?.draft&&raw.id===selectedArea?gesture.draft:raw;
+    const color={allow:'#159055',avoid:'#d64042',priority:'#da9816'}[a.type];
+    html+='<path d="'+svgPath(townGeometry().rings(a))+'" fill="'+color+'" fill-opacity=".25" fill-rule="evenodd" stroke="'+color+'" stroke-width="'+(raw.id===selectedArea?3:1.5)+'" vector-effect="non-scaling-stroke"/>';
+    if(raw.id===selectedArea&&['vertex','dropVertex','edge'].includes(areaMode.value))for(const ring of townGeometry().rings(a))for(const [x,y] of ring)dot(x,y,color);
+    if(raw.id===selectedArea&&areaMode.value==='scale'){const b=townBounds(a);for(const u of [0,.5,1])for(const v of [0,.5,1])if(u!==.5||v!==.5)dot(b.x+u*b.w,b.y+v*b.h,color)}
   }
-  const active=items.find(a=>a.id===selectedArea);
-  if(active&&areaMode.value==='edit'){
-    for(const g of gripPositions(active)){
-      markup+='<circle cx="'+g.x+'" cy="'+g.y+'" r="'+(5/svgScale())+'" fill="white" stroke="#075c84" stroke-width="2" vector-effect="non-scaling-stroke"/>';
-    }
+  const pts=gesture?.points||polygonDraft;
+  if(pts.length){let points=pts;if(areaMode.value==='rect'&&pts.length>1){const [x,y]=pts[0],[u,v]=pts.at(-1);points=[[x,y],[u,y],[u,v],[x,v],[x,y]]}
+    html+='<polyline points="'+points.map(([x,y])=>x*areaWidth+','+y*areaHeight).join(' ')+'" stroke="#177ba9" stroke-opacity=".7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(['brush','erase','split'].includes(areaMode.value)?(+brushSize.value*areaWidth/100):2*unit)+'"/>'}
+  areaOverlay.innerHTML=html;
+}
+function refreshAreas(){
+  const f=areaField();if(!f)return;if(!selectedZone())selectedArea=f.areas[0]?.id||'';
+  areaPick.replaceChildren(...f.areas.map((a,i)=>new Option((i+1)+' · '+({allow:'使用',avoid:'禁止',priority:'優先'}[a.type])+' '+(a.kind||''),a.id)));
+  areaPick.value=selectedArea;const a=selectedZone();
+  if(a){zoneLocked.checked=!!a.locked;areaKind.value=a.kind||'自由';areaDepth.value=a.depth||0;zoneScale.value=a.scale||1;zoneWeight.value=a.ratio??1;zoneDensity.value=a.density??1;zonePriority.value=a.priority??(a.type==='priority'?2:1);zoneCluster.value=a.cluster??25;zoneAngle.value=a.angle??180;}
+  const g=townGeometry().grid(f.areas,200,Math.max(1,Math.min(400,Math.round(200*areaHeight/areaWidth))));
+  areaMeasure.textContent='有効面積 '+(100*g.permitted/g.allow.length).toFixed(1)+'%（約 '+Math.round(areaWidth*areaHeight*g.permitted/g.allow.length).toLocaleString()+' px²）';
+  drawAreas();
+}
+function setZoneProps(){if(!selectedZone())return;
+  const update={locked:zoneLocked.checked,kind:areaKind.value,depth:+areaDepth.value,scale:Math.max(.1,+zoneScale.value),ratio:Math.max(0,+zoneWeight.value),density:Math.max(0,+zoneDensity.value),priority:Math.max(0,+zonePriority.value),cluster:Math.min(100,Math.max(0,+zoneCluster.value)),angle:Math.min(180,Math.max(0,+zoneAngle.value))};
+  commitAreas(areaField().areas.map(a=>a.id===selectedArea?{...a,...update}:a));
+}
+function updateSelected(a){commitAreas(areaField().areas.map(v=>v.id===a.id?a:v))}
+function newShape(rings){const a={id:ID(),type:areaType.value,rings};selectedArea=a.id;commitAreas([...areaField().areas,a])}
+function finishPolygon(){if(polygonDraft.length>=3)newShape([polygonDraft]);else alert('3点以上を指定してください。')}
+function convertArea(){const a=selectedZone();if(a){updateSelected({...a,rings:structuredClone(townGeometry().rings(a))});areaMode.value='vertex';drawAreas()}}
+function eraseZone(){if(selectedZone()&&confirm('選んだ範囲を削除しますか？'))commitAreas(areaField().areas.filter(a=>a.id!==selectedArea))}
+function nearestPart(rings,p,edge){
+  let best={dist:Infinity};const box=areaCanvas.getBoundingClientRect();
+  rings.forEach((r,ri)=>r.forEach(([x,y],i)=>{
+    const [a,b]=r[(i+1)%r.length],dx=(a-x)*box.width,dy=(b-y)*box.height,px=(p[0]-x)*box.width,py=(p[1]-y)*box.height;
+    const t=edge?Math.max(0,Math.min(1,(px*dx+py*dy)/(dx*dx+dy*dy||1))):0;
+    const dist=Math.hypot(px-t*dx,py-t*dy);if(dist<best.dist)best={ri,i,dist,xy:[x+(a-x)*t,y+(b-y)*t]};
+  }));return best;
+}
+function bitmapEdit(mode,points=[]){
+  const a=selectedZone();if(!a&&mode!=='brush')return;
+  const base=a||{id:ID(),type:areaType.value},all=areaField().areas;
+  const properties=o=>JSON.stringify([o.type,o.depth||0,o.scale||1,o.ratio??1,o.density??1,o.priority??(o.type==='priority'?2:1),o.cluster??25,o.angle??180,o.kind||'自由']);
+  const sources=mode==='merge'?all.filter(v=>properties(v)===properties(base)):a?[a]:[];
+  const w=Math.max(32,Math.round(400*areaWidth/Math.max(areaWidth,areaHeight))),h=Math.max(32,Math.round(400*areaHeight/Math.max(areaWidth,areaHeight)));
+  const {ctx}=areaBitmap(sources,w,h);
+  if(mode!=='merge'){
+    const radius=+brushSize.value*w/200;ctx.globalCompositeOperation=mode==='brush'?'source-over':'destination-out';
+    ctx.lineWidth=2*radius;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));ctx.stroke();
+    ctx.beginPath();ctx.arc(points[0][0]*w,points[0][1]*h,radius,0,2*Math.PI);ctx.fill();
   }
-  areaOverlay.innerHTML=markup;
+  const parts=pixelRegions(ctx);
+  const replacement=mode==='split'?parts.map((rings,i)=>({...base,id:i?ID():base.id,rings})):parts.length?[{...base,rings:parts.flat()}]:[];
+  const keep=all.filter(v=>!sources.includes(v));keep.splice(a?Math.min(all.indexOf(a),keep.length):keep.length,0,...replacement);
+  selectedArea=replacement[0]?.id||'';commitAreas(keep);
 }
-function setAreaMode(mode){
-  gesture=null;areaMode.value=mode;
-  if(mode==='edit'&&!selectedArea)selectedArea=areaField()?.areas.at(-1)?.id||'';
-  drawAreas();renderAreaList();
-}
-areaMode.onchange=()=>setAreaMode(areaMode.value);
-function areaHit(p,e){
-  const list=areaField().areas,active=list.find(a=>a.id===selectedArea);
-  if(active){
-    const handles=gripPositions(active).map(g=>({...g,d:Math.hypot(g.x-p.x*areaWidth,g.y-p.y*areaHeight)*svgScale()})).sort((a,b)=>a.d-b.d);
-    if(handles[0].d<=(e.pointerType==='mouse'?9:17))return {area:active,action:handles[0].key};
-  }
-  const inside=a=>p.x>=a.x&&p.y>=a.y&&p.x<=a.x+a.w&&p.y<=a.y+a.h;
-  const area=active&&inside(active)?active:[...list].reverse().find(inside);
-  return area?{area,action:'move'}:null;
-}
-function dragArea(start,base,point,action){
-  const dx=point.x-start.x,dy=point.y-start.y;
-  if(action==='add')return {...base,x:Math.min(start.x,point.x),y:Math.min(start.y,point.y),w:Math.abs(dx),h:Math.abs(dy)};
-  if(action==='move')return {...base,x:clampArea(base.x+dx,0,1-base.w),y:clampArea(base.y+dy,0,1-base.h)};
-  let l=base.x,t=base.y,r=l+base.w,b=t+base.h;
-  const minW=Math.min(base.w,.01),minH=Math.min(base.h,.01);
-  if(action.includes('w'))l=clampArea(l+dx,0,r-minW);
-  if(action.includes('e'))r=clampArea(r+dx,l+minW,1);
-  if(action.includes('n'))t=clampArea(t+dy,0,b-minH);
-  if(action.includes('s'))b=clampArea(b+dy,t+minH,1);
-  return {...base,x:l,y:t,w:r-l,h:b-t};
-}
+areaMode.onchange=()=>{gesture=null;polygonDraft=[];areaCanvas.style.touchAction=areaMode.value==='pan'?'pan-x pan-y':'none';drawAreas()};
 areaCanvas.addEventListener('pointerdown',e=>{
-  if(gesture||e.button!==0)return;
-  const start=areaPoint(e),hit=areaMode.value==='edit'?areaHit(start,e):{action:'add',area:{type:areaType.value,x:start.x,y:start.y,w:0,h:0}};
-  if(!hit)return;
-  selectedArea=hit.area.id||'';
-  gesture={pointer:e.pointerId,start,base:{...hit.area},action:hit.action,id:hit.area.id,draft:{...hit.area}};
-  areaCanvas.setPointerCapture(e.pointerId);e.preventDefault();drawAreas();
+  if(gesture||e.button!==0||areaMode.value==='pan')return;const p=areaPoint(e),mode=areaMode.value,a=selectedZone();
+  if(mode==='poly'){polygonDraft.push(p);drawAreas();return}
+  if(!a&&!['rect','free','brush'].includes(mode))return;
+  const rings=a?structuredClone(townGeometry().rings(a)):[];
+  const near=rings.length?nearestPart(rings,p,mode==='edge'):null;
+  if(['vertex','edge','dropVertex'].includes(mode)&&near.dist>24)return;
+  if(mode==='edge'){rings[near.ri].splice(near.i+1,0,near.xy);updateSelected({...a,rings});return}
+  if(mode==='dropVertex'){if(rings[near.ri].length>3){rings[near.ri].splice(near.i,1);updateSelected({...a,rings})}return}
+  let grip;
+  if(mode==='scale'){
+    const b=townBounds(a),box=areaCanvas.getBoundingClientRect();let best=Infinity;
+    for(const u of [0,.5,1])for(const v of [0,.5,1])if(u!==.5||v!==.5){
+      const d=Math.hypot((b.x+u*b.w-p[0])*box.width,(b.y+v*b.h-p[1])*box.height);if(d<best){best=d;grip=[u,v]}}
+    if(best>27)return;
+  }
+  gesture={pointer:e.pointerId,mode,points:[p],start:p,rings,near,base:a,grip};areaCanvas.setPointerCapture(e.pointerId);e.preventDefault();
 });
-function updateAreaDrag(e){
-  if(gesture?.pointer!==e.pointerId)return false;
-  gesture.draft=dragArea(gesture.start,gesture.base,areaPoint(e),gesture.action);return true;
+function moveGesture(e){
+  if(!gesture||gesture.pointer!==e.pointerId)return;const g=gesture,p=areaPoint(e),[sx,sy]=g.start,dx=p[0]-sx,dy=p[1]-sy;
+  if(['rect','free','brush','erase','split'].includes(g.mode)){g.points.push(p);return}
+  const b=townBounds(g.base),clip=(x,l,h)=>Math.max(l,Math.min(h,x));
+  g.draft={...g.base,rings:g.rings.map((r,ri)=>r.map(([x,y],i)=>{
+    if(g.mode==='vertex')return ri===g.near.ri&&i===g.near.i?p:[x,y];
+    if(g.mode==='move')return [x+clip(dx,-b.x,1-b.x-b.w),y+clip(dy,-b.y,1-b.y-b.h)];
+    const left=g.grip[0]===0,top=g.grip[1]===0,ax=b.x+(left?b.w:0),ay=b.y+(top?b.h:0);
+    const fx=clip((b.w+(left?-dx:dx))/(b.w||1),.03,(left?ax:1-ax)/(b.w||1)),fy=clip((b.h+(top?-dy:dy))/(b.h||1),.03,(top?ay:1-ay)/(b.h||1));
+    return [g.grip[0]===.5?x:ax+(x-ax)*fx,g.grip[1]===.5?y:ay+(y-ay)*fy];
+  }))};
 }
-areaCanvas.addEventListener('pointermove',e=>{if(updateAreaDrag(e))drawAreas()});
+areaCanvas.addEventListener('pointermove',e=>{if(gesture){moveGesture(e);drawAreas()}});
 areaCanvas.addEventListener('pointerup',e=>{
-  if(!updateAreaDrag(e))return;
-  const {draft,action,id}=gesture;gesture=null;
-  if(action==='add'){
-    if(draft.w>=.01&&draft.h>=.01){draft.id=ID();areaField().areas.push(draft);selectedArea=draft.id;touch()}
-  }else{
-    const area=areaField().areas.find(a=>a.id===id);
-    if(area){Object.assign(area,draft);touch()}
-  }
-  drawAreas();renderAreaList();
+  if(!gesture||gesture.pointer!==e.pointerId)return;moveGesture(e);const g=gesture;gesture=null;
+  if(g.draft)updateSelected(g.draft);
+  else if(g.mode==='rect'){const [x,y]=g.start,[u,v]=g.points.at(-1);if(Math.abs(u-x)>.002&&Math.abs(v-y)>.002){
+    const a={id:ID(),type:areaType.value,x:Math.min(x,u),y:Math.min(y,v),w:Math.abs(u-x),h:Math.abs(v-y)};selectedArea=a.id;commitAreas([...areaField().areas,a]);}}
+  else if(g.mode==='free'&&g.points.length>=3)newShape([g.points]);
+  else if(['erase','brush','split'].includes(g.mode))bitmapEdit(g.mode,g.points);
+  drawAreas();
 });
-function cancelAreaDrag(e){if(gesture?.pointer===e.pointerId){gesture=null;drawAreas()}}
-areaCanvas.addEventListener('pointercancel',cancelAreaDrag);
-areaCanvas.addEventListener('lostpointercapture',cancelAreaDrag);
-window.addEventListener('resize',drawAreas);
-function renderAreaList(){
-  areaList.replaceChildren();
-  for(const [i,a] of areaField().areas.entries()){
-    const row=document.createElement('div');row.className='row';
-    const edit=document.createElement('button'),del=document.createElement('button');
-    const name={allow:'使用',avoid:'禁止',priority:'優先'}[a.type];
-    edit.textContent=(i+1)+' · '+name+'エリアを編集（'+Math.round(a.w*100)+' × '+Math.round(a.h*100)+'%）';
-    if(selectedArea===a.id&&areaMode.value==='edit')edit.className='primary';
-    edit.onclick=()=>{selectedArea=a.id;setAreaMode('edit')};
-    del.textContent='削除';del.onclick=()=>removeArea(a.id);
-    row.append(edit,del);areaList.append(row);
-  }
-  if(!areaField().areas.length)areaList.textContent='エリア未指定の場合は背景全体を使います。';
-}
-function removeArea(id){let f=state.fields.find(x=>x.id===areaFieldId);f.areas=f.areas.filter(a=>a.id!==id);drawAreas();renderAreaList();touch()}function clearAreas(){if(confirm('この背景の配置エリアをすべて消しますか？')){state.fields.find(x=>x.id===areaFieldId).areas=[];drawAreas();renderAreaList();touch()}}
+areaCanvas.addEventListener('pointercancel',()=>{gesture=null;drawAreas()});
+
 function spawnWeight(c,p){let a=Number(c.weight),b=Number(p.weight);return(Number.isFinite(a)?Math.max(0,a):1)*(Number.isFinite(b)?Math.max(0,b):1)}function seeded(seed){let a=0;for(let i=0;i<seed.length;i++)a=(Math.imul(a,31)+seed.charCodeAt(i))>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function paperMessage(puzzle) {
   if(typeof puzzle.printMessage==='string')return puzzle.printMessage;
@@ -335,6 +240,11 @@ function planSearch(entries,count,wanted,mode,rnd) {
     }
     const answers=chosen.length;
     if(!answers)return [];
+    let feasible=true;
+    for(const e of entries.filter(p=>p.required)){if(poses.has(e.id))continue;if(!e.weight||reserved.has(e.art)||!permitted(e)||chosen.length>=count){feasible=false;break}add(e,false)}
+    for(const id of new Set(entries.filter(p=>p.requiredChar).map(p=>p.charId))){if(chars.has(id))continue;const choices=available.filter(e=>e.charId===id&&!reserved.has(e.art)&&permitted(e));
+      if(!choices.length||chosen.length>=count){feasible=false;break}add(pick(choices),false)}
+    if(!feasible)continue;
     while(chosen.length<count){
       const pool=available.filter(e=>!reserved.has(e.art)&&permitted(e));
       if(!pool.length)break;
@@ -389,59 +299,82 @@ async function fixTargetPoses(){
   renderTargets();await drawPuzzle(puzzle,false);genMsg.textContent='配置を保って正解を選び直しました。「問題を保存」で確定してください。';
 }
 
-async function generatePuzzle(){
-const field=state.fields.find(f=>f.id===pField.value);
-if(!field){genMsg.textContent='背景を選択してください。';return}
-const count=Math.max(1,Math.min(300,Math.floor(+pCount.value||25))),desiredTargets=Math.max(1,Math.floor(+tCount.value||3));
-const seed=pSeed.value||ID(),rnd=seeded(seed),mode=pDup.value,entries=[];
-try{
-  for(const c of state.characters.filter(c=>c.enabled)){
-    for(const p of c.poses.filter(p=>p.enabled)){
-      entries.push({c,p,id:p.id,charId:c.id,art:await artKey(p),weight:spawnWeight(c,p),
-        searchable:c.searchable!==false&&p.searchable!==false,charMax:c.maxCount,poseMax:p.maxCount});
-    }
+// Re-check the edited arrangement in its actual paint order. Old puzzles keep
+// their saved placement; the artist can decide whether to save an override.
+async function auditTown(puzzle){
+ const f=state.fields.find(f=>f.id===puzzle.fieldId);if(!f)return '';
+ const r={...defaultRules,...f.townRules,...puzzle.settings},W=puzzle.width,H=puzzle.height,scale=640/Math.max(W,H),w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
+ const get=managerImages(),g=townGeometry().grid(f.areas||[],w,h),owners=new Int16Array(w*h),shapes=[],warnings=new Set();
+ if(puzzle.front){const im=await get(puzzle.front),cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.drawImage(im,0,0,w,h);const d=c.getImageData(0,0,w,h).data;for(let i=0;i<owners.length;i++)if(d[i*4+3]>=128)owners[i]=-1}
+ const answers=new Set(puzzle.targets);
+ for(const item of [...puzzle.instances].sort((a,b)=>a.layer-b.layer)){
+   if(shapes.length%10===0)await new Promise(ok=>setTimeout(ok,0));
+   const im=await get(item.src||puzzle.assets?.[item.poseId]),size=item.size,hgt=size*im.height/im.width;
+   if(Math.max(size,hgt)*scale>1750){warnings.add('判定できるサイズの上限を超えています');continue}
+   const mask=makeMask(im,size,item.rotation||0,item.flip,scale),left=Math.round(item.x*w-mask.w/2),top=Math.round(item.y*h-mask.h/2);
+   const st={mask,left,top},idx=shapes.length+1;let outside=0;
+   if(!g.allow[Math.min(h-1,Math.floor(item.y*h))*w+Math.min(w-1,Math.floor(item.x*w))]&&r.contain==='center')warnings.add('中心が使用範囲外');
+   for(const prev of shapes){
+     if(prev.st.left+prev.st.mask.w<=left||left+mask.w<=prev.st.left||prev.st.top+prev.st.mask.h<=top||top+mask.h<=prev.st.top)continue;
+     if(overlapStats(prev.st,st)>Math.min(mask.area,prev.st.mask.area)*(r.overlapPercent??r.overlap??15)/100)warnings.add('重なり上限を超過');
+   }
+   for(let v=0;v<mask.h;v++)for(const [lo,hi] of mask.rows[v])for(let u=lo;u<hi;u++){
+     const x=left+u,y=top+v;if(x<0||y<0||x>=w||y>=h){outside++;continue}const k=y*w+x;
+     if(!g.allow[k])outside++;if(g.avoid[k])warnings.add('禁止範囲に侵入');if(owners[k]!==-1)owners[k]=idx;
+   }
+   if(r.contain!=='center'&&outside>mask.area*(r.spill||0)/100)warnings.add('使用範囲からはみ出し');
+   shapes.push({item,st});
+ }
+ const visible=new Int32Array(shapes.length+1);for(const k of owners)if(k>0)visible[k]++;
+ shapes.forEach(({item,st},i)=>{if(visible[i+1]<st.mask.area*(answers.has(item.id)?r.targetVisible??85:r.visible??60)/100)warnings.add(answers.has(item.id)?'正解の可視率不足':'通常キャラの可視率不足')});
+ return [...warnings].join('・');
+}
+let auditToken=0;
+async function auditCurrent(){const p=lastPuzzle,t=++auditToken;if(!p)return;
+ try{const warning=await auditTown(p);if(t===auditToken&&p===lastPuzzle)genMsg.textContent=warning?'配置の確認：'+warning:'配置範囲・重なり・可視率を確認しました。'}catch(error){if(t===auditToken)genMsg.textContent='配置を確認できません：'+error.message}}
+
+async function generatePuzzle(){return generateTownPuzzle()}
+let boardPaintToken=0;
+const previewImages=new Map();
+function previewImage(src){
+  if(!previewImages.has(src)){
+    if(previewImages.size>=128)previewImages.delete(previewImages.keys().next().value);
+    previewImages.set(src,loadImage(src).catch(error=>{previewImages.delete(src);throw error}));
   }
-}catch(error){genMsg.textContent='ポーズ画像を確認できません。HTTPSまたはlocalhostで開き、再生成してください。';return}
-const plan=planSearch(entries,count,desiredTargets,mode,rnd);
-const chosen=plan.map(s=>s.entry),targetN=plan.filter(s=>s.target).length;
-if(!targetN){genMsg.textContent='正解にできる有効なポーズがありません。素材設定を確認してください。';return}
-if(chosen.length<count||targetN<desiredTargets){
-  genMsg.textContent='正解ポーズを各1体にすると、現在の素材と条件で配置できたのは '+chosen.length+'/'+count+' 体（正解 '+targetN+'/'+desiredTargets+' 種類）です。別のポーズを追加するか、希望数を減らしてください。';
-  if(!confirm(genMsg.textContent+' この数で生成しますか？'))return;
+  return previewImages.get(src);
 }
-let W=field.width,H=field.height,short=Math.min(W,H),base=short*(+pSize.value||8)/100,variation=+pVar.value||0;
-const strips=fieldStrips(field.areas||[]), priority=(field.areas||[]).filter(a=>a.type==='priority');
-const placed=[], instances=[], images=new Map();
-const limits={percent:Number(overlapNumber.value),style:overlapStyle.value,scale:1024/Math.max(W,H)};
-for (const {c,p} of chosen) {
-  const size=base*(1+(rnd()*2-1)*variation)*(charSizeOn.checked?c.size:1)*(poseSizeOn.checked?(p.scale||1):1);
-  const rotation=allowRotate.checked && c.allowRotate && p.allowRotate!==false ? (rnd()-.5)*.45 : 0;
-  const flip=allowFlip.checked && c.allowFlip && p.allowFlip!==false && rnd()<.5;
-  let aspect=p.height/p.width;
-  if(!(aspect>0 && Number.isFinite(aspect))){const im=await loadImage(p.url);aspect=im.height/im.width;}
-  const half=rotatedHalfSize(size,aspect,rotation,field);
-  const cells=placementCells(strips,half);
-  if(!cells.length){genMsg.textContent=c.name+'（'+p.name+'）が指定エリアに収まりません。共通サイズを小さくするか、使用エリアを広げてください。';return;}
-  let im=images.get(p.url);
-  try{if(!im){im=await loadImage(p.url);images.set(p.url,im)}}catch(error){genMsg.textContent=p.name+' の画像を読み込めません。';return}
-  const mask=makeMask(im,size,rotation,flip,limits.scale);
-  if(!mask.area){genMsg.textContent=p.name+' の描画部分が小さすぎます。サイズまたは素材を確認してください。';return;}
-  const result=chooseVacancy(cells,half,field,placed,priority,rnd,mask,limits);
-  if(!result){genMsg.textContent=placed.length+'/'+chosen.length+' 体の段階で配置候補が尽きました。サイズ・数を減らすか、許容率や使用エリアを広げて再生成してください。';return;}
-  const point={x:result.x,y:result.y};
-  placed.push({...point,half,stencil:result.stencil,hidden:0});
-  instances.push({id:ID(),charId:c.id,poseId:p.id,src:p.url,...point,size,aspect,rotation,flip,layer:instances.length,locked:false,name:c.name,poseName:p.name});
+async function drawPuzzle(p,answer){
+  const token=++boardPaintToken,images=new Map(),bg=await previewImage(p.background);
+  for(const x of p.instances){
+    if(token!==boardPaintToken)return;
+    if(!images.has(x.src))images.set(x.src,await previewImage(x.src));
+  }
+  const front=p.front?await previewImage(p.front):null;if(token!==boardPaintToken)return;
+  if(board.width!==p.width)board.width=p.width;if(board.height!==p.height)board.height=p.height;
+  const ctx=board.getContext('2d');ctx.clearRect(0,0,p.width,p.height);ctx.drawImage(bg,0,0,p.width,p.height);
+  function transform(item){ctx.translate(item.x*p.width,item.y*p.height);ctx.rotate(item.rotation||0);ctx.scale(item.flip?-1:1,1)}
+  for(const item of [...p.instances].sort((a,b)=>a.layer-b.layer)){
+    const im=images.get(item.src),h=item.size*im.height/im.width;ctx.save();transform(item);
+    ctx.drawImage(im,-item.size/2,-h/2,item.size,h);ctx.restore();
+  }
+  if(front)ctx.drawImage(front,0,0,p.width,p.height);
+  if(answer)for(const item of p.instances.filter(x=>p.targets.includes(x.id))){
+    const im=images.get(item.src);ctx.save();transform(item);ctx.strokeStyle='#e60026';ctx.lineWidth=Math.max(2,p.width*.004);
+    townMark(ctx,item,item.size,item.size*im.height/im.width);ctx.restore();
+  }
 }
-const indices=plan.flatMap((slot,i)=>slot.target?[i]:[]);lastPuzzle={id:ID(),name:pName.value||'マリンサーチ',printMessage:document.getElementById('printMessage').value,fieldId:field.id,fieldName:field.name,background:field.url,width:W,height:H,seed,settings:{count,size:base,dup:mode,overlapPercent:limits.percent,overlapStyle:limits.style},instances,targets:indices.map(i=>instances[i].id),createdAt:Date.now(),updatedAt:Date.now()};await drawPuzzle(lastPuzzle,false);renderTargets();genMsg.textContent=`生成完了：${instances.length}体 / 探索対象 ${indices.length}体 / シード ${seed}${targetN<desiredTargets?' / 探索対象不足':''}`}
-async function drawPuzzle(p,answer){let c=board,ctx=c.getContext('2d');c.width=p.width;c.height=p.height;let bg=await loadImage(p.background);ctx.drawImage(bg,0,0,c.width,c.height);for(const x of [...p.instances].sort((a,b)=>a.layer-b.layer)){let im=await loadImage(x.src),w=x.size,h=w*im.height/im.width;ctx.save();ctx.translate(x.x*c.width,x.y*c.height);ctx.rotate(x.rotation||0);ctx.scale(x.flip?-1:1,1);ctx.drawImage(im,-w/2,-h/2,w,h);if(answer&&p.targets.includes(x.id)){ctx.strokeStyle='#e60026';ctx.lineWidth=Math.max(c.width*.005,5);ctx.beginPath();ctx.ellipse(0,0,w*.58,h*.58,0,0,Math.PI*2);ctx.stroke()}ctx.restore()}}
-let editMode=false,dragging=null,selectedInstanceId='';function toggleEditMode(){editMode=!editMode;editToggle.textContent='配置を手動編集：'+(editMode?'ON':'OFF');board.style.touchAction=editMode?'none':'pan-x pan-y'}function boardPoint(e){let r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*board.width/r.width,y:(e.clientY-r.top)*board.height/r.height}}function zoneViolationCount(){let f=state.fields.find(f=>f.id===lastPuzzle?.fieldId);if(!f||!lastPuzzle)return 0;const strips=fieldStrips(f.areas||[]);return lastPuzzle.instances.filter(x=>{
-const pose=state.characters.find(c=>c.id===x.charId)?.poses.find(p=>p.id===x.poseId);
-const half=rotatedHalfSize(x.size,x.aspect||pose?.height/pose?.width||1,x.rotation||0,lastPuzzle);
-return !safeRows(strips,x.x,half.w,half.h).some(([lo,hi])=>x.y>=lo-1e-10 && x.y<=hi+1e-10);
-}).length}function warnZoneViolation(){let n=zoneViolationCount();if(n)genMsg.textContent=`配置エリア外または禁止エリア内のキャラクターが${n}体あります。手動移動後に位置を確認してください。`}function syncFineControls(){if(!lastPuzzle)return;instancePick.innerHTML=lastPuzzle.instances.map(x=>`<option value="${x.id}">${esc(x.name)}：${esc(x.poseName)}</option>`).join('');instancePick.value=selectedInstanceId;let x=lastPuzzle.instances.find(x=>x.id===selectedInstanceId);if(!x)return;let short=Math.min(lastPuzzle.width,lastPuzzle.height);fineX.value=(x.x*100).toFixed(1);fineY.value=(x.y*100).toFixed(1);fineSize.value=(x.size/short*100).toFixed(1);fineAngle.value=(x.rotation*180/Math.PI).toFixed(0)}function selectInstance(id){selectedInstanceId=id;syncFineControls()}function applyFineEdit(){let x=lastPuzzle?.instances.find(x=>x.id===selectedInstanceId);if(!x)return;x.x=Math.max(0,Math.min(1,(+fineX.value||0)/100));x.y=Math.max(0,Math.min(1,(+fineY.value||0)/100));x.size=Math.max(1,Math.min(Math.min(lastPuzzle.width,lastPuzzle.height),(+fineSize.value||.1)/100*Math.min(lastPuzzle.width,lastPuzzle.height)));x.rotation=(+fineAngle.value||0)*Math.PI/180;x.locked=true;drawPuzzle(lastPuzzle,false);warnZoneViolation();touch()}function nudgeSelected(dx,dy){let x=lastPuzzle?.instances.find(x=>x.id===selectedInstanceId);if(!x)return;x.x=Math.max(0,Math.min(1,x.x+dx/100));x.y=Math.max(0,Math.min(1,x.y+dy/100));syncFineControls();drawPuzzle(lastPuzzle,false);warnZoneViolation();touch()}board.addEventListener('pointerdown',e=>{if(!editMode||!lastPuzzle)return;let q=boardPoint(e),hit=[...lastPuzzle.instances].reverse().find(x=>Math.hypot(q.x-x.x*board.width,q.y-x.y*board.height)<x.size*.6);if(hit){dragging=hit;selectedInstanceId=hit.id;syncFineControls();board.setPointerCapture(e.pointerId);e.preventDefault()}});board.addEventListener('pointermove',e=>{if(!dragging)return;let q=boardPoint(e);dragging.x=Math.max(0,Math.min(1,q.x/board.width));dragging.y=Math.max(0,Math.min(1,q.y/board.height));syncFineControls();drawPuzzle(lastPuzzle,false);warnZoneViolation()});board.addEventListener('pointerup',()=>{if(dragging){dragging.locked=true;dragging=null;touch()}});board.addEventListener('pointercancel',()=>dragging=null);
+
+let editMode=false,dragging=null,selectedInstanceId='';function toggleEditMode(){editMode=!editMode;editToggle.textContent='配置を手動編集：'+(editMode?'ON':'OFF');board.style.touchAction=editMode?'none':'pan-x pan-y'}function boardPoint(e){let r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*board.width/r.width,y:(e.clientY-r.top)*board.height/r.height}}function zoneViolationCount(){const f=state.fields.find(f=>f.id===lastPuzzle?.fieldId);if(!f||!lastPuzzle)return 0;
+const g=townGeometry().grid(f.areas||[],160,120);return lastPuzzle.instances.filter(o=>!g.allow[Math.floor(o.y*120)*160+Math.floor(o.x*160)]).length}
+function warnZoneViolation(){let n=zoneViolationCount();if(n)genMsg.textContent=`配置エリア外または禁止エリア内のキャラクターが${n}体あります。手動移動後に位置を確認してください。`}function syncFineControls(){if(!lastPuzzle)return;instancePick.innerHTML=lastPuzzle.instances.map(x=>`<option value="${x.id}">${esc(x.name)}：${esc(x.poseName)}</option>`).join('');instancePick.value=selectedInstanceId;let x=lastPuzzle.instances.find(x=>x.id===selectedInstanceId);if(!x)return;let short=Math.min(lastPuzzle.width,lastPuzzle.height);fineX.value=(x.x*100).toFixed(1);fineY.value=(x.y*100).toFixed(1);fineSize.value=(x.size/short*100).toFixed(1);fineAngle.value=(x.rotation*180/Math.PI).toFixed(0)}function selectInstance(id){selectedInstanceId=id;syncFineControls()}function applyFineEdit(){let x=lastPuzzle?.instances.find(x=>x.id===selectedInstanceId);if(!x)return;x.x=Math.max(0,Math.min(1,(+fineX.value||0)/100));x.y=Math.max(0,Math.min(1,(+fineY.value||0)/100));x.size=Math.max(1,Math.min(Math.min(lastPuzzle.width,lastPuzzle.height),(+fineSize.value||.1)/100*Math.min(lastPuzzle.width,lastPuzzle.height)));x.rotation=(+fineAngle.value||0)*Math.PI/180;x.locked=true;drawPuzzle(lastPuzzle,false);auditCurrent();touch()}function nudgeSelected(dx,dy){let x=lastPuzzle?.instances.find(x=>x.id===selectedInstanceId);if(!x)return;x.x=Math.max(0,Math.min(1,x.x+dx/100));x.y=Math.max(0,Math.min(1,x.y+dy/100));syncFineControls();drawPuzzle(lastPuzzle,false);auditCurrent();touch()}board.addEventListener('pointerdown',e=>{if(!editMode||!lastPuzzle)return;let q=boardPoint(e),hit=[...lastPuzzle.instances].reverse().find(x=>Math.hypot(q.x-x.x*board.width,q.y-x.y*board.height)<x.size*.6);if(hit){dragging=hit;selectedInstanceId=hit.id;syncFineControls();board.setPointerCapture(e.pointerId);e.preventDefault()}});board.addEventListener('pointermove',e=>{if(!dragging)return;let q=boardPoint(e);dragging.x=Math.max(0,Math.min(1,q.x/board.width));dragging.y=Math.max(0,Math.min(1,q.y/board.height));syncFineControls();drawPuzzle(lastPuzzle,false);warnZoneViolation()});board.addEventListener('pointerup',()=>{if(dragging){dragging.locked=true;dragging=null;touch();auditCurrent()}});board.addEventListener('pointercancel',()=>dragging=null);
 function renderTargets(){targetList.innerHTML=(lastPuzzle?.targets||[]).map(id=>{let x=lastPuzzle.instances.find(i=>i.id===id);return `<div class="targetrow"><img src="${x.src}"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.poseName)}</div></div></div>`}).join('');if(lastPuzzle){selectedInstanceId=lastPuzzle.instances[0]?.id||'';syncFineControls()}}
-async function savePuzzle(){if(!lastPuzzle)return alert('先に問題を生成してください');let clone=JSON.parse(JSON.stringify(lastPuzzle));clone.assets=clone.assets||{};for(const x of clone.instances){let c=state.characters.find(c=>c.id===x.charId),p=c?.poses.find(p=>p.id===x.poseId);if(p&&!clone.assets[p.id])clone.assets[p.id]=await dataURL(p.blob);delete x.src}const existing=state.puzzles.findIndex(p=>p.id===clone.id);clone.updatedAt=Date.now();if(existing<0)state.puzzles.unshift(clone);else state.puzzles[existing]=clone;renderPuzzles();touch();toast('問題を保存しました')}
-function renderPuzzles(){puzzleList.innerHTML=state.puzzles.map(p=>`<div class="fieldcard"><div>🧩</div><div><b>${esc(p.name)}</b><div class="muted">${p.instances.length}体 ・ ${new Date(p.createdAt).toLocaleDateString('ja-JP')} ・ ${esc(p.fieldName)}</div></div><div class="actions row"><button onclick="loadPuzzle('${p.id}')">開く</button><button onclick="printSaved('${p.id}')">印刷</button><button class="danger" onclick="deletePuzzle('${p.id}')">削除</button></div></div>`).join('')||'<p class="muted">保存済み問題はありません。</p>'}async function loadPuzzle(id){lastPuzzle=structuredClone(state.puzzles.find(p=>p.id===id));document.getElementById('printMessage').value=paperMessage(lastPuzzle);pName.value=lastPuzzle.name;overlapNumber.value=overlapRange.value=lastPuzzle.settings?.overlapPercent??state.settings.overlap?.percent??15;overlapStyle.value=lastPuzzle.settings?.overlapStyle||state.settings.overlap?.style||"spread";for(const x of lastPuzzle.instances)x.src=lastPuzzle.assets?.[x.poseId]||'';await drawPuzzle(lastPuzzle,false);renderTargets();genMsg.textContent='保存済み問題を読み込みました。';document.querySelectorAll('.tab')[3].click()}function deletePuzzle(id){if(confirm('保存済み問題を削除しますか？')){state.puzzles=state.puzzles.filter(p=>p.id!==id);renderPuzzles();touch()}}
+async function savePuzzle(){if(!lastPuzzle)return alert('先に問題を生成してください');let warning;try{warning=await auditTown(lastPuzzle)}catch(e){alert('配置を検証できませんでした：'+e.message);return}
+if(warning&&!confirm(warning+'。この手動配置を保存しますか？'))return;
+let clone=JSON.parse(JSON.stringify(lastPuzzle));const sourceField=state.fields.find(f=>f.id===clone.fieldId);
+if(clone.background?.startsWith('blob:')&&sourceField?.blob)clone.background=await dataURL(sourceField.blob);clone.assets=clone.assets||{};for(const x of clone.instances){let c=state.characters.find(c=>c.id===x.charId),p=c?.poses.find(p=>p.id===x.poseId);if(p&&!clone.assets[p.id])clone.assets[p.id]=await dataURL(p.blob);delete x.src}const existing=state.puzzles.findIndex(p=>p.id===clone.id);clone.updatedAt=Date.now();if(existing<0)state.puzzles.unshift(clone);else state.puzzles[existing]=clone;renderPuzzles();touch();toast('問題を保存しました')}
+function renderPuzzles(){puzzleList.innerHTML=state.puzzles.map(p=>`<div class="fieldcard"><div>🧩</div><div><b>${esc(p.name)}</b><div class="muted">${p.instances.length}体 ・ ${new Date(p.createdAt).toLocaleDateString('ja-JP')} ・ ${esc(p.fieldName)}</div></div><div class="actions row"><button onclick="loadPuzzle('${p.id}')">開く</button><button onclick="printSaved('${p.id}')">印刷</button><button class="danger" onclick="deletePuzzle('${p.id}')">削除</button></div></div>`).join('')||'<p class="muted">保存済み問題はありません。</p>'}async function loadPuzzle(id){lastPuzzle=structuredClone(state.puzzles.find(p=>p.id===id));
+if(lastPuzzle.background?.startsWith('blob:'))lastPuzzle.background=state.fields.find(f=>f.id===lastPuzzle.fieldId)?.url||lastPuzzle.background;
+if(state.fields.some(f=>f.id===lastPuzzle.fieldId)){pField.value=lastPuzzle.fieldId;restoreTown(true)}document.getElementById('printMessage').value=paperMessage(lastPuzzle);pName.value=lastPuzzle.name;overlapNumber.value=overlapRange.value=lastPuzzle.settings?.overlapPercent??state.settings.overlap?.percent??15;overlapStyle.value=lastPuzzle.settings?.overlapStyle||state.settings.overlap?.style||"spread";for(const x of lastPuzzle.instances)x.src=lastPuzzle.assets?.[x.poseId]||'';await drawPuzzle(lastPuzzle,false);renderTargets();genMsg.textContent='保存済み問題を読み込みました。';document.querySelectorAll('.tab')[3].click()}function deletePuzzle(id){if(confirm('保存済み問題を削除しますか？')){state.puzzles=state.puzzles.filter(p=>p.id!==id);renderPuzzles();touch()}}
 function renderDash(){stats.innerHTML=[['キャラクター',state.characters.length],['ポーズ',state.characters.reduce((n,c)=>n+c.poses.length,0)],['背景',state.fields.length],['保存済み問題',state.puzzles.length],['原画像容量',fmt(state.characters.flatMap(c=>c.poses).concat(state.fields).reduce((n,x)=>n+x.size,0))]].map(([k,v])=>`<div class="panel"><b>${v}</b><div class="muted">${k}</div></div>`).join('')}
 function fmt(n){return n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(2)} MB`}
 function newSeed(){pSeed.value=ID();generatePuzzle()}
@@ -488,7 +421,7 @@ function drawPrintMarks(ctx,puzzle,layout,targets,images) {
     const im=images.get(item.src),w=item.size*scale,h=w*im.height/im.width;
     ctx.save();ctx.translate(item.x*layout.w,item.y*layout.h);ctx.rotate(item.rotation||0);
     ctx.strokeStyle='#df143a';ctx.lineWidth=.8;ctx.beginPath();
-    ctx.ellipse(0,0,w*.58,h*.58,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+    ctx.scale(item.flip?-1:1,1);townMark(ctx,item,w,h);ctx.restore();
   }
   ctx.restore();
 }
@@ -553,7 +486,7 @@ async function exportPrint(puzzle=lastPuzzle){
     const ctx=canvas.getContext('2d');
     ctx.scale(canvas.width/layout.width,canvas.height/layout.height);
     ctx.fillStyle='white';ctx.fillRect(0,0,layout.width,layout.height);
-    drawPrintScene(ctx,snapshot,layout,bg,images);
+    drawPrintScene(ctx,snapshot,layout,bg,images);if(puzzle.front){const fg=await loadImage(puzzle.front);ctx.drawImage(fg,layout.x,layout.y,layout.w,layout.h)}
     drawPrintTargets(ctx,layout,targets,images,false,paperMessage(puzzle));
     const problem=await printCanvasJPEG(canvas);
     ctx.fillStyle='white';ctx.fillRect(layout.margin,layout.margin,layout.stripW,layout.stripH);
@@ -574,7 +507,10 @@ function zipStore(files){let parts=[],central=[],offset=0,te=new TextEncoder(),c
 function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}async function serialized(){let s=structuredClone(state);for(const c of s.characters)for(const p of c.poses){delete p.url;if(p.blob instanceof Blob)p.blob=await dataURL(p.blob)}for(const f of s.fields){delete f.url;if(f.blob instanceof Blob)f.blob=await dataURL(f.blob)}return s}
 async function backupAll(){let s=await serialized(),bytes=new TextEncoder().encode(JSON.stringify({format:'MARINE_SEARCH_BACKUP',version:1,createdAt:Date.now(),state:s}));download(zipStore([{name:'marine-search-backup.json',bytes}]),'MARINE_SEARCH_BACKUP.zip');dataMsg.textContent='原画像を含むバックアップを作成しました。'}async function backupJSON(){let s=await serialized();download(new Blob([JSON.stringify({format:'MARINE_SEARCH_JSON',version:1,state:s})],{type:'application/json'}),'MARINE_SEARCH_SETTINGS.json')}
 async function readZip(blob){let b=new Uint8Array(await blob.arrayBuffer()),dv=new DataView(b.buffer),out=[];let dec=new TextDecoder;for(let i=0;i<b.length-30;){if(dv.getUint32(i,true)!==0x04034b50){i++;continue}let method=dv.getUint16(i+8,true),size=dv.getUint32(i+18,true),nl=dv.getUint16(i+26,true),el=dv.getUint16(i+28,true),start=i+30+nl+el;if(method!==0)throw Error('圧縮方式が未対応です。ZIPを非圧縮形式で再出力してください。');out.push({name:dec.decode(b.slice(i+30,i+30+nl)),bytes:b.slice(start,start+size)});i=start+size}return out}
-async function restoreZip(file){if(!file)return;try{if(!confirm('復元前に現在のデータをバックアップしましたか？復元すると現在のデータを置き換えます。'))return;let files=await readZip(file),entry=files.find(x=>x.name==='marine-search-backup.json');if(!entry)throw Error('バックアップJSONが見つかりません');let payload=JSON.parse(new TextDecoder().decode(entry.bytes));if(payload.format!=='MARINE_SEARCH_BACKUP'||!payload.state)throw Error('形式またはバージョンが違います');let next=payload.state;for(const c of next.characters||[])for(const p of c.poses||[]){p.blob=await (await fetch(p.blob)).blob();p.url=URL.createObjectURL(p.blob)}for(const f of next.fields||[]){f.blob=await (await fetch(f.blob)).blob();f.url=URL.createObjectURL(f.blob)}state=next;await save();renderAll();dataMsg.textContent='復元しました。'}catch(e){dataMsg.textContent='復元失敗: '+e.message}}
+async function restoreZip(file){if(!file)return;try{if(!confirm('復元前に現在のデータをバックアップしましたか？復元すると現在のデータを置き換えます。'))return;let files=await readZip(file),entry=files.find(x=>x.name==='marine-search-backup.json');if(!entry)throw Error('バックアップJSONが見つかりません');let payload=JSON.parse(new TextDecoder().decode(entry.bytes));if(payload.format!=='MARINE_SEARCH_BACKUP'||!payload.state)throw Error('形式またはバージョンが違います');let next=payload.state;for(const c of next.characters||[])for(const p of c.poses||[]){p.blob=await (await fetch(p.blob)).blob();p.url=URL.createObjectURL(p.blob)}for(const f of next.fields||[]){f.blob=await (await fetch(f.blob)).blob();f.url=URL.createObjectURL(f.blob)}if(!Array.isArray(next.characters)||!Array.isArray(next.fields)||!Array.isArray(next.puzzles)||!next.settings)throw Error('データ構造を確認できません');
+const disk=structuredClone(next);for(const c of disk.characters)for(const p of c.poses)delete p.url;for(const f of disk.fields)delete f.url;
+await dbPut(disk);state=next;currentTown='';lastPuzzle=null;await Promise.resolve();renderAll();
+dataMsg.textContent='復元しました。'}catch(e){dataMsg.textContent='復元失敗: '+e.message}}
 function clearAll(){if(!confirm('全素材・問題を完全に削除します。事前にバックアップしましたか？'))return;state={characters:[],fields:[],puzzles:[],settings:{restoreUI:true,open:{}}};renderAll();save()}
 function getPublicRules(){
   const bounded=(input,min,max)=>{
@@ -582,7 +518,7 @@ function getPublicRules(){
     if(!input.value.trim()||!Number.isFinite(number)||number<min||number>max)throw Error('問題生成の数値が範囲外です。入力値を確認してください。');
     return number;
   };
-  const rules={count:bounded(pCount,1,300),targets:bounded(tCount,1,20),size:bounded(pSize,.5,80),
+  const rules={...readTown(),count:bounded(pCount,1,450),targets:bounded(tCount,1,20),size:bounded(pSize,.5,80),
     variation:Number(pVar.value),dup:pDup.value,charScale:charSizeOn.checked,poseScale:poseSizeOn.checked,
     rotate:allowRotate.checked,flip:allowFlip.checked,overlap:bounded(overlapNumber,0,100),
     style:overlapStyle.value,fieldId:publicScope.value==='one'?pField.value:'',scope:publicScope.value};
@@ -601,7 +537,7 @@ function showPublicRules(){
     '回転 '+(r.rotate?'ON':'OFF'),'反転 '+(r.flip?'ON':'OFF')].join(' ｜ ');
 }
 function applyPublicRules(){
-  try{state.settings.publicRules=getPublicRules();showPublicRules();touch();exportMsg.textContent='公開用の生成条件を設定しました。'}
+  try{state.settings.publicRules=getPublicRules();state.settings.webFieldRules=Object.fromEntries(state.fields.map(f=>[f.id,f===currentField()?readTown():{...defaultRules,...f.townRules}]));showPublicRules();touch();exportMsg.textContent='公開用の生成条件を設定しました。'}
   catch(error){exportMsg.textContent=error.message}
 }
 function startWebSearch(){
@@ -631,43 +567,25 @@ function startWebSearch(){
       c.save();c.translate(item.x*board.width,item.y*board.height);c.rotate(item.angle);c.scale(item.flip?-1:1,1);
       c.drawImage(item.im,-item.w/2,-item.h/2,item.w,item.h);c.restore();
     }
+    if(active.foreground)c.drawImage(active.foreground,0,0,board.width,board.height);
     for(const item of answers.filter(i=>reveal||found.has(i))){
       c.save();c.translate(item.x*board.width,item.y*board.height);c.rotate(item.angle);
-      c.strokeStyle='#d9183d';c.lineWidth=Math.max(2,board.width*.004);c.beginPath();
-      c.ellipse(0,0,item.w*.58,item.h*.58,0,0,Math.PI*2);c.stroke();c.restore();
+      c.scale(item.flip?-1:1,1);c.strokeStyle='#d9183d';c.lineWidth=Math.max(2,board.width*.004);
+      townMark(c,item,item.w,item.h);c.restore();
     }
   }
   async function game(){
     if(!data)return;
-    const token=++run,f=data.fields.find(x=>x.id===field.value)||data.fields[0],r=data.rules;
+    const token=++run,f=data.fields.find(x=>x.id===field.value)||data.fields[0],r=f.rules||data.rules;
     active=null;found.clear();reveal=false;targetList();board.getContext('2d').clearRect(0,0,board.width,board.height);
     msg.textContent='問題を作っています…';
     try{
-      const bg=await image(f.path);
-      const dims={width:bg.naturalWidth,height:bg.naturalHeight};
       const pool=data.characters.flatMap(c=>c.poses.map(p=>({...p,charId:c.id,charName:c.name})));
-      const strips=fieldStrips(f.areas),priority=f.areas.filter(a=>a.type==='priority');
-      const limits={percent:r.overlap,style:r.style,scale:1024/Math.max(dims.width,dims.height)};
-      for(let attempt=0;attempt<4;attempt++){
-        const plan=planSearch(pool,r.count,r.targets,r.dup,Math.random);
-        if(plan.length!==r.count||plan.filter(x=>x.target).length!==r.targets)continue;
-        const placed=[],items=[],answers=[];
-        for(const slot of plan){
-          if(token!==run)return;
-          const p=slot.entry,im=await image(p.path);
-          const w=Math.min(dims.width,dims.height)*r.size/100*(1+(Math.random()*2-1)*r.variation)*(r.charScale?p.characterScale:1)*(r.poseScale?p.poseScale:1);
-          const angle=r.rotate&&p.rotate?(Math.random()-.5)*.45:0,flip=r.flip&&p.flip&&Math.random()<.5;
-          const h=w*im.height/im.width,half=rotatedHalfSize(w,h/w,angle,dims);
-          const cells=placementCells(strips,half);if(!cells.length)break;
-          const mask=makeMask(im,w,angle,flip,limits.scale);if(!mask.area)break;
-          const point=chooseVacancy(cells,half,dims,placed,priority,Math.random,mask,limits);if(!point)break;
-          const item={pose:p,im,w,h,angle,flip,x:point.x,y:point.y,stencil:point.stencil};
-          placed.push({...point,half,hidden:0});items.push(item);if(slot.target)answers.push(item);
-          if(items.length%8===0)await new Promise(ok=>setTimeout(ok,0));
-        }
+      for(let attempt=0;attempt<3;attempt++){
+        const res=await townPlace(f,r,pool,image,Math.random,(n,total)=>{if(token===run)msg.textContent='問題を作っています '+n+'/'+total},()=>token!==run);
         if(token!==run)return;
-        if(items.length!==r.count)continue;
-        active={bg,items,answers,scale:limits.scale};board.width=dims.width;board.height=dims.height;
+        if(res.items.length!==r.count||res.answers.length!==r.targets)continue;
+        active=res;board.width=res.bg.naturalWidth;board.height=res.bg.naturalHeight;
         paint();targetList();msg.textContent='見本と同じポーズをそれぞれ1体ずつ探してね！';return;
       }
       throw Error('指定条件で配置できませんでした。「新しい問題」で再挑戦できます。');
@@ -677,7 +595,7 @@ function startWebSearch(){
     if(!active||reveal)return;
     const rect=board.getBoundingClientRect(),sx=Math.floor((e.clientX-rect.left)*board.width/rect.width*active.scale),
       sy=Math.floor((e.clientY-rect.top)*board.height/rect.height*active.scale);
-    const hit=[...active.items].reverse().find(item=>{
+    if(active.front?.[sy*active.gridWidth+sx]){msg.textContent='ここは前景です。';return}const hit=[...active.items].reverse().find(item=>{
       const st=item.stencil,x=sx-st.left;return st.mask.rows[sy-st.top]?.some(([a,b])=>x>=a&&x<b);
     });
     if(!active.answers.includes(hit)){msg.textContent='ちがう場所みたい。もう一度探してみよう！';return}
@@ -688,13 +606,506 @@ function startWebSearch(){
     data=d;for(const f of d.fields)field.add(new Option(f.name,f.id));field.hidden=d.fields.length===1;await game();
   }).catch(()=>{msg.textContent='公開データを読み込めません。ページを再読み込みしてください。'});
 }
-async function exportPublic(){if(!state.fields.length||!state.characters.length){exportMsg.textContent='背景とキャラクターを登録してください。';return}exportMsg.textContent='公開用画像を変換中…';try{const rules=state.settings.publicRules||getPublicRules();let files=[];async function asset(blob,path,max){let b=await imageBlobWebp(blob,max,Math.max(.4,Math.min(1,(+webpQuality.value||90)/100))),actual=b.type==='image/webp'?path:path.replace(/\.webp$/i,'.png');files.push({name:actual,bytes:new Uint8Array(await b.arrayBuffer())});return actual}let fieldData=[];for(const f of state.fields.filter(x=>x.enabled&&(rules.scope==="all"||x.id===rules.fieldId))){let src=await asset(f.blob,'assets/backgrounds/'+f.id+'.webp',2048);fieldData.push({id:f.id,name:f.name,path:src,width:f.width,height:f.height,areas:f.areas||[]})}let chars=[];for(const c of state.characters.filter(x=>x.enabled)){let poses=[];for(const p of c.poses.filter(x=>x.enabled)){let path=await asset(p.blob,'assets/characters/'+c.id+'/'+p.id+'.webp',512);poses.push({id:p.id,name:p.name,path,art:await artKey(p),searchable:c.searchable!==false&&p.searchable!==false,weight:spawnWeight(c,p),charMax:c.maxCount,poseMax:p.maxCount,characterScale:c.size||1,poseScale:p.scale||1,rotate:!!c.allowRotate&&p.allowRotate!==false,flip:!!c.allowFlip&&p.allowFlip!==false})}if(poses.length)chars.push({id:c.id,name:c.name,poses})}
+async function exportPublic(){if(!state.fields.length||!state.characters.length){exportMsg.textContent='背景とキャラクターを登録してください。';return}exportMsg.textContent='公開用画像を変換中…';try{const rules=state.settings.publicRules||getPublicRules();let files=[];async function asset(blob,path,max){let b=await imageBlobWebp(blob,max,Math.max(.4,Math.min(1,(+webpQuality.value||90)/100))),actual=b.type==='image/webp'?path:path.replace(/\.webp$/i,'.png');files.push({name:actual,bytes:new Uint8Array(await b.arrayBuffer())});return actual}let fieldData=[];for(const f of state.fields.filter(x=>x.enabled&&(rules.scope==="all"||x.id===rules.fieldId))){let src=await asset(f.blob,'assets/backgrounds/'+f.id+'.webp',2048);const front=f.front?await asset(await (await fetch(f.front)).blob(),'assets/foregrounds/'+f.id+'.webp',2048):null;
+fieldData.push({id:f.id,name:f.name,path:src,width:f.width,height:f.height,areas:f.areas||[],front,rules:state.settings.webFieldRules?.[f.id]||(f.id===pField.value?rules:f.townRules||rules)})}let chars=[];for(const c of state.characters.filter(x=>x.enabled&&!x.norm?.omit)){let poses=[];for(const p of c.poses.filter(x=>x.enabled&&!x.norm?.omit)){
+const tags=[c.tags,p.tags].filter(Boolean).join(',').split(/[,、\s]+/);
+if(!fieldData.some(f=>{const r=f.rules||rules;return (!r.filterGroup||c.group===r.filterGroup)&&(!r.filterTag||tags.includes(r.filterTag))}))continue;
+let path=await asset(p.blob,'assets/characters/'+c.id+'/'+p.id+'.webp',512);poses.push({id:p.id,name:p.name,path,inkBox:townInkBox(await loadImage(p.url)),art:await artKey(p),searchable:c.searchable!==false&&p.searchable!==false,weight:spawnWeight(c,p),charMax:c.maxCount,poseMax:p.maxCount,characterScale:c.size||1,poseScale:p.scale||1,focus:p.norm?.focus,nc:p.norm?.exclude?1:c.norm?.factor||1,np:p.norm?.exclude?1:p.norm?.factor||1,required:!!p.norm?.required,requiredChar:!!c.norm?.required,group:c.group||'',tags:[c.tags,p.tags].filter(Boolean).join(','),rotate:!!c.allowRotate&&p.allowRotate!==false,flip:!!c.allowFlip&&p.allowFlip!==false})}if(poses.length)chars.push({id:c.id,name:c.name,poses})}
 if(!fieldData.length)throw Error('公開する背景を選び、生成条件を保存してください。');
 const entries=chars.flatMap(c=>c.poses.map(p=>({...p,charId:c.id})));
-const probe=planSearch(entries,rules.count,rules.targets,rules.dup,Math.random);
-if(probe.length!==rules.count||probe.filter(x=>x.target).length!==rules.targets)throw Error('現在の素材・出現上限・重複条件では希望数を選べませんでした。配置数や正解数を見直し、公開条件を保存してください。');
-let publicHTML=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>MARINE SEARCH</title><style>body{font:16px sans-serif;margin:0;background:#eefaff;color:#12394b}header{padding:10px;background:#fff;position:sticky;top:0;z-index:2}button,select{font:inherit;padding:9px;border-radius:9px;border:1px solid #acd4e0;background:white}main{max-width:1100px;margin:auto;padding:10px}canvas{width:100%;height:auto;touch-action:pan-x pan-y;background:#dff5fa}.targets{display:flex;gap:8px;overflow:auto}.target{display:flex;align-items:center;gap:5px;background:white;padding:5px;border-radius:10px}.target img{width:50px;height:50px;object-fit:contain}.target.found{opacity:.45;text-decoration:line-through}#msg{padding:8px}</style><header><b>🌊 MARINE SEARCH</b> <select id="field"></select> <button id="new">新しい問題</button> <button id="answer">答え合わせ</button></header><main><div class="targets" id="targets"></div><div id="msg">探すキャラクターを見つけてタップ！</div><canvas id="board"></canvas></main><script>${[planSearch,sortedCuts,fieldStrips,safeRows,rotatedHalfSize,placementCells,makeMask,overlapStats,chooseVacancy,startWebSearch].map(fn=>fn.toString()).join('\n')}
+for(const field of fieldData){const r=field.rules||rules,selected=entries.filter(p=>(!r.filterGroup||p.group===r.filterGroup)&&(!r.filterTag||String(p.tags).split(/[,、\s]+/).includes(r.filterTag)));
+const probe=planSearch(selected,r.count,r.targets,r.dup,Math.random);if(probe.length!==r.count||probe.filter(x=>x.target).length!==r.targets)throw Error(field.name+'：素材・上限・重複条件のため希望数を選べません。公開条件を見直してください。')}
+let publicHTML=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=yes"><title>MARINE SEARCH</title><style>body{font:16px sans-serif;margin:0;background:#eefaff;color:#12394b}header{padding:10px;background:#fff;position:sticky;top:0;z-index:2}button,select{font:inherit;padding:9px;border-radius:9px;border:1px solid #acd4e0;background:white}main{max-width:1100px;margin:auto;padding:10px}canvas{width:100%;height:auto;touch-action:pan-x pan-y;background:#dff5fa}.targets{display:flex;gap:8px;overflow:auto}.target{display:flex;align-items:center;gap:5px;background:white;padding:5px;border-radius:10px}.target img{width:50px;height:50px;object-fit:contain}.target.found{opacity:.45;text-decoration:line-through}#msg{padding:8px}</style><header><b>🌊 MARINE SEARCH</b> <select id="field"></select> <button id="new">新しい問題</button> <button id="answer">答え合わせ</button></header><main><div class="targets" id="targets"></div><div id="msg">探すキャラクターを見つけてタップ！</div><canvas id="board"></canvas></main><script>${[planSearch,makeMask,overlapStats,townGeometry,townFactor,townInkBox,townMark,townPlace,startWebSearch].map(fn=>fn.toString()).join('\n')}
 startWebSearch();<\/script></html>`;
 files.unshift({name:'index.html',bytes:new TextEncoder().encode(publicHTML)});files.push({name:'data/public.json',bytes:new TextEncoder().encode(JSON.stringify({fields:fieldData,characters:chars,rules}))});download(zipStore(files),'MARINE_SEARCH_GITHUB_PAGES.zip');exportMsg.textContent=`公開ZIP作成完了：${fieldData.length}背景、${chars.length}キャラクター。配置 ${rules.count}体・正解 ${rules.targets}種類で毎回生成します。`}catch(e){exportMsg.textContent='公開ZIP作成失敗: '+e.message}}
+// This module is embedded unchanged in the exported player.
+function townGeometry(){
+  function rings(a){
+    return a.rings||[[[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]]];
+  }
+  function path(ctx,a,w,h){
+    ctx.beginPath();for(const ring of rings(a)){
+      ring.forEach(([x,y],i)=>i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));ctx.closePath();
+    }
+  }
+  function grid(areas,w,h){
+    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true}),zones=new Int32Array(w*h),allow=new Uint8Array(w*h),avoid=new Uint8Array(w*h);
+    if(!areas.some(a=>a.type==='allow'))allow.fill(1);
+    areas.forEach((a,i)=>{
+      ctx.clearRect(0,0,w,h);path(ctx,a,w,h);ctx.fill('evenodd');
+      const rgba=ctx.getImageData(0,0,w,h).data;
+      for(let j=0;j<w*h;j++)if(rgba[j*4+3]>=128){
+        if(a.type==='avoid')avoid[j]=1;
+        else {if(a.type==='allow')allow[j]=1;zones[j]=i+1;}
+      }
+    });
+    const buckets=new Map();let permitted=0,forbidden=0,priority=0;
+    for(let i=0;i<allow.length;i++){
+      if(avoid[i]){allow[i]=0;forbidden++}if(!allow[i])continue;
+      permitted++;const id=zones[i];if(areas[id-1]?.type==='priority')priority++;
+      if(!buckets.has(id))buckets.set(id,[]);buckets.get(id).push(i);
+    }
+    return {w,h,allow,avoid,zones,buckets,permitted,forbidden,priority};
+  }
+  return {rings,path,grid};
+}
+function townFactor(p,r){
+  return (r.autoChar?p.nc||1:1)*(r.autoPose?p.np||1:1)*(r.charScale?p.characterScale||1:1)*(r.poseScale?p.poseScale||1:1);
+}
+async function townPlace(f,r,pool,image,rnd,progress=()=>{},cancel=()=>false){
+  const geometry=townGeometry(),bg=await image(f.path),W=bg.naturalWidth||bg.width,H=bg.naturalHeight||bg.height;
+  const scale=640/Math.max(W,H),w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale)),areas=f.areas||[];
+  const compiled=townPlace.gridCache||=(new WeakMap());
+  let g=compiled.get(areas);if(!g||g.w!==w||g.h!==h){g=geometry.grid(areas,w,h);compiled.set(areas,g)}
+  const front=new Uint8Array(w*h);
+  let foreground;
+  if(f.front){foreground=await image(f.front);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d');ctx.drawImage(foreground,0,0,w,h);
+    const rgba=ctx.getImageData(0,0,w,h).data;for(let j=0;j<front.length;j++)front[j]=rgba[j*4+3]>=128;}
+  const weighted=[...g.buckets].map(([id,cells])=>{
+    const a=areas[id-1]||{};return {id,cells,a,weight:cells.length*(a.ratio??1)*(a.density??1)*(a.priority??(a.type==='priority'?2:1))};
+  }).filter(b=>b.weight>0);
+  // Principal direction of a painted passage: an artist can label steps, bridges or paths.
+  for(const zone of weighted){
+    let xx=0,yy=0,xy=0,xm=0,ym=0;
+    const sample=zone.cells,step=Math.max(1,Math.floor(sample.length/500));let n=0;
+    for(let j=0;j<sample.length;j+=step){const x=sample[j]%w,y=Math.floor(sample[j]/w);xm+=x;ym+=y;xx+=x*x;xy+=x*y;yy+=y*y;n++}
+    xm/=n;ym/=n;zone.cx=xm;zone.cy=ym;zone.axis=.5*Math.atan2(2*(xy/n-xm*ym),xx/n-xm*xm-yy/n+ym*ym);
+  }
+
+  const filtered=pool.filter(p=>!p.exclude && (!r.filterGroup||p.group===r.filterGroup)&&(!r.filterTag||String(p.tags||'').split(/[,、\s]+/).includes(r.filterTag)));
+  const plan=planSearch(filtered,r.count,r.targets,r.dup,rnd);
+  const steps=plan.map(slot=>{
+    const tags=String(slot.entry.tags||'');
+    const weights=weighted.map(z=>z.weight*(z.a.kind&&tags.includes(z.a.kind)?2.5:1));
+    let t=rnd()*weights.reduce((v,k)=>v+k,0);const zone=weighted.find((b,i)=>(t-=weights[i])<0)||weighted[0];
+    return {...slot,zone};
+  }).sort((a,b)=>(a.zone?.a.depth||0)-(b.zone?.a.depth||0));
+  const items=[],answers=[],owners=new Int16Array(w*h),protectedPixels=new Uint8Array(w*h),bins=new Map(),inkBoxes=new Map(),maskCache=new Map(),groups=new Map(),misses={};
+  const fail=reason=>{misses[reason]=(misses[reason]||0)+1};
+  if(plan.length<r.count)misses['素材・重複制限']=r.count-plan.length;
+  let sum=0,occupied=0,maxOverlap=0,started=Date.now();
+  const deadline=r.timeLimit||16000;
+  function cells(st){const list=[];for(let y=Math.floor(st.top/32);y<=Math.floor((st.top+st.mask.h)/32);y++)for(let x=Math.floor(st.left/32);x<=Math.floor((st.left+st.mask.w)/32);x++)list.push(x+','+y);return list;}
+  for(let i=0;i<steps.length;i++){
+    if(cancel())throw Error('処理を中止しました。');
+    if(Date.now()-started>deadline){misses['時間上限']=steps.length-i;break}
+    if(i%5===0){progress(i,steps.length);await new Promise(ok=>setTimeout(ok,0))}
+    const {entry:p,target,zone}=steps[i];if(!zone){fail('使用可能な面積なし');continue}
+    const a=zone.a,im=await image(p.path);
+    const depth=r.perspective===false?1:({[-1]:.76,0:1,1:1.22}[a.depth||0]||1);
+    const width=Math.min(W,H)*r.size/100*townFactor(p,r)*(a.scale||1)*depth*(1+(rnd()*2-1)*r.variation);
+    const height=width*im.height/im.width,angle=r.rotate&&p.rotate?(rnd()*2-1)*Math.min(a.angle??180,r.angle??13)*Math.PI/180:0;
+    const flip=r.flip&&p.flip&&rnd()<(r.flipChance??50)/100;
+    if(!Number.isFinite(height)||Math.max(width,height)*scale>1750){fail('サイズ過大');continue}
+    const key=[p.id,width,angle,flip].join('|');
+    let mask=maskCache.get(key);if(!mask){mask=makeMask(im,width,angle,flip,scale);if(maskCache.size<120)maskCache.set(key,mask)}
+    if(!mask.area){fail('描画なし');continue}
+    const recent=groups.get(zone.id),cluster=recent&&rnd()<(a.cluster??(r.style==='mixed'?45:12))/100;
+    const candidates=[];
+    for(let j=0;j<55;j++){
+      const idx=zone.cells[Math.floor(rnd()*zone.cells.length)];
+      const x=(idx%w+rnd())/w,y=(Math.floor(idx/w)+rnd())/h;
+      const dist=recent?Math.hypot((x-recent.x)*w,(y-recent.y)*h):0;
+      const near=cells({left:x*w-mask.w/2,top:y*h-mask.h/2,mask}).reduce((v,k)=>v+(bins.get(k)?.length||0),0);
+      const along=['道路','階段','橋','バルコニー'].includes(a.kind);
+      const normalDistance=Math.abs((x*w-zone.cx)*Math.sin(zone.axis)-(y*h-zone.cy)*Math.cos(zone.axis));
+      const spotBias=along?-normalDistance*.2:a.kind==='入口'?-Math.hypot(x*w-zone.cx,y*h-zone.cy)*.15:0;
+      const score=spotBias+(cluster?-Math.abs(dist-mask.w*(.7+rnd()*.6)):-near+rnd()*2);
+      candidates.push({x,y,score});
+    }
+    let added=false;
+    let sliceTime=Date.now();
+    for(const {x,y} of candidates.sort((a,b)=>b.score-a.score)){
+      if(Date.now()-sliceTime>20){await new Promise(ok=>setTimeout(ok,0));if(cancel())throw Error('処理を中止しました。');sliceTime=Date.now();if(sliceTime-started>deadline)break}
+      const st={left:Math.round(x*w-mask.w/2),top:Math.round(y*h-mask.h/2),mask},keys=cells(st);
+      const colliders=new Set(keys.flatMap(k=>bins.get(k)||[]));let ok=true,worst=0;
+      for(const k of colliders){
+        const old=items[k];if((r.spacing||0)>0&&Math.hypot((x-old.x)*W,(y-old.y)*H)<Math.min(W,H)*r.spacing/100){ok=false;break}
+        const overlap=overlapStats(st,old.stencil)/Math.min(mask.area,old.stencil.mask.area);
+        if(overlap>r.overlap/100){ok=false;break}worst=Math.max(worst,overlap);
+      }
+      if(!ok)continue;
+      if(r.spacing>0&&items.some(o=>Math.hypot((x-o.x)*W,(y-o.y)*H)<Math.min(W,H)*r.spacing/100))continue;
+      const focus=p.focus,ca=Math.cos(angle),sa=Math.sin(angle);
+      function vital(u,v){
+        if(!focus||!target)return false;
+        const dx=u+.5-mask.w/2,dy=v+.5-mask.h/2;
+        const ix=.5+(dx*ca+dy*sa)*(flip?-1:1)/(width*scale),iy=.5+(-dx*sa+dy*ca)/(height*scale);
+        return ix>=focus[0]&&ix<=focus[0]+focus[2]&&iy>=focus[1]&&iy<=focus[1]+focus[3];
+      }
+      let outside=0,hidden=0;const losses=new Map();
+      function visit(write){
+        for(let v=0;v<mask.h;v++)for(const [lo,hi] of mask.rows[v])for(let u=lo;u<hi;u++){
+          const xx=st.left+u,yy=st.top+v;
+          if(xx<0||xx>=w||yy<0||yy>=h){if(!write){if(vital(u,v))return false;outside++;hidden++}continue}
+          const k=yy*w+xx;
+          if(!write){
+            if(g.avoid[k]||protectedPixels[k]||(front[k]&&vital(u,v)))return false;
+            if(!g.allow[k]&&++outside>mask.area*(r.contain==='center'?1:(r.spill||0)/100))return false;
+            if(front[k])hidden++;
+            else if(owners[k])losses.set(owners[k]-1,(losses.get(owners[k]-1)||0)+1);
+          }else if(!front[k]){if(!owners[k])occupied++;owners[k]=items.length+1;protectedPixels[k]=vital(u,v)?1:0}
+        }return true;
+      }
+      const minimum=(target?(r.targetVisible??85):(r.visible??60))/100;
+      if(!visit(false)||outside>mask.area*(r.contain==='center'?1:(r.spill||0)/100)||mask.area-hidden<minimum*mask.area)continue;
+      for(const [k,loss] of losses){const o=items[k];if(o.visible-loss+1e-8<o.minimum*o.stencil.mask.area){ok=false;break}}
+      if(!ok)continue;
+      visit(true);for(const [k,loss] of losses)items[k].visible-=loss;
+      if(!inkBoxes.has(im))inkBoxes.set(im,p.inkBox||townInkBox(im));
+      const obj={pose:p,im,inkBox:inkBoxes.get(im),w:width,h:height,x,y,angle,flip,stencil:st,minimum,visible:mask.area-hidden,zone:zone.id,target};
+      for(const k of keys){if(!bins.has(k))bins.set(k,[]);bins.get(k).push(items.length)}
+      items.push(obj);if(target)answers.push(obj);sum+=mask.area;maxOverlap=Math.max(maxOverlap,worst);groups.set(zone.id,obj);added=true;break;
+    }
+    if(!added)fail('エリア・可視率・重なり・間隔');
+  }
+  const least=xs=>xs.length?Math.min(...xs.map(v=>v.visible/v.stencil.mask.area)):null;
+  const mandatoryMissing=filtered.some(p=>p.required&&!items.some(o=>o.pose.id===p.id)||p.requiredChar&&!items.some(o=>o.pose.charId===p.charId));
+  return {bg,foreground,front,gridWidth:w,gridHeight:h,items,answers,scale,stats:{mandatoryMissing,count:r.count,actual:items.length,missing:r.count-items.length,misses,area:g.permitted/(w*h),priority:g.priority/(w*h),avoid:g.forbidden/(w*h),occupied:occupied/(w*h),sum:sum/(w*h),maxOverlap,visible:least(items.filter(x=>!x.target)),targetVisible:least(answers),zones:weighted.map(z=>({id:z.id,count:items.filter(i=>i.zone===z.id).length,area:z.cells.length/(w*h)}))}};
+}
+function townInkBox(im){
+ const sc=Math.min(1,192/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+ cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));
+ const ctx=cv.getContext('2d');ctx.drawImage(im,0,0,cv.width,cv.height);
+ const data=ctx.getImageData(0,0,cv.width,cv.height).data;let l=cv.width,t=cv.height,r=0,b=0;
+ for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++)if(data[(y*cv.width+x)*4+3]>=12){
+   l=Math.min(l,x);r=Math.max(r,x+1);t=Math.min(t,y);b=Math.max(b,y+1);}
+ return r>l?[l/cv.width,t/cv.height,r/cv.width,b/cv.height]:[0,0,1,1];
+}
+function townMark(ctx,item,w,h){
+ const [l,t,r,b]=item.inkBox||[0,0,1,1];
+ ctx.beginPath();ctx.ellipse(((l+r)/2-.5)*w,((b+t)/2-.5)*h,Math.max(.001,(r-l)*w*.58),Math.max(.001,(b-t)*h*.58),0,0,Math.PI*2);ctx.stroke();
+}
+
+// Trace a four-connected component's outside and hole boundaries on pixel edges.
+function traceRegions(bits,w,h,minimum=1){
+  const visited=new Uint8Array(bits.length),regions=[],stride=w+1;
+  for(let seed=0;seed<bits.length;seed++){
+    if(!bits[seed]||visited[seed])continue;
+    const queue=[seed],edges=new Map();visited[seed]=1;
+    function edge(a,b){if(!edges.has(a))edges.set(a,[]);edges.get(a).push(b)}
+    for(let i=0;i<queue.length;i++){
+      const k=queue[i],x=k%w,y=Math.floor(k/w),v=y*stride+x;
+      for(const [neighbor,valid,a,b] of [[k-w,y>0,v,v+1],[k+1,x<w-1,v+1,v+1+stride],[k+w,y<h-1,v+1+stride,v+stride],[k-1,x>0,v+stride,v]]){
+        if(valid&&bits[neighbor]){if(!visited[neighbor]){visited[neighbor]=1;queue.push(neighbor)}}
+        else edge(a,b);
+      }
+    }
+    if(queue.length<minimum)continue;
+    const rings=[];
+    while(edges.size){
+      const start=edges.keys().next().value;let v=start;const ring=[];
+      do{
+        ring.push([v%stride,Math.floor(v/stride)]);const list=edges.get(v);if(!list)break;
+        const n=list.pop();if(!list.length)edges.delete(v);v=n;
+      }while(v!==start);
+      const corners=ring.filter(([x,y],i)=>{const [a,b]=ring[(i+ring.length-1)%ring.length],[c,d]=ring[(i+1)%ring.length];return (x-a)*(d-y)!==(y-b)*(c-x)});
+      if(corners.length>=3)rings.push(corners.map(([x,y])=>[x/w,y/h]));
+    }
+    if(rings.length)regions.push(rings);
+  }return regions;
+}
+function areaBitmap(areas,w,h){
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d');
+  for(const a of areas){townGeometry().path(ctx,a,w,h);ctx.fill('evenodd')}
+  return {cv,ctx};
+}
+function pixelRegions(ctx,min=1){
+  const w=ctx.canvas.width,h=ctx.canvas.height,d=ctx.getImageData(0,0,w,h).data;
+  return traceRegions(Uint8Array.from({length:w*h},(_,i)=>d[i*4+3]>=128),w,h,min);
+}
+function backgroundCandidates(im){
+  const w=72,h=Math.max(18,Math.min(100,Math.round(w*im.height/im.width)));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d');
+  ctx.drawImage(im,0,0,w,h);const d=ctx.getImageData(0,0,w,h).data,group=new Uint8Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const k=y*w+x,i=4*k,R=d[i],G=d[i+1],B=d[i+2],Y=.299*R+.587*G+.114*B;
+    let edge=0;
+    for(const j of [Math.max(0,x-1)+y*w,Math.min(w-1,x+1)+y*w,x+w*Math.max(0,y-1),x+w*Math.min(h-1,y+1)]){
+      for(let c=0;c<3;c++)edge+=Math.abs(d[4*j+c]-d[i+c])/12;
+    }
+    const water=B>R*1.14&&G>R*1.06,position=y/h;
+    group[k]=Y<30||edge>38?0:water&&edge<23?1:position>.40&&edge<29&&Y>65?2:3;
+  }
+  const smooth=group.map((v,i)=>{const votes=[0,0,0,0],x=i%w,y=Math.floor(i/w);
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)votes[group[Math.min(h-1,Math.max(0,y+dy))*w+Math.min(w-1,Math.max(0,x+dx))]]++;
+    return votes.indexOf(Math.max(...votes));});
+  const list=[];
+  for(const [key,type,kind] of [[1,'allow','遊泳'],[2,'allow','広場'],[0,'avoid','障害物']]){
+    const parts=traceRegions(smooth.map(v=>v===key),w,h,Math.max(5,w*h*.006));
+    for(const rings of parts){
+      const ys=rings[0].map(p=>p[1]),y=(Math.max(...ys)+Math.min(...ys))/2;
+      const a={id:ID(),rings,type,kind,depth:y<.38?-1:y>.73?1:0,priority:kind==='広場'?1.5:1};
+      if(kind==='広場'){
+        const box=townBounds(a),width=box.w*im.width,height=box.h*im.height;
+        if(width>height*3.3)a.kind=y<.53?'橋':'道路';
+        else if(height>width*2.35)a.kind='道路';
+      }
+      list.push(a);
+      if(kind==='広場'&&rings[0].length>6)list.push({...a,id:ID(),type:'priority',rings:structuredClone(rings)});
+    }
+  }
+  return list;
+}
+function townBounds(a){
+  const points=townGeometry().rings(a).flat(),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  return {x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};
+}
+
+const byId=id=>document.getElementById(id);
+const currentField=()=>state.fields.find(f=>f.id===pField.value);
+const townIds={count:'pCount',size:'pSize',variation:'pVar',overlap:'overlapNumber',style:'overlapStyle',targets:'tCount',dup:'pDup',charScale:'charSizeOn',poseScale:'poseSizeOn',rotate:'allowRotate',flip:'allowFlip',autoChar:'autoChar',autoPose:'autoPose',visible:'normalVis',targetVisible:'targetVis',spacing:'townSpacing',perspective:'townDepth',contain:'townContain',spill:'townSpill',angle:'townAngle',flipChance:'townFlip',filterTag:'townTag',filterGroup:'townGroup'};
+const townLabels={areas:'配置エリア',norms:'サイズ補正値',autoChar:'キャラ間補正',autoPose:'ポーズ間補正',count:'配置数',size:'基本サイズ（短辺%）',variation:'サイズ変動倍率',overlap:'重なり上限%',style:'配置方法',visible:'通常最低可視率%',targetVisible:'正解最低可視率%',spacing:'中心の最小間隔（短辺%）',perspective:'エリア遠近',angle:'回転上限°',flipChance:'反転確率%'};
+const defaultRules={};let currentTown='',townJob=0,proposal=null,undoTown=null;const metricCache=new WeakMap(),bgCache=new WeakMap();
+function readTown(){
+ const out={};for(const [key,id] of Object.entries(townIds)){const el=byId(id);out[key]=el.type==='checkbox'?el.checked:el.type==='number'?Math.max(el.min!==''&&el.min!=null?+el.min:0,Math.min(el.max!==''&&el.max!=null?+el.max:1000,Number.isFinite(+el.value)&&el.value!==''?+el.value:+el.defaultValue||0)):key==='variation'?Number(el.value):el.value}
+ out.count=Math.round(out.count);out.targets=Math.round(out.targets);return out;
+}
+function writeTown(r){for(const [key,id] of Object.entries(townIds)){if(r[key]===undefined)continue;const el=byId(id);if(el.type==='checkbox')el.checked=r[key];else el.value=r[key]}overlapRange.value=overlapNumber.value}
+function restoreTown(force=false){
+ const f=currentField();if(!f||(!force&&currentTown===f.id))return;
+ currentTown=f.id;townJob++;proposal=null;undoTown=null;recReview.hidden=true;recUndo.disabled=true;
+ writeTown({...defaultRules,...f.townRules});densityPreset.value=f.townPreset||'busy';densityAim.value=f.townAim||'size';renderLocks();
+}
+function persistTown(){townJob++;if(proposal){proposal=null;recReview.hidden=true;}const f=currentField();if(f){f.townRules=readTown();f.townPreset=densityPreset.value;f.townAim=densityAim.value;touch()}}
+function renderLocks(){const f=currentField();recLocks.replaceChildren();for(const key of Object.keys(townLabels)){
+ const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!f?.townLocks?.[key];cb.onchange=()=>{if(!f)return;(f.townLocks||={})[key]=cb.checked;touch()};
+ label.append(cb,' '+townLabels[key]);recLocks.append(label);
+}}
+function representative(c){return c.poses.find(p=>p.id===(c.norm?.ref||c.representative)&&p.enabled!==false)||c.poses.find(p=>p.enabled!==false)}
+async function measurePose(p){
+ const roi=p.norm?.roi||[0,0,1,1],key=roi.join(','),cached=metricCache.get(p.blob);if(cached?.key===key)return cached.value;
+ const im=await loadImage(p.url),s=Math.min(1,160/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+ cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));const ctx=cv.getContext('2d');ctx.drawImage(im,0,0,cv.width,cv.height);
+ const w=cv.width,h=cv.height,d=ctx.getImageData(0,0,w,h).data,cols=new Float64Array(w),rows=new Float64Array(h);let sum=0,all=0;
+ // Estimate the body from the largest connected ink component inside the reference
+ // rectangle. When there is no dominant component, keep the full silhouette.
+ const label=new Int32Array(w*h),mass=[0];let largest=0,roiInk=0;
+ for(let j=0;j<w*h;j++){
+   const alpha=d[j*4+3]/255,x=(j%w+.5)/w,y=(Math.floor(j/w)+.5)/h;
+   if(alpha<.05)continue;all+=alpha;
+   if(x>=roi[0]&&x<=roi[0]+roi[2]&&y>=roi[1]&&y<=roi[1]+roi[3]){label[j]=-1;roiInk+=alpha}
+ }
+ for(let seed=0;seed<label.length;seed++)if(label[seed]===-1){
+   const id=mass.length,stack=[seed];mass.push(0);label[seed]=id;
+   while(stack.length){const j=stack.pop(),x=j%w,y=Math.floor(j/w);mass[id]+=d[j*4+3]/255;
+     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy,k=yy*w+xx;if(xx>=0&&xx<w&&yy>=0&&yy<h&&label[k]===-1){label[k]=id;stack.push(k)}}}
+   if(mass[id]>mass[largest])largest=id;
+ }
+ for(let j=0;j<label.length;j++)if(label[j]>0){
+   const influence=mass[largest]>=roiInk*.45&&mass[label[j]]<mass[largest]*.22?.08:1;
+   const alpha=d[j*4+3]/255*influence;cols[j%w]+=alpha;rows[Math.floor(j/w)]+=alpha;sum+=alpha;
+ }
+ if(!sum)throw Error(p.name+' のサイズ基準範囲に描画部分がありません。');
+ function span(v){let lo=0,hi=v.length-1,a=0,b=0;while(lo<hi&&a+v[lo]<sum*.08)a+=v[lo++];while(hi>lo&&b+v[hi]<sum*.08)b+=v[hi--];return hi-lo+1}
+ const dx=span(cols),dy=span(rows);
+ const value={metric:(.45*Math.sqrt(sum)+.4*Math.sqrt(dx*dy)+.15*Math.max(dx,dy))/w,ink:all/(w*w)};
+ if(p.blob)metricCache.set(p.blob,{key,value});return value;
+}
+async function normsFor(chars,tick){
+ const metrics=new Map(),reps=new Map(),out={};let n=0;
+ for(const c of chars){const rep=representative(c);if(!rep)continue;for(const p of c.poses.filter(p=>p.enabled!==false)){
+   if(tick)await tick(++n,p.name);metrics.set(p.id,await measurePose(p));}
+   reps.set(c.id,metrics.get(rep.id).metric);}
+ const list=[...reps.values()].sort((a,b)=>a-b);const reference=reps.get(state.settings.referenceChar)||list[Math.floor(list.length/2)]||1;
+ const clamp=x=>Math.max(.12,Math.min(8,x));
+ for(const c of chars){if(!reps.has(c.id))continue;const rep=reps.get(c.id);
+   if(!c.norm?.lock)out[c.id]=clamp(reference/rep);
+   for(const p of c.poses)if(metrics.has(p.id)&&!p.norm?.lock&&!p.norm?.exclude)out[p.id]=clamp(rep/metrics.get(p.id).metric);}
+ return {out,metrics};
+}
+async function townEntries(overrides={}){
+ const pool=[];for(const c of state.characters.filter(c=>c.enabled))for(const p of c.poses.filter(p=>p.enabled)){
+ pool.push({id:p.id,charId:c.id,art:await artKey(p),charName:c.name,name:p.name,path:p.url,weight:spawnWeight(c,p),searchable:c.searchable!==false&&p.searchable!==false,
+ focus:p.norm?.focus,charMax:c.maxCount,poseMax:p.maxCount,characterScale:c.size||1,poseScale:p.scale||1,nc:p.norm?.exclude?1:overrides[c.id]??c.norm?.factor??1,np:p.norm?.exclude?1:overrides[p.id]??p.norm?.factor??1,
+ flip:!!c.allowFlip&&p.allowFlip!==false,rotate:!!c.allowRotate&&p.allowRotate!==false,group:c.group||'',tags:[c.tags,p.tags].filter(Boolean).join(','),exclude:!!(c.norm?.omit||p.norm?.omit),required:!!p.norm?.required,requiredChar:!!c.norm?.required});}
+ return pool;
+}
+function managerImages(){const map=new Map();return url=>{if(!map.has(url))map.set(url,loadImage(url));return map.get(url)}}
+function trialField(f,areas){return {path:f.url,areas:areas??f.areas??[],front:f.front||null}}
+function statsText(stats,f,r){
+ const pc=v=>v==null?'—':(v*100).toFixed(1)+'%';
+ const printWidth=printLayout({width:f.width,height:f.height},r.targets).w;
+ return [stats.actual+' / '+stats.count+'体（成功 '+pc(stats.actual/stats.count)+'、不足 '+stats.missing+'体）',
+ '有効 '+pc(stats.area)+'・禁止 '+pc(stats.avoid)+'・優先 '+pc(stats.priority),
+ '占有（重複除外） '+pc(stats.occupied)+'・描画面積合計 '+pc(stats.sum),
+ '最大の2体間重なり '+pc(stats.maxOverlap)+'・最低可視率 通常 '+pc(stats.visible)+'／正解 '+pc(stats.targetVisible),
+ '区画別 '+stats.zones.map(z=>(z.id||'全体')+'：'+z.count+'体（面積 '+pc(z.area)+'）').join('、'),
+ '印刷時の基本幅 約'+(printWidth*Math.min(f.width,f.height)/f.width*r.size/100).toFixed(1)+'mm',
+ '難易度の目安 '+(stats.occupied>.42||stats.actual>220?'上級':stats.actual>75?'中級':'初級'),
+ Object.entries(stats.misses).map(([k,v])=>k+' '+v+'体').join('、')].filter(Boolean).join('\n');
+}
+function paintTrial(canvas,res,areas,overlay){
+ const W=res.bg.width,H=res.bg.height,fac=Math.min(1,820/Math.max(W,H));canvas.width=Math.max(1,Math.round(W*fac));canvas.height=Math.max(1,Math.round(H*fac));
+ const ctx=canvas.getContext('2d');ctx.scale(canvas.width/W,canvas.height/H);ctx.drawImage(res.bg,0,0,W,H);
+ if(overlay)for(const a of areas){townGeometry().path(ctx,a,W,H);ctx.fillStyle=a.type==='avoid'?'#d622364b':a.type==='priority'?'#ffbf1660':a.depth<0?'#26aad356':a.depth>0?'#55b84c60':'#22a57255';ctx.fill('evenodd')}
+ for(const o of res.items){ctx.save();ctx.translate(o.x*W,o.y*H);ctx.rotate(o.angle);ctx.scale(o.flip?-1:1,1);ctx.drawImage(o.im,-o.w/2,-o.h/2,o.w,o.h);ctx.restore()}
+ if(res.foreground)ctx.drawImage(res.foreground,0,0,W,H);
+}
+const densityProfiles={easy:[65,6.5,10,85,10,1],normal:[130,5,18,75,20,.6],busy:[240,4,30,60,25,.3],chaos:[380,3,40,50,35,0]};
+function estimateDensity(f,areas,r,pool,metrics){
+ const [n,width,overlap,visible,jitter,spacing]=densityProfiles[densityPreset.value],g=townGeometry().grid(areas,160,120);
+ const fraction=g.permitted/g.allow.length,aspect=f.width/f.height;
+ const inks=pool.filter(p=>!p.exclude).map(p=>(metrics?.get(p.id)?.ink??.55)*townFactor(p,r)**2);
+ const avg=inks.length?inks.reduce((a,b)=>a+b,0)/inks.length:.55;
+ const priorityRatio=g.priority/g.allow.length;
+ const widthPct=width*(densityAim.value==='count'?.85:1)*Math.max(.86,Math.min(1.18,Math.sqrt(.55/Math.max(.03,avg))));
+ const size=Math.min(65,Math.max(.5,Math.round(widthPct*f.width/Math.min(f.width,f.height)*10)/10));
+ const effectiveSize=f.townLocks?.size?r.size:size;
+ const depthAreas=areas.filter(a=>a.type!=='avoid');
+ const zoneSquares=depthAreas.length?depthAreas.reduce((v,a)=>v+((a.scale||1)*(a.depth<0?.76:a.depth>0?1.22:1))**2,0)/depthAreas.length:1;
+ const footprint=avg*(effectiveSize/100*Math.min(f.width,f.height))**2*zoneSquares/(f.width*f.height);
+ const coverage={easy:.17,normal:.29,busy:.42,chaos:.55}[densityPreset.value];
+ const capacity=fraction*coverage/(Math.max(.000001,footprint)*(1-overlap/250));
+ const number=Math.max(r.targets,Math.min(450,Math.round(Math.min(capacity,n*1.2)*Math.sqrt(fraction)*(1+priorityRatio*.1)*(densityAim.value==='count'?1.12:1))));
+ return {count:number,size,overlap,visible,targetVisible:85,variation:jitter/100,spacing,style:'mixed',perspective:true,angle:12,flipChance:40};
+}
+let normUndo=null;
+function normSnapshot(){return Object.fromEntries(state.characters.flatMap(c=>[c,...c.poses]).map(o=>[o.id,structuredClone(o.norm||{})]))}
+function applyNorms(values){for(const c of state.characters)for(const o of [c,...c.poses])if(values[o.id]!=null&&!o.norm?.lock&&!o.norm?.exclude)(o.norm||={}).factor=values[o.id]}
+function cancelTown(){townJob++;proposal=null;recReview.hidden=true;recStatus.textContent='処理を中止しました。'}
+async function recommend(which){
+ const f=currentField();if(!f){recStatus.textContent='先に背景を登録してください。';return}
+ const token=++townJob;proposal=null;recReview.hidden=true;
+ const check=()=>{if(token!==townJob||f!==currentField())throw Error('中止')};
+ const tick=async (n,text)=>{check();recStatus.textContent='サイズ解析 '+n+' · '+text;if(n%4===0)await new Promise(ok=>setTimeout(ok,0));};
+ const progress=(n,total)=>{check();recStatus.textContent='試験配置 '+n+' / '+total+'体'};
+ try{
+ const getImage=managerImages(),r=readTown(),locks=f.townLocks||{},keys={},changes={},im=await getImage(f.url);
+ let areas=f.areas||[],norms={},metrics=null;
+ if(['all','areas'].includes(which)&&!locks.areas){
+   let candidate=bgCache.get(f.blob);if(!candidate){candidate=backgroundCandidates(im);if(f.blob)bgCache.set(f.blob,candidate)}
+   if(!candidate.some(a=>a.type==='allow'))throw Error('まとまった水域・広場の候補が見つかりません。手動で使用エリアを描いてください。');
+   areas=[...structuredClone(candidate),...(f.areas||[]).filter(a=>a.locked)];keys.areas=areas;
+ }
+ if(['all','norms','density'].includes(which)){
+   const analyzed=await normsFor(state.characters.filter(c=>c.enabled),tick);metrics=analyzed.metrics;
+   if(which!=='density'&&!locks.norms){norms=analyzed.out;keys.norms=norms;if(!locks.autoChar)changes.autoChar=true;if(!locks.autoPose)changes.autoPose=true}
+ }
+ const pool=await townEntries(norms);if(!pool.length&&which!=='areas')throw Error('有効なキャラクターとポーズを登録してください。');
+ if(['all','density'].includes(which))Object.assign(changes,estimateDensity(f,areas,{...r,...changes},pool,metrics));
+ for(const k of Object.keys(changes))if(locks[k])delete changes[k];Object.assign(keys,changes);
+ const trial=(settings,as,entries)=>townPlace(trialField(f,as),settings,entries,getImage,seeded('town-preview'),progress,()=>token!==townJob);
+ const before=await trial(r,f.areas||[],await townEntries());check();
+ let afterRules={...r,...changes},after=await trial(afterRules,areas,pool);check();
+ if(['all','density'].includes(which)&&!locks.count&&after.items.length>=r.targets&&after.items.length<afterRules.count){
+   if(densityAim.value==='count'&&!locks.size){
+     const smaller={...afterRules,size:Math.max(.5,+(afterRules.size*.85).toFixed(1))},retry=await trial(smaller,areas,pool);check();
+     if(retry.items.length>after.items.length){after=retry;afterRules=smaller;keys.size=smaller.size}
+   }
+   if(after.items.length<afterRules.count){keys.count=afterRules.count=after.items.length;after=await trial(afterRules,areas,pool);check()}
+ }
+ proposal={f,keys,token,before:structuredClone(r)};recOptions.replaceChildren();
+ for(const [k,v] of Object.entries(keys)){
+   const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.value=k;
+   const desc=k==='areas'?(f.areas?.length||0)+' → '+v.length+' 範囲':k==='norms'?Object.keys(v).length+'件（比較画面で個別調整可）':String(r[k])+' → '+String(v);
+   label.append(cb,' '+townLabels[k]+'：'+desc);recOptions.append(label);
+ }
+ paintTrial(recBefore,before,f.areas||[],!!keys.areas);paintTrial(recAfter,after,areas,!!keys.areas);
+ recOldStats.textContent=statsText(before.stats,f,r);recNewStats.textContent=statsText(after.stats,f,afterRules);
+ recOptions.onchange=async()=>{
+   const chosen=new Set([...recOptions.querySelectorAll('input:checked')].map(el=>el.value));
+   const revision=(proposal?.revision||0)+1;if(!proposal)return;proposal.revision=revision;
+   const previewRules={...r};for(const k of chosen)if(k!=='areas'&&k!=='norms')previewRules[k]=keys[k];
+   const previewAreas=chosen.has('areas')?areas:f.areas||[];
+   try{const res=await trial(previewRules,previewAreas,await townEntries(chosen.has('norms')?norms:{}));check();
+     if(proposal?.revision!==revision)return;paintTrial(recAfter,res,previewAreas,chosen.has('areas'));
+     recNewStats.textContent=statsText(res.stats,f,previewRules);recStatus.textContent='選択中の項目で試験配置しました。';}
+   catch(e){if(token===townJob)recStatus.textContent=e.message}
+ };
+ recReview.hidden=false;recStatus.textContent='提案を確認し、採用する項目を選んでください。色付きの範囲は編集できます。';
+ }catch(e){if(token===townJob)recStatus.textContent=e.message;}
+}
+function acceptTown(){
+ if(!proposal||proposal.f!==currentField())return;const {f,keys}=proposal,selected=[...recOptions.querySelectorAll('input:checked')].map(el=>el.value).filter(k=>!f.townLocks?.[k]);if(!selected.length)return;
+ const prev=readTown(),old={};for(const k of selected)old[k]=k==='areas'?structuredClone(f.areas||[]):k==='norms'?Object.fromEntries(state.characters.flatMap(c=>[c,...c.poses]).filter(o=>Object.hasOwn(keys.norms,o.id)).map(o=>[o.id,o.norm?.factor??1])):prev[k];
+ undoTown={id:f.id,old};recUndo.disabled=false;
+ for(const k of selected){if(k==='areas')f.areas=keys.areas;else if(k==='norms')applyNorms(keys.norms);else writeTown({[k]:keys[k]})}
+ persistTown();recReview.hidden=true;proposal=null;recStatus.textContent='選択した提案を適用しました。問題を生成して確認できます。';
+}
+function revertTown(){
+ const f=currentField();if(!undoTown||undoTown.id!==f.id)return;
+ for(const [k,v] of Object.entries(undoTown.old)){if(k==='areas')f.areas=v;else if(k==='norms')applyNorms(v);else writeTown({[k]:v})}
+ undoTown=null;recUndo.disabled=true;persistTown();recStatus.textContent='おすすめ適用前の値に戻しました。';
+}
+async function generateTownPuzzle(){
+ const f=currentField();if(!f){genMsg.textContent='背景を登録してください。';return}const token=++townJob,seed=pSeed.value||ID(),r=readTown();
+ try{
+  const res=await townPlace(trialField(f),r,await townEntries(),managerImages(),seeded(seed),(i,n)=>{genMsg.textContent='街に配置中 '+i+' / '+n},()=>townJob!==token);
+  if(token!==townJob)return;genMsg.textContent=statsText(res.stats,f,r);
+  if(res.stats.mandatoryMissing){genMsg.textContent+='\n必須出現の素材を配置できませんでした。';return}
+  if(res.answers.length!==r.targets){genMsg.textContent+='\n正解数不足。素材・サイズ・範囲を調整してください。';return}
+  if(res.items.length<r.count&&!confirm('希望 '+r.count+' 体のうち '+res.items.length+' 体を配置しました。この数でプレビューしますか？'))return;
+  const instances=res.items.map((o,i)=>({id:ID(),charId:o.pose.charId,poseId:o.pose.id,src:o.pose.path,x:o.x,y:o.y,size:o.w,inkBox:o.inkBox,rotation:o.angle,flip:o.flip,layer:i,locked:false,aspect:o.h/o.w,name:o.pose.charName,poseName:o.pose.name}));
+  lastPuzzle={id:ID(),name:pName.value||'マリンサーチ',printMessage:printMessage.value,fieldId:f.id,fieldName:f.name,background:f.url,front:f.front||null,width:res.bg.naturalWidth||res.bg.width,height:res.bg.naturalHeight||res.bg.height,seed,settings:{...r,overlapPercent:r.overlap,overlapStyle:r.style},instances,targets:instances.filter((x,i)=>res.items[i].target).map(x=>x.id),createdAt:Date.now(),updatedAt:Date.now()};
+  await drawPuzzle(lastPuzzle,false);renderTargets();
+ }catch(e){if(token===townJob)genMsg.textContent=e.message}
+}
+
+function openCompare(){
+  sizeModal.classList.add('on');const chars=state.characters.filter(c=>c.poses.length);
+  const prior=cmpChar.value;cmpChar.replaceChildren(new Option('全キャラの代表画像',''),...chars.map(c=>new Option(c.name,c.id)));cmpChar.value=prior;
+  cmpRef.replaceChildren(new Option('全代表画像の中央値',''),...chars.map(c=>new Option(c.name,c.id)));cmpRef.value=state.settings.referenceChar||'';
+  cmpAuto.checked=!!state.settings.onImportNorm;renderCompare();
+}
+function compareRows(){
+ if(cmpChar.value){const c=state.characters.find(c=>c.id===cmpChar.value);return c?c.poses.map(p=>({o:p,p,c})):[]}
+ return state.characters.filter(c=>representative(c)).map(c=>({o:c,c,p:representative(c)}));
+}
+function renderCompare(){
+ const rows=compareRows();cmpRows.replaceChildren();
+ const c=state.characters.find(c=>c.id===cmpChar.value);
+ cmpRep.replaceChildren(...(c?c.poses.map(p=>new Option(p.name,p.id)):[]));cmpRep.disabled=!c;if(c)cmpRep.value=representative(c)?.id||'';
+ for(const {o,p,c} of rows){
+   const n=o.norm||{},box=document.createElement('article');box.className='sizecard';
+   const head=document.createElement('strong');head.textContent=o.name;box.append(head);
+   const pics=document.createElement('div');pics.className='sizepics';
+   function preview(k,title){const frame=document.createElement('div'),img=document.createElement('img');img.src=p.url;img.loading='lazy';img.alt=title;img.style.width=(52*k)+'px';frame.append(img);pics.append(frame);return img}
+   preview(1,'補正前');const after=preview((p.norm?.exclude?1:(c.norm?.factor||1)*(p.norm?.factor||1)),'補正後');box.append(pics);
+   const controls=document.createElement('div');controls.className='row';
+   const slider=document.createElement('input'),num=document.createElement('input');slider.type='range';num.type='number';
+   for(const el of [slider,num]){el.min=.12;el.max=8;el.step=.01;el.value=n.factor||1;el.setAttribute('aria-label',o.name+'の正規化倍率');controls.append(el);
+    el.oninput=()=>{const v=+el.value;if(v<.12||v>8)return;(o.norm||={}).factor=v;slider.value=num.value=v;after.style.width=(52*(p.norm?.exclude?1:(c.norm?.factor||1)*(p.norm?.factor||1)))+'px'};el.onchange=()=>touch();}
+   box.append(controls);
+   for(const [k,title] of [['lock','自動補正をロック'],...(c!==o?[['exclude','正規化から除外']]:[]),['omit','配置から除外'],['required','必須出現']]){
+     const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!n[k];cb.onchange=()=>{(o.norm||={})[k]=cb.checked;touch();renderCompare()};label.append(cb,title);box.append(label);}
+   if(c!==o){const btn=document.createElement('button');btn.textContent='本体の基準範囲';btn.onclick=()=>startROI(p);box.append(btn);const face=document.createElement("button");face.textContent="正解の重要部分";face.onclick=()=>startROI(p,"focus");box.append(face)}
+   const sel=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.className='normCheck';cb.value=o.id;cb.checked=true;sel.append(cb,'一括操作に含める');box.append(sel);cmpRows.append(box);
+ }
+}
+function startROI(p,key="roi"){
+ const modal=byId('roiModal'),img=byId('roiImage'),mark=byId('roiMark'),surface=byId('roiSurface');
+ modal.querySelector('h2').textContent=key==='roi'?'サイズ算出用の本体範囲':'正解で隠さない部分';
+ modal.querySelector('p').textContent=key==='roi'?'画像上で本体を囲みます。変更は次のサイズ解析に反映されます。':'顔などを囲みます。正解に選ばれた場合、指定した描画部分の遮蔽を防ぎます。';
+ modal.classList.add('on');img.src=p.url;let rect=p.norm?.[key]||[0,0,1,1],start=null;
+ function show(){mark.style.cssText='left:'+rect[0]*100+'%;top:'+rect[1]*100+'%;width:'+rect[2]*100+'%;height:'+rect[3]*100+'%'}
+ function xy(e){const b=img.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))]}
+ show();surface.onpointerdown=e=>{start=xy(e);surface.setPointerCapture(e.pointerId)};
+ surface.onpointermove=e=>{if(start){const q=xy(e);rect=[Math.min(q[0],start[0]),Math.min(q[1],start[1]),Math.abs(q[0]-start[0]),Math.abs(q[1]-start[1])];show()}};
+ surface.onpointerup=e=>{surface.onpointermove(e);start=null};surface.onpointercancel=()=>{start=null};
+ roiClear.textContent=key==='focus'?'保護を解除':'全体';roiClear.onclick=()=>{if(key==='focus'){delete (p.norm||={}).focus;modal.classList.remove('on');touch();return}rect=[0,0,1,1];show()};roiSave.onclick=()=>{if(rect[2]<.01||rect[3]<.01)return;(p.norm||={})[key]=rect;modal.classList.remove('on');touch()};
+}
+async function batchNorm(mode){
+ const chosen=new Set([...cmpRows.querySelectorAll('.normCheck:checked')].map(e=>e.value));
+ try{const data=mode==='apply'?(await normsFor(state.characters.filter(c=>c.enabled),(n,name)=>{cmpStatus.textContent='解析中 '+n+' · '+name})).out:{};
+ if(mode==='undo'){if(!normUndo)return;for(const c of state.characters)for(const o of [c,...c.poses])if(normUndo[o.id])o.norm={...o.norm,factor:normUndo[o.id].factor??1};normUndo=null}
+ else{normUndo=normSnapshot();for(const {o} of compareRows())if(chosen.has(o.id)&&!o.norm?.lock&&!o.norm?.exclude)(o.norm||={}).factor=mode==='reset'?1:data[o.id]??o.norm?.factor??1;}
+ touch();renderCompare();cmpStatus.textContent='補正値を更新しました。';}catch(e){cmpStatus.textContent=e.message}
+}
+async function autoNewPoses(c,poses){
+ if(!state.settings.onImportNorm||!poses.length)return;
+ try{const a=await normsFor(state.characters.filter(c=>c.enabled));for(const p of poses)if(a.out[p.id]&&!p.norm?.lock)(p.norm||={}).factor=a.out[p.id];if(!c.norm?.factor&&a.out[c.id])(c.norm||={}).factor=a.out[c.id]}catch(e){alert('登録画像は保持しました。補正：'+e.message)}
+}
+async function setForeground(file){
+ const f=currentField();if(!file||!f)return;
+ try{const url=await dataURL(file),im=await loadImage(url);if(Math.abs(im.width/im.height-f.width/f.height)>.01)throw Error('背景と同じ縦横比の透過画像を選んでください。');f.front=url;touch();recStatus.textContent='前景を登録しました。'}catch(e){recStatus.textContent=e.message}
+}
+
+densityPreset.value='busy';Object.assign(defaultRules,readTown());recUndo.disabled=true;
+for(const id of [...Object.values(townIds),'densityPreset','densityAim'])byId(id).addEventListener('change',persistTown);
+pField.addEventListener('change',()=>restoreTown(true));
+areaCanvas.addEventListener('lostpointercapture',()=>{if(gesture){gesture=null;drawAreas()}});
+window.addEventListener('resize',()=>{if(areaModal.classList.contains('on'))zoomArea()});
 init().catch(e=>{console.error(e);alert('初期化に失敗しました。HTTPSまたはlocalhostで開いてください。')});
 </script></body></html>
