@@ -1,0 +1,259 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>MARINE SEARCH</title><style>body{font:16px sans-serif;margin:0;background:#eefaff;color:#12394b}header{padding:10px;background:#fff;position:sticky;top:0;z-index:2}button,select{font:inherit;padding:9px;border-radius:9px;border:1px solid #acd4e0;background:white}main{max-width:1100px;margin:auto;padding:10px}canvas{width:100%;height:auto;touch-action:pan-x pan-y;background:#dff5fa}.targets{display:flex;gap:8px;overflow:auto}.target{display:flex;align-items:center;gap:5px;background:white;padding:5px;border-radius:10px}.target img{width:50px;height:50px;object-fit:contain}.target.found{opacity:.45;text-decoration:line-through}#msg{padding:8px}</style><header><b>🌊 MARINE SEARCH</b> <select id="field"></select> <button id="new">新しい問題</button> <button id="answer">答え合わせ</button></header><main><div class="targets" id="targets"></div><div id="msg">探すキャラクターを見つけてタップ！</div><canvas id="board"></canvas></main><script>function planSearch(entries,count,wanted,mode,rnd) {
+  const available=entries.filter(e=>e.weight>0);
+  function pick(pool){
+    let n=rnd()*pool.reduce((s,e)=>s+e.weight,0);
+    return pool.find(e=>(n-=e.weight)<0)||pool[pool.length-1];
+  }
+  let best=[];
+  for(let attempt=0;attempt<16;attempt++){
+    const chosen=[], reserved=new Set(), chars=new Map(), poses=new Map();
+    const permitted=e=>(!e.charMax||!(chars.get(e.charId)>=e.charMax))&&
+      (!e.poseMax||!(poses.get(e.id)>=e.poseMax))&&
+      (mode!=='char'||!chars.has(e.charId))&&(mode==='free'||!poses.has(e.id));
+    function add(e,target){
+      chosen.push({entry:e,target});
+      if(target)reserved.add(e.art);
+      chars.set(e.charId,(chars.get(e.charId)||0)+1);
+      poses.set(e.id,(poses.get(e.id)||0)+1);
+    }
+    while(chosen.length<Math.min(count,wanted)){
+      const pool=available.filter(e=>e.searchable&&!reserved.has(e.art)&&permitted(e));
+      if(!pool.length)break;
+      add(pick(pool),true);
+    }
+    const answers=chosen.length;
+    if(!answers)return [];
+    while(chosen.length<count){
+      const pool=available.filter(e=>!reserved.has(e.art)&&permitted(e));
+      if(!pool.length)break;
+      add(pick(pool),false);
+    }
+    const bestAnswers=best.filter(s=>s.target).length;
+    if(answers>bestAnswers||(answers===bestAnswers&&chosen.length>best.length))best=chosen;
+    if(answers===Math.min(count,wanted)&&chosen.length===count)break;
+  }
+  for(let i=best.length-1;i>0;i--){
+    const j=Math.floor(rnd()*(i+1));[best[i],best[j]]=[best[j],best[i]];
+  }
+  return best;
+}
+function sortedCuts(values) {
+  return [...new Set(values.filter(n => n >= 0 && n <= 1))].sort((a,b) => a-b);
+}
+function fieldStrips(areas) {
+  const allowed = areas.filter(a => a.type === 'allow');
+  const excluded = areas.filter(a => a.type === 'avoid');
+  const rectangles = [...allowed, ...excluded];
+  const xs = sortedCuts([0,1,...rectangles.flatMap(a => [a.x,a.x+a.w])]);
+  const strips = [];
+  for (let i=1; i<xs.length; i++) {
+    const x = (xs[i-1]+xs[i])/2;
+    const crosses = a => x >= a.x && x <= a.x+a.w;
+    const allow = allowed.filter(crosses), avoid = excluded.filter(crosses);
+    const ys = sortedCuts([0,1,...[...allow,...avoid].flatMap(a => [a.y,a.y+a.h])]);
+    const runs = [];
+    for (let j=1; j<ys.length; j++) {
+      const y = (ys[j-1]+ys[j])/2;
+      const contains = a => y >= a.y && y <= a.y+a.h;
+      if ((allowed.length && !allow.some(contains)) || avoid.some(contains)) continue;
+      if (runs.length && runs.at(-1)[1] === ys[j-1]) runs.at(-1)[1]=ys[j];
+      else runs.push([ys[j-1],ys[j]]);
+    }
+    strips.push({left:xs[i-1],right:xs[i],runs});
+  }
+  return strips;
+}
+function safeRows(strips, x, halfW, halfH) {
+  const epsilon=1e-10;
+  if (x-halfW < -epsilon || x+halfW > 1+epsilon || halfH > .5+epsilon) return [];
+  let rows=[[halfH,1-halfH]];
+  for (const strip of strips) {
+    if (strip.right <= x-halfW+epsilon || strip.left >= x+halfW-epsilon) continue;
+    const next=[];
+    for (const [lo,hi] of rows) for (const [a,b] of strip.runs) {
+      const start=Math.max(lo,a+halfH), end=Math.min(hi,b-halfH);
+      if (end>=start-epsilon) next.push([start,Math.max(start,end)]);
+    }
+    rows=next;
+    if (!rows.length) break;
+  }
+  return rows;
+}
+function rotatedHalfSize(size, aspect, angle, field) {
+  const cos=Math.abs(Math.cos(angle)), sin=Math.abs(Math.sin(angle));
+  return {w:(cos+sin*aspect)*size/(2*field.width),h:(sin+cos*aspect)*size/(2*field.height)};
+}
+function placementCells(strips, half) {
+  const cuts=sortedCuts([0,1,...strips.flatMap(s => [s.left-half.w,s.left+half.w,s.right-half.w,s.right+half.w])]);
+  const cells=[];
+  function add(left,right) {
+    for (const [top,bottom] of safeRows(strips,(left+right)/2,half.w,half.h)) {
+      cells.push({left,right,top,bottom,weight:Math.max(1e-10,right-left)*Math.max(1e-10,bottom-top)});
+    }
+  }
+  for (let i=1;i<cuts.length;i++) add(cuts[i-1],cuts[i]);
+  if (!cells.length) cuts.forEach(x=>add(x,x)); // An exact fit can have only one centre.
+  return cells;
+}
+function makeMask(image,size,rotation,flip,scale) {
+  const width=size*scale,height=width*image.height/image.width;
+  const cos=Math.abs(Math.cos(rotation)),sin=Math.abs(Math.sin(rotation));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.ceil(cos*width+sin*height)+2);
+  canvas.height=Math.max(1,Math.ceil(sin*width+cos*height)+2);
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rotation);ctx.scale(flip?-1:1,1);
+  ctx.drawImage(image,-width/2,-height/2,width,height);
+  const w=canvas.width,h=canvas.height,pixels=ctx.getImageData(0,0,w,h).data,rows=[];
+  let area=0;
+  for(let y=0;y<h;y++){
+    const runs=[];
+    for(let x=0;x<w;){
+      if(pixels[(y*w+x)*4+3]<12){x++;continue}
+      const start=x++;
+      while(x<w&&pixels[(y*w+x)*4+3]>=12)x++;
+      runs.push([start,x]);area+=x-start;
+    }
+    rows.push(runs);
+  }
+  canvas.width=canvas.height=1;return {w,h,rows,area};
+}
+function overlapStats(a,b){
+  let count=0;
+  if(a.left+a.mask.w<=b.left||b.left+b.mask.w<=a.left)return 0;
+  const end=Math.min(a.top+a.mask.h,b.top+b.mask.h);
+  for(let y=Math.max(a.top,b.top);y<end;y++){
+    const rowA=a.mask.rows[y-a.top],rowB=b.mask.rows[y-b.top];
+    let i=0,j=0;
+    while(i<rowA.length&&j<rowB.length){
+      const [a0,a1]=rowA[i],[b0,b1]=rowB[j];
+      count+=Math.max(0,Math.min(a.left+a1,b.left+b1)-Math.max(a.left+a0,b.left+b0));
+      if(a.left+a1<=b.left+b1)i++;else j++;
+    }
+  }
+  return count;
+}
+function chooseVacancy(cells, half, field, placed, priority, rnd, mask, limits) {
+  const total=cells.reduce((sum,c)=>sum+c.weight,0);
+  const candidates=[];
+  const cluster=limits.style==='mixed'&&limits.percent>0&&placed.length&&rnd()<.65;
+  for (let attempt=0;attempt<72;attempt++) {
+    let ticket=rnd()*total, cell=cells[cells.length-1];
+    for (const candidate of cells) { ticket-=candidate.weight; if(ticket<=0){cell=candidate;break;} }
+    const x=cell.left+(cell.right-cell.left)*rnd(), y=cell.top+(cell.bottom-cell.top)*rnd();
+    let clearance=Infinity;
+    for (const other of placed) {
+      const dx=Math.abs(x-other.x)*field.width, dy=Math.abs(y-other.y)*field.height;
+      const gapX=dx-(half.w+other.half.w)*field.width, gapY=dy-(half.h+other.half.h)*field.height;
+      const gap=Math.hypot(Math.max(0,gapX),Math.max(0,gapY))+Math.min(0,Math.max(gapX,gapY));
+      clearance=Math.min(clearance,gap);
+    }
+    const preferred=priority.some(a=>x>=a.x && x<=a.x+a.w && y>=a.y && y<=a.y+a.h);
+    const score=(placed.length?(cluster?-Math.abs(clearance+Math.min(half.w*field.width,half.h*field.height)*limits.percent/100):clearance):0)+(preferred ? .06*Math.min(field.width,field.height):0);
+    candidates.push({x,y,score});
+  }
+  let fallback=null;
+  for(const point of candidates.sort((a,b)=>b.score-a.score)){
+    const stencil={mask,left:Math.round(point.x*field.width*limits.scale-mask.w/2),top:Math.round(point.y*field.height*limits.scale-mask.h/2)};
+    const hits=[];
+    for(const other of placed){
+      const pixels=overlapStats(stencil,other.stencil);
+      if(pixels>Math.min(mask.area,other.stencil.mask.area)*limits.percent/100 ||
+         pixels+other.hidden>other.stencil.mask.area*.8)break;
+      hits.push(pixels);
+    }
+    if(hits.length===placed.length){
+      // Summing pair intersections is conservative when three sprites share pixels.
+      const result={x:point.x,y:point.y,stencil};
+      if(cluster && !hits.some(Boolean)){fallback ||= result;continue}
+      hits.forEach((n,i)=>placed[i].hidden+=n);
+      return result;
+    }
+  }
+  return fallback;
+}
+function startWebSearch(){
+  const el=id=>document.getElementById(id),board=el('board'),field=el('field'),msg=el('msg'),targetsBox=el('targets');
+  const images=new Map();
+  let data,run=0,active=null,reveal=false;
+  const found=new Set();
+  function image(path){
+    if(!images.has(path)){
+      const pending=new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(Error('画像を読み込めません。ページを再読み込みしてください。'));im.src=path});
+      images.set(path,pending);pending.catch(()=>images.delete(path));
+    }
+    return images.get(path);
+  }
+  function targetList(){
+    targetsBox.replaceChildren();
+    for(const item of active?.answers||[]){
+      const box=document.createElement('div'),img=document.createElement('img');
+      box.className='target'+(found.has(item)?' found':'');img.src=item.pose.path;
+      box.append(img,document.createTextNode(item.pose.charName+(found.has(item)?' ✓':'')));targetsBox.append(box);
+    }
+  }
+  function paint(){
+    const {bg,items,answers}=active,c=board.getContext('2d');
+    c.drawImage(bg,0,0,board.width,board.height);
+    for(const item of items){
+      c.save();c.translate(item.x*board.width,item.y*board.height);c.rotate(item.angle);c.scale(item.flip?-1:1,1);
+      c.drawImage(item.im,-item.w/2,-item.h/2,item.w,item.h);c.restore();
+    }
+    for(const item of answers.filter(i=>reveal||found.has(i))){
+      c.save();c.translate(item.x*board.width,item.y*board.height);c.rotate(item.angle);
+      c.strokeStyle='#d9183d';c.lineWidth=Math.max(2,board.width*.004);c.beginPath();
+      c.ellipse(0,0,item.w*.58,item.h*.58,0,0,Math.PI*2);c.stroke();c.restore();
+    }
+  }
+  async function game(){
+    if(!data)return;
+    const token=++run,f=data.fields.find(x=>x.id===field.value)||data.fields[0],r=data.rules;
+    active=null;found.clear();reveal=false;targetList();board.getContext('2d').clearRect(0,0,board.width,board.height);
+    msg.textContent='問題を作っています…';
+    try{
+      const bg=await image(f.path);
+      const dims={width:bg.naturalWidth,height:bg.naturalHeight};
+      const pool=data.characters.flatMap(c=>c.poses.map(p=>({...p,charId:c.id,charName:c.name})));
+      const strips=fieldStrips(f.areas),priority=f.areas.filter(a=>a.type==='priority');
+      const limits={percent:r.overlap,style:r.style,scale:1024/Math.max(dims.width,dims.height)};
+      for(let attempt=0;attempt<4;attempt++){
+        const plan=planSearch(pool,r.count,r.targets,r.dup,Math.random);
+        if(plan.length!==r.count||plan.filter(x=>x.target).length!==r.targets)continue;
+        const placed=[],items=[],answers=[];
+        for(const slot of plan){
+          if(token!==run)return;
+          const p=slot.entry,im=await image(p.path);
+          const w=Math.min(dims.width,dims.height)*r.size/100*(1+(Math.random()*2-1)*r.variation)*(r.charScale?p.characterScale:1)*(r.poseScale?p.poseScale:1);
+          const angle=r.rotate&&p.rotate?(Math.random()-.5)*.45:0,flip=r.flip&&p.flip&&Math.random()<.5;
+          const h=w*im.height/im.width,half=rotatedHalfSize(w,h/w,angle,dims);
+          const cells=placementCells(strips,half);if(!cells.length)break;
+          const mask=makeMask(im,w,angle,flip,limits.scale);if(!mask.area)break;
+          const point=chooseVacancy(cells,half,dims,placed,priority,Math.random,mask,limits);if(!point)break;
+          const item={pose:p,im,w,h,angle,flip,x:point.x,y:point.y,stencil:point.stencil};
+          placed.push({...point,half,hidden:0});items.push(item);if(slot.target)answers.push(item);
+          if(items.length%8===0)await new Promise(ok=>setTimeout(ok,0));
+        }
+        if(token!==run)return;
+        if(items.length!==r.count)continue;
+        active={bg,items,answers,scale:limits.scale};board.width=dims.width;board.height=dims.height;
+        paint();targetList();msg.textContent='見本と同じポーズをそれぞれ1体ずつ探してね！';return;
+      }
+      throw Error('指定条件で配置できませんでした。「新しい問題」で再挑戦できます。');
+    }catch(error){if(token===run)msg.textContent=error.message;}
+  }
+  board.onclick=e=>{
+    if(!active||reveal)return;
+    const rect=board.getBoundingClientRect(),sx=Math.floor((e.clientX-rect.left)*board.width/rect.width*active.scale),
+      sy=Math.floor((e.clientY-rect.top)*board.height/rect.height*active.scale);
+    const hit=[...active.items].reverse().find(item=>{
+      const st=item.stencil,x=sx-st.left;return st.mask.rows[sy-st.top]?.some(([a,b])=>x>=a&&x<b);
+    });
+    if(!active.answers.includes(hit)){msg.textContent='ちがう場所みたい。もう一度探してみよう！';return}
+    found.add(hit);targetList();paint();msg.textContent=found.size===active.answers.length?'クリア！すべて見つけました。':found.size+' / '+active.answers.length+' 見つけたよ';
+  };
+  el('new').onclick=game;field.onchange=game;el('answer').onclick=()=>{if(active){reveal=!reveal;paint()}};
+  return fetch('data/public.json').then(response=>{if(!response.ok)throw Error();return response.json()}).then(async d=>{
+    data=d;for(const f of d.fields)field.add(new Option(f.name,f.id));field.hidden=d.fields.length===1;await game();
+  }).catch(()=>{msg.textContent='公開データを読み込めません。ページを再読み込みしてください。'});
+}
+startWebSearch();</script></html>
