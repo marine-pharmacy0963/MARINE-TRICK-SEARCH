@@ -1,18 +1,18 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#087ea4"><title>MARINE SEARCH｜マスター</title><style>
-:root{--sea:#087ea4;--deep:#12394b;--foam:#effaff;--line:#c9e7f0;--coral:#ee745d}*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4fafc;color:var(--deep)}button,input,select,textarea{font:inherit}button,.btn{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 12px;color:inherit;cursor:pointer;min-height:40px}button.primary{background:var(--sea);color:white;border-color:var(--sea)}button.danger{color:#a53030;border-color:#edc3c3}.top{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid var(--line);padding:10px max(12px,calc((100vw - 1200px)/2));display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top strong{margin-right:auto;font-size:18px}.status{font-size:12px;color:#567}.wrap{max-width:1200px;margin:auto;padding:16px}.tabs{display:flex;gap:6px;overflow:auto;margin:0 0 12px;padding-bottom:4px}.tab{white-space:nowrap}.tab.on{background:var(--sea);color:white}.view{display:none}.view.on{display:block}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px #17546b0a}h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 4px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.muted{font-size:12px;color:#617b87}.card{border:1px solid var(--line);border-radius:15px;margin:9px 0;background:#fff;overflow:hidden}.cardhead{display:flex;gap:9px;align-items:center;padding:9px}.cardhead img{width:58px;height:50px;object-fit:contain;background:var(--foam);border-radius:9px}.cardhead .meta{min-width:0;flex:1}.cardbody{border-top:1px solid var(--line);padding:12px}.pose{display:grid;grid-template-columns:54px minmax(100px,1fr) auto;gap:8px;align-items:center;border:1px solid #e1eef2;border-radius:12px;padding:7px;margin:7px 0}.pose img{width:54px;height:48px;object-fit:contain}.hidden{display:none!important}.check{display:inline-flex;align-items:center;gap:5px;font-size:13px}.preview{width:100%;max-height:75vh;object-fit:contain;background:#eaf6f7;border:1px solid var(--line);touch-action:pan-x pan-y}.fieldcard{display:grid;grid-template-columns:100px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin:7px 0}.fieldcard img{width:100px;height:65px;object-fit:cover;border-radius:8px}.log{padding:10px;border-radius:10px;background:#f5fbfd;white-space:pre-wrap;font-size:13px}.stickyactions{position:sticky;bottom:0;background:#ffffffef;border-top:1px solid var(--line);padding:8px;z-index:3}.sortHandle{cursor:grab;touch-action:pan-y}.targetrow{display:flex;gap:8px;align-items:center;padding:7px;border-bottom:1px solid #e9f2f5}.targetrow img{width:42px;height:42px;object-fit:contain}.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#12394b;color:white;padding:10px 16px;border-radius:20px;z-index:30;display:none}.modal{position:fixed;inset:0;background:#062b3bb5;z-index:40;display:none;place-items:center;padding:12px}.modal.on{display:grid}.modalbox{background:white;border-radius:18px;padding:14px;width:min(920px,100%);max-height:95vh;overflow:auto}#areaCanvas{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#eaf6f7;touch-action:none;border:0}@media(max-width:650px){.wrap{padding:10px}.cardbody{padding:9px}.fieldcard{grid-template-columns:74px 1fr}.fieldcard img{width:74px}.fieldcard .actions{grid-column:1/-1}.cardhead .actions button{padding:6px}.top strong{width:100%}}
+:root{--sea:#087ea4;--deep:#12394b;--foam:#effaff;--line:#c9e7f0;--coral:#ee745d}*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4fafc;color:var(--deep)}button,input,select,textarea{font:inherit}button,.btn{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 12px;color:inherit;cursor:pointer;min-height:40px}button.primary{background:var(--sea);color:white;border-color:var(--sea)}button.danger{color:#a53030;border-color:#edc3c3}.top{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid var(--line);padding:10px max(12px,calc((100vw - 1200px)/2));display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top strong{margin-right:auto;font-size:18px}.status{font-size:12px;color:#567}.wrap{max-width:1200px;margin:auto;padding:16px}.tabs{display:flex;gap:6px;overflow:auto;margin:0 0 12px;padding-bottom:4px}.tab{white-space:nowrap}.tab.on{background:var(--sea);color:white}.view{display:none}.view.on{display:block}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px #17546b0a}h2{font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 4px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.muted{font-size:12px;color:#617b87}.card{border:1px solid var(--line);border-radius:15px;margin:9px 0;background:#fff;overflow:hidden}.cardhead{display:flex;gap:9px;align-items:center;padding:9px}.cardhead img{width:58px;height:50px;object-fit:contain;background:var(--foam);border-radius:9px}.cardhead .meta{min-width:0;flex:1}.cardbody{border-top:1px solid var(--line);padding:12px}.pose{display:grid;grid-template-columns:54px minmax(100px,1fr) auto;gap:8px;align-items:center;border:1px solid #e1eef2;border-radius:12px;padding:7px;margin:7px 0}.pose img{width:54px;height:48px;object-fit:contain}.hidden{display:none!important}.check{display:inline-flex;align-items:center;gap:5px;font-size:13px}.preview{width:100%;max-height:75vh;object-fit:contain;background:#eaf6f7;border:1px solid var(--line);touch-action:pan-x pan-y}.fieldcard{display:grid;grid-template-columns:100px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin:7px 0}.fieldcard img{width:100px;height:65px;object-fit:cover;border-radius:8px}.log{padding:10px;border-radius:10px;background:#f5fbfd;white-space:pre-wrap;font-size:13px}.stickyactions{position:sticky;bottom:0;background:#ffffffef;border-top:1px solid var(--line);padding:8px;z-index:3}.sortHandle{cursor:grab;touch-action:pan-y}.targetrow{display:flex;gap:8px;align-items:center;padding:7px;border-bottom:1px solid #e9f2f5}.targetrow img{width:42px;height:42px;object-fit:contain}.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#12394b;color:white;padding:10px 16px;border-radius:20px;z-index:30;display:none}.modal{position:fixed;inset:0;background:#062b3bb5;z-index:40;display:none;place-items:center;padding:12px}.modal.on{display:grid}.modalbox{background:white;border-radius:18px;padding:14px;width:min(920px,100%);max-height:95vh;overflow:auto}#areaCanvas{display:block;margin:8px auto;user-select:none;-webkit-user-select:none;width:100%;height:auto;max-height:none;object-fit:contain;background:#eaf6f7;touch-action:none;border:0}@media(max-width:650px){.wrap{padding:10px}.cardbody{padding:9px}.fieldcard{grid-template-columns:74px 1fr}.fieldcard img{width:74px}.fieldcard .actions{grid-column:1/-1}.cardhead .actions button{padding:6px}.top strong{width:100%}}
 </style></head><body><header class="top"><strong>🌊 MARINE SEARCH マスター</strong><span id="saveState" class="status">起動中</span><button onclick="save()">保存</button><button onclick="backupAll()">全バックアップ</button></header><main class="wrap"><nav class="tabs" id="tabs"></nav>
 <section class="view on" id="dash"><div class="panel"><h2>ダッシュボード</h2><div id="stats" class="grid"></div><p class="muted">素材はこのブラウザのIndexedDBに保存されます。定期的にバックアップをダウンロードしてください。</p></div><div class="panel"><h2>運用メモ</h2><p>管理画面はPCまたはSafari/ChromeでHTTPS配信して使ってください。iPhoneの「ファイル」からHTMLを直接開く方法では、ブラウザ保存やZIP出力が制限される場合があります。</p></div></section>
 <section class="view" id="characters"><div class="panel"><h2>共通 MARINE ASSETS マスター</h2><p class="muted">共通マスターで使用先を「SEARCH」にしたキャラクター・ポーズ・背景を読み込みます。接続は同じブラウザ・同じHTTPSサイトで両方のマスターを開いてください。別の端末からは共通マスターの公開assets ZIPまたは全バックアップZIPを読み込めます。</p><div class="row"><label>使用先ゲーム <select id="commonGame"><option value="SEARCH">SEARCH</option></select></label><button class="primary" onclick="syncFromAssetsMaster()">共通マスターから同期</button><label class="btn">共通assets ZIPを読み込む<input type="file" accept=".zip,application/zip" hidden onchange="importCommonAssetsZip(this.files[0],this)"></label></div><div id="assetSyncStatus" class="log">未接続。共通マスターからの同期、または公開・バックアップZIPの読み込みができます。</div></div><div class="panel"><div class="row"><h2 style="margin-right:auto">キャラクター・ポーズ</h2><button class="primary" onclick="newChar()">＋ キャラクター追加</button><button onclick="allCards(true)">すべて展開</button><button onclick="allCards(false)">すべて折りたたむ</button></div><div class="grid"><div class="field"><label>検索</label><input id="charSearch" placeholder="名前・タグ・グループ" oninput="renderChars()"></div><div class="field"><label>一時表示順</label><select id="sortChar" onchange="renderChars()"><option value="manual">手動設定順</option><option value="name">名前順</option><option value="new">登録順（新しい順）</option><option value="old">登録順（古い順）</option><option value="poses">ポーズ数順</option></select></div><label class="check"><input id="persistUI" type="checkbox" checked onchange="saveUISetting()"> 操作状態を復元</label></div><div id="charList"></div></div></section>
 <section class="view" id="fields"><div class="panel"><div class="row"><h2 style="margin-right:auto">背景フィールド</h2><label class="btn">背景を追加<input type="file" accept="image/*" hidden onchange="addFields(this.files)"></label></div><div id="fieldList"></div></div></section>
-<section class="view" id="generator"><div class="panel"><h2>問題生成</h2><div class="grid"><div class="field"><label>問題名</label><input id="pName" value="マリンサーチ"></div><div class="field"><label>背景</label><select id="pField"></select></div><div class="field"><label>配置数</label><input id="pCount" type="number" value="25" min="1" max="300"></div><div class="field"><label>共通サイズ（背景短辺比 %）</label><input id="pSize" type="number" value="8" min="0.5" max="80" step="0.5"></div><div class="field"><label>サイズ変動</label><select id="pVar"><option value="0.2">±20%</option><option value="0">なし</option><option value="0.1">±10%</option><option value="0.3">±30%</option><option value="0.5">±50%</option></select></div><div class="field"><label>重複ルール</label><select id="pDup"><option value="pose">ポーズ違いのみ重複可</option><option value="char">キャラクター重複禁止</option><option value="free">重複自由</option></select></div><div class="field"><label>探索対象数</label><input id="tCount" type="number" value="3" min="1" max="20"></div><div class="field"><label>乱数シード（空欄で自動）</label><input id="pSeed" placeholder="自動発行"></div><label class="check"><input id="charSizeOn" type="checkbox">キャラ基本サイズを適用</label><label class="check"><input id="poseSizeOn" type="checkbox">ポーズサイズを適用</label><label class="check"><input id="allowRotate" type="checkbox">回転を許可</label><label class="check"><input id="allowFlip" type="checkbox">左右反転を許可</label></div><div class="row" style="margin-top:10px"><button class="primary" onclick="generatePuzzle()">問題を生成</button><button onclick="newSeed()">シードを変える</button><button onclick="savePuzzle()">問題を保存</button><button onclick="exportPrint()">問題・解答を印刷</button></div><p class="muted">配置位置は背景の0〜1相対座標で保存します。重なりは少し許容するランダム配置で、透過ピクセル単位の累積可視率保証は未実装です。</p><div id="genMsg" class="log">背景と使用可能な画像を登録してください。</div></div><div class="panel"><h2>配置の微調整</h2><div class="grid"><div class="field"><label>編集するキャラクター</label><select id="instancePick" onchange="selectInstance(this.value)"></select></div><div class="field"><label>位置 X（%）</label><input id="fineX" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>位置 Y（%）</label><input id="fineY" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>幅（背景短辺比 %）</label><input id="fineSize" type="number" step="0.1" min="0.1" max="100" oninput="applyFineEdit()"></div><div class="field"><label>角度</label><input id="fineAngle" type="number" step="1" min="-180" max="180" oninput="applyFineEdit()"></div></div><div class="row"><button onclick="nudgeSelected(-0.2,0)">← 0.2%</button><button onclick="nudgeSelected(0.2,0)">0.2% →</button><button onclick="nudgeSelected(0,-0.2)">↑ 0.2%</button><button onclick="nudgeSelected(0,0.2)">0.2% ↓</button></div></div><div class="panel"><div class="row"><h2 style="margin-right:auto">プレビュー</h2><button id="editToggle" onclick="toggleEditMode()">配置を手動編集：OFF</button></div><p class="muted">編集ON時はキャラクターをドラッグして位置を調整できます。移動した個体は固定扱いで保存されます。</p><canvas id="board" class="preview"></canvas></div><div class="panel"><h2>探索対象</h2><div id="targetList" class="grid"></div></div></section>
+<section class="view" id="generator"><div class="panel"><h2>問題生成</h2><div class="grid"><div class="field"><label>問題名</label><input id="pName" value="マリンサーチ"></div><div class="field"><label>背景</label><select id="pField"></select></div><div class="field"><label>配置数</label><input id="pCount" type="number" value="25" min="1" max="300"></div><div class="field"><label>共通サイズ（背景短辺比 %）</label><input id="pSize" type="number" value="8" min="0.5" max="80" step="0.5"></div><div class="field"><label>サイズ変動</label><select id="pVar"><option value="0.2">±20%</option><option value="0">なし</option><option value="0.1">±10%</option><option value="0.3">±30%</option><option value="0.5">±50%</option></select></div><div class="field"><label>重複ルール</label><select id="pDup"><option value="pose">ポーズ違いのみ重複可</option><option value="char">キャラクター重複禁止</option><option value="free">重複自由</option></select></div><div class="field"><label for="overlapNumber">重なり許容率（%）</label><input id="overlapRange" aria-label="重なり許容率" type="range" min="0" max="100" value="15" oninput="overlapNumber.value=this.value" onchange="changeOverlap()"><input id="overlapNumber" type="number" min="0" max="100" value="15" onchange="changeOverlap()"></div><div class="field"><label for="overlapStyle">配置の好み</label><select id="overlapStyle" onchange="changeOverlap()"><option value="spread">空きを優先</option><option value="mixed">重なりも作る</option></select></div><div class="field"><label>探索対象数</label><input id="tCount" type="number" value="3" min="1" max="20"></div><div class="field"><label>乱数シード（空欄で自動）</label><input id="pSeed" placeholder="自動発行"></div><label class="check"><input id="charSizeOn" type="checkbox">キャラ基本サイズを適用</label><label class="check"><input id="poseSizeOn" type="checkbox">ポーズサイズを適用</label><label class="check"><input id="allowRotate" type="checkbox">回転を許可</label><label class="check"><input id="allowFlip" type="checkbox">左右反転を許可</label></div><div class="row" style="margin-top:10px"><button class="primary" onclick="generatePuzzle()">問題を生成</button><button onclick="newSeed()">シードを変える</button><button onclick="savePuzzle()">問題を保存</button><button onclick="exportPrint()">印刷用PDF（問題・解答）</button></div><p class="muted">配置位置は背景の0〜1相対座標で保存します。許容率は2体のうち小さい方の描画面積を基準にします。0%では判定用の透過マスクが重なる候補を除きます。複数のキャラで隠れる面積は合計でも各キャラの80%以内に制限します。</p><div id="genMsg" class="log">背景と使用可能な画像を登録してください。</div></div><div class="panel"><h2>配置の微調整</h2><div class="grid"><div class="field"><label>編集するキャラクター</label><select id="instancePick" onchange="selectInstance(this.value)"></select></div><div class="field"><label>位置 X（%）</label><input id="fineX" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>位置 Y（%）</label><input id="fineY" type="number" step="0.1" min="0" max="100" oninput="applyFineEdit()"></div><div class="field"><label>幅（背景短辺比 %）</label><input id="fineSize" type="number" step="0.1" min="0.1" max="100" oninput="applyFineEdit()"></div><div class="field"><label>角度</label><input id="fineAngle" type="number" step="1" min="-180" max="180" oninput="applyFineEdit()"></div></div><div class="row"><button onclick="nudgeSelected(-0.2,0)">← 0.2%</button><button onclick="nudgeSelected(0.2,0)">0.2% →</button><button onclick="nudgeSelected(0,-0.2)">↑ 0.2%</button><button onclick="nudgeSelected(0,0.2)">0.2% ↓</button></div></div><div class="panel"><div class="row"><h2 style="margin-right:auto">プレビュー</h2><button id="editToggle" onclick="toggleEditMode()">配置を手動編集：OFF</button></div><p class="muted">編集ON時はキャラクターをドラッグして位置を調整できます。移動した個体は固定扱いで保存されます。</p><canvas id="board" class="preview"></canvas></div><div class="panel"><h2>探索対象</h2><div id="targetList" class="grid"></div></div></section>
 <section class="view" id="saved"><div class="panel"><div class="row"><h2 style="margin-right:auto">保存済み問題</h2></div><div id="puzzleList"></div></div></section>
 <section class="view" id="export"><div class="panel"><h2>Web公開・画像圧縮</h2><p>公開ZIPには公開設定が有効な背景とキャラクターだけを含めます。登録時の原画像は保持し、出力用のWebPは別途作ります。</p><div class="row"><button class="primary" onclick="exportPublic()">GitHub Pages用ZIPを作成</button><label class="check"><input id="webpQuality" type="number" min="40" max="100" value="90" style="width:70px"> WebP画質</label></div><div id="exportMsg" class="log"></div></div></section>
 <section class="view" id="data"><div class="panel"><h2>バックアップ・復元</h2><p>バックアップは原画像を含むZIPです。復元は検証後に読み込みます。追加インポートはIDが重複したデータを読み飛ばします。</p><div class="row"><button onclick="backupAll()">全データをZIP保存</button><button onclick="backupJSON()">設定JSONのみ</button><label class="btn">バックアップを復元<input type="file" accept=".zip,application/zip" hidden onchange="restoreZip(this.files[0])"></label><button class="danger" onclick="clearAll()">全データを削除</button></div><div id="dataMsg" class="log"></div></div></section>
 <section class="view" id="help"><div class="panel"><h2>操作・公開手順</h2><div id="helpText"></div></div></section>
-</main><div id="toast" class="toast"></div><div id="areaModal" class="modal"><div class="modalbox"><div class="row"><h2 style="margin-right:auto">配置エリア設定</h2><button onclick="closeAreaEditor()">閉じる</button></div><p class="muted">使用したい範囲をドラッグで囲みます。何か所でも追加でき、緑の範囲をつなげて使えます。自動配置は赤い禁止範囲を避け、キャラ画像全体が収まる空き場所を優先します。黄色は少し多めに配置したい場所に使います。</p><div class="row"><label>追加するエリア <select id="areaType"><option value="allow">使用エリア（複数可）</option><option value="avoid">配置禁止</option><option value="priority">配置優先</option></select></label><button class="danger" onclick="clearAreas()">全エリアを消去</button></div><canvas id="areaCanvas"></canvas><div id="areaList"></div></div></div>
+</main><div id="toast" class="toast"></div><div id="areaModal" class="modal"><div class="modalbox"><div class="row"><h2 style="margin-right:auto">配置エリア設定</h2><button onclick="closeAreaEditor()">閉じる</button></div><p class="muted">使用したい範囲をドラッグで囲みます。何か所でも追加できます。枠を直すときは下の一覧で「編集」を選び、白い丸をドラッグします。角で縦横、辺の中央で片方向、枠の内側で位置を調整できます。自動配置は赤い禁止範囲を避け、キャラ画像全体が収まる空き場所を優先します。黄色は少し多めに配置したい場所に使います。</p><div class="row"><label>操作 <select id="areaMode"><option value="add">新しい枠を描く</option><option value="edit">既存の枠を編集</option></select></label><label>追加するエリア <select id="areaType"><option value="allow">使用エリア（複数可）</option><option value="avoid">配置禁止</option><option value="priority">配置優先</option></select></label><button class="danger" onclick="clearAreas()">全エリアを消去</button></div><svg id="areaCanvas" xmlns="http://www.w3.org/2000/svg" aria-label="背景と配置エリア"><image id="areaArt" x="0" y="0"></image><g id="areaOverlay" pointer-events="none"></g></svg><div id="areaList"></div></div></div>
 <script>
 const DB='marineSearchMaster_v1',STORE='records',ID=()=>crypto.randomUUID?crypto.randomUUID():('id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));let db,state={characters:[],fields:[],puzzles:[],settings:{restoreUI:true,open:{}}},lastPuzzle=null,blobs=new Map();const tabs=[['dash','ダッシュボード'],['characters','キャラクター管理'],['fields','背景フィールド'],['generator','問題生成・編集'],['saved','保存済み問題'],['export','Web公開・圧縮'],['data','バックアップ・復元'],['help','操作説明']];
-function openDB(){return new Promise((ok,no)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbGet(){return new Promise((ok,no)=>{let q=db.transaction(STORE).objectStore(STORE).get('state');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbPut(v){return new Promise((ok,no)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,'state');tx.oncomplete=()=>ok();tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)})}async function init(){db=await openDB();let s=await dbGet();if(s){state={...state,...s};if(state.settings.restoreUI===false)state.settings.open={};for(const c of state.characters||[])for(const p of c.poses||[])if(p.blob instanceof Blob)p.url=URL.createObjectURL(p.blob);for(const f of state.fields||[])if(f.blob instanceof Blob)f.url=URL.createObjectURL(f.blob)}tabs.forEach(([id,n],i)=>{let b=document.createElement('button');b.className='tab'+(!i?' on':'');b.textContent=n;b.onclick=()=>showTab(id,b);document.querySelector('#tabs').append(b)});document.querySelector('#helpText').innerHTML='<ol><li>キャラクター管理で共通 MARINE ASSETS マスターからSEARCH素材を同期するか、共通assets ZIPを読み込みます。同期素材は問題生成側へ画像スナップショットを取り込み、再同期で更新します。</li><li>背景フィールドに背景画像を追加します。</li><li>問題生成で背景・数・サイズ・重複ルールを指定して生成し、対象と配置を確認して保存します。</li><li>公開ZIPを解凍してGitHub Pagesのリポジトリに配置し、コミット・プッシュします。</li><li>変更時はZIPを解凍し、同じassets/dataファイルを更新してください。過去に公開したが現在不要なassetsは利用状況を確認して手動削除してください。</li></ol><p>公開ページの位置情報・JavaScriptパスワードはアクセス制限にはなりません。秘密情報は公開データに含めないでください。</p>';document.querySelector('#persistUI').checked=state.settings.restoreUI!==false;renderAll();document.querySelector('#saveState').textContent='保存済み'}function showTab(id,b){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function openDB(){return new Promise((ok,no)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbGet(){return new Promise((ok,no)=>{let q=db.transaction(STORE).objectStore(STORE).get('state');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}function dbPut(v){return new Promise((ok,no)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,'state');tx.oncomplete=()=>ok();tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)})}async function init(){db=await openDB();let s=await dbGet();if(s){state={...state,...s};if(state.settings.restoreUI===false)state.settings.open={};for(const c of state.characters||[])for(const p of c.poses||[])if(p.blob instanceof Blob)p.url=URL.createObjectURL(p.blob);for(const f of state.fields||[])if(f.blob instanceof Blob)f.url=URL.createObjectURL(f.blob)}overlapNumber.value=overlapRange.value=state.settings.overlap?.percent??15;overlapStyle.value=state.settings.overlap?.style||'spread';tabs.forEach(([id,n],i)=>{let b=document.createElement('button');b.className='tab'+(!i?' on':'');b.textContent=n;b.onclick=()=>showTab(id,b);document.querySelector('#tabs').append(b)});document.querySelector('#helpText').innerHTML='<ol><li>キャラクター管理で共通 MARINE ASSETS マスターからSEARCH素材を同期するか、共通assets ZIPを読み込みます。同期素材は問題生成側へ画像スナップショットを取り込み、再同期で更新します。</li><li>背景フィールドに背景画像を追加します。</li><li>問題生成で背景・数・サイズ・重複ルールを指定して生成し、対象と配置を確認して保存します。</li><li>公開ZIPを解凍してGitHub Pagesのリポジトリに配置し、コミット・プッシュします。</li><li>変更時はZIPを解凍し、同じassets/dataファイルを更新してください。過去に公開したが現在不要なassetsは利用状況を確認して手動削除してください。</li></ol><p>公開ページの位置情報・JavaScriptパスワードはアクセス制限にはなりません。秘密情報は公開データに含めないでください。</p>';document.querySelector('#persistUI').checked=state.settings.restoreUI!==false;renderAll();document.querySelector('#saveState').textContent='保存済み'}function showTab(id,b){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 async function save(){try{let disk=structuredClone(state);for(const c of disk.characters||[])for(const p of c.poses||[])delete p.url;for(const f of disk.fields||[])delete f.url;await dbPut(disk);document.querySelector('#saveState').textContent='保存済み';toast('保存しました')}catch(e){document.querySelector('#saveState').textContent='保存失敗';alert('保存できませんでした。空き容量を確認して、ZIPバックアップを実行してください。')}}function touch(){document.querySelector('#saveState').textContent='未保存';save()}function toast(s){let t=document.querySelector('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function saveUISetting(){state.settings.restoreUI=persistUI.checked;touch()}function allCards(v){state.characters.forEach(c=>state.settings.open[c.id]=v);renderChars();touch()}
 function dataURL(blob){return new Promise((ok,no)=>{let r=new FileReader;r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(blob)})}function loadImage(src){return new Promise((ok,no)=>{let im=new Image;im.onload=()=>ok(im);im.onerror=()=>no(Error('画像を読み込めません'));im.src=src})}async function addAsset(file,kind){let blob=file,src=await dataURL(blob);let im=await loadImage(src);return{id:ID(),name:file.name,kind,type:file.type||'image/png',blob,width:im.width,height:im.height,size:file.size,createdAt:Date.now()}}
 function newChar(){let c={id:ID(),name:'新しいキャラクター',en:'',tags:'',group:'',enabled:true,searchable:true,allowFlip:false,allowRotate:false,weight:1,maxCount:3,size:1,poses:[],createdAt:Date.now(),updatedAt:Date.now(),order:state.characters.length};state.characters.push(c);state.settings.open[c.id]=true;renderChars();touch();document.querySelector(`[data-id="${c.id}"] .name`).focus()}
@@ -90,9 +90,55 @@ function placementCells(strips, half) {
   if (!cells.length) cuts.forEach(x=>add(x,x)); // An exact fit can have only one centre.
   return cells;
 }
-function chooseVacancy(cells, half, field, placed, priority, rnd) {
+// Masks share a 1024-pixel analysis grid on the field's long side.
+// Runs contain only pixels with visible alpha, after flip, scale and rotation.
+function makeMask(image,size,rotation,flip,scale) {
+  const width=size*scale,height=width*image.height/image.width;
+  const cos=Math.abs(Math.cos(rotation)),sin=Math.abs(Math.sin(rotation));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.ceil(cos*width+sin*height)+2);
+  canvas.height=Math.max(1,Math.ceil(sin*width+cos*height)+2);
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rotation);ctx.scale(flip?-1:1,1);
+  ctx.drawImage(image,-width/2,-height/2,width,height);
+  const w=canvas.width,h=canvas.height,pixels=ctx.getImageData(0,0,w,h).data,rows=[];
+  let area=0;
+  for(let y=0;y<h;y++){
+    const runs=[];
+    for(let x=0;x<w;){
+      if(pixels[(y*w+x)*4+3]<12){x++;continue}
+      const start=x++;
+      while(x<w&&pixels[(y*w+x)*4+3]>=12)x++;
+      runs.push([start,x]);area+=x-start;
+    }
+    rows.push(runs);
+  }
+  canvas.width=canvas.height=1;return {w,h,rows,area};
+}
+function overlapStats(a,b){
+  let count=0;
+  if(a.left+a.mask.w<=b.left||b.left+b.mask.w<=a.left)return 0;
+  const end=Math.min(a.top+a.mask.h,b.top+b.mask.h);
+  for(let y=Math.max(a.top,b.top);y<end;y++){
+    const rowA=a.mask.rows[y-a.top],rowB=b.mask.rows[y-b.top];
+    let i=0,j=0;
+    while(i<rowA.length&&j<rowB.length){
+      const [a0,a1]=rowA[i],[b0,b1]=rowB[j];
+      count+=Math.max(0,Math.min(a.left+a1,b.left+b1)-Math.max(a.left+a0,b.left+b0));
+      if(a.left+a1<=b.left+b1)i++;else j++;
+    }
+  }
+  return count;
+}
+function changeOverlap(){
+  const value=Math.min(100,Math.max(0,Math.round(Number(overlapNumber.value)||0)));
+  overlapNumber.value=value;overlapRange.value=value;
+  state.settings.overlap={percent:value,style:overlapStyle.value};touch();
+}
+function chooseVacancy(cells, half, field, placed, priority, rnd, mask, limits) {
   const total=cells.reduce((sum,c)=>sum+c.weight,0);
-  let best=null, bestScore=-Infinity;
+  const candidates=[];
+  const cluster=limits.style==='mixed'&&limits.percent>0&&placed.length&&rnd()<.65;
   for (let attempt=0;attempt<72;attempt++) {
     let ticket=rnd()*total, cell=cells[cells.length-1];
     for (const candidate of cells) { ticket-=candidate.weight; if(ticket<=0){cell=candidate;break;} }
@@ -105,17 +151,162 @@ function chooseVacancy(cells, half, field, placed, priority, rnd) {
       clearance=Math.min(clearance,gap);
     }
     const preferred=priority.some(a=>x>=a.x && x<=a.x+a.w && y>=a.y && y<=a.y+a.h);
-    const score=(placed.length?clearance:0)+(preferred ? .06*Math.min(field.width,field.height):0);
-    if(score>bestScore){best={x,y};bestScore=score;}
+    const score=(placed.length?(cluster?-Math.abs(clearance+Math.min(half.w*field.width,half.h*field.height)*limits.percent/100):clearance):0)+(preferred ? .06*Math.min(field.width,field.height):0);
+    candidates.push({x,y,score});
   }
-  return best;
+  let fallback=null;
+  for(const point of candidates.sort((a,b)=>b.score-a.score)){
+    const stencil={mask,left:Math.round(point.x*field.width*limits.scale-mask.w/2),top:Math.round(point.y*field.height*limits.scale-mask.h/2)};
+    const hits=[];
+    for(const other of placed){
+      const pixels=overlapStats(stencil,other.stencil);
+      if(pixels>Math.min(mask.area,other.stencil.mask.area)*limits.percent/100 ||
+         pixels+other.hidden>other.stencil.mask.area*.8)break;
+      hits.push(pixels);
+    }
+    if(hits.length===placed.length){
+      // Summing pair intersections is conservative when three sprites share pixels.
+      const result={x:point.x,y:point.y,stencil};
+      if(cluster && !hits.some(Boolean)){fallback ||= result;continue}
+      hits.forEach((n,i)=>placed[i].hidden+=n);
+      return result;
+    }
+  }
+  return fallback;
 }
-const areaCanvas=document.getElementById('areaCanvas'),areaModal=document.getElementById('areaModal'),areaType=document.getElementById('areaType'),areaList=document.getElementById('areaList');let areaFieldId='',areaImage=null,areaStart=null,areaDraft=null;async function openAreaEditor(id){areaFieldId=id;let f=state.fields.find(x=>x.id===id);if(!f.areas)f.areas=[];areaImage=await loadImage(f.url);areaCanvas.width=f.width;areaCanvas.height=f.height;areaCanvas.style.width='min(100%, '+(65*f.width/f.height)+'vh)';areaCanvas.style.marginInline='auto';areaModal.classList.add('on');drawAreas();renderAreaList()}function closeAreaEditor(){renderFields();areaModal.classList.remove('on');areaStart=null;areaDraft=null}function drawAreas(){let c=areaCanvas.getContext('2d');c.clearRect(0,0,areaCanvas.width,areaCanvas.height);c.drawImage(areaImage,0,0,areaCanvas.width,areaCanvas.height);let f=state.fields.find(x=>x.id===areaFieldId);for(const a of f.areas){c.fillStyle=a.type==='allow'?'#16a76555':a.type==='avoid'?'#e2434355':'#ffc32f66';c.strokeStyle=a.type==='allow'?'#078b4c':a.type==='avoid'?'#bf2020':'#d49100';c.lineWidth=Math.max(3,Math.min(areaCanvas.width,areaCanvas.height)*.004);c.fillRect(a.x*areaCanvas.width,a.y*areaCanvas.height,a.w*areaCanvas.width,a.h*areaCanvas.height);c.strokeRect(a.x*areaCanvas.width,a.y*areaCanvas.height,a.w*areaCanvas.width,a.h*areaCanvas.height)}if(areaDraft){c.fillStyle='#168ad555';c.strokeStyle='#087ea4';c.lineWidth=4;c.fillRect(areaDraft.x*areaCanvas.width,areaDraft.y*areaCanvas.height,areaDraft.w*areaCanvas.width,areaDraft.h*areaCanvas.height);c.strokeRect(areaDraft.x*areaCanvas.width,areaDraft.y*areaCanvas.height,areaDraft.w*areaCanvas.width,areaDraft.h*areaCanvas.height)}}function areaPoint(e){let r=areaCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}areaCanvas.addEventListener('pointerdown',e=>{areaStart=areaPoint(e);areaCanvas.setPointerCapture(e.pointerId);e.preventDefault()});areaCanvas.addEventListener('pointermove',e=>{if(!areaStart)return;let p=areaPoint(e),x=Math.min(p.x,areaStart.x),y=Math.min(p.y,areaStart.y);areaDraft={x,y,w:Math.abs(p.x-areaStart.x),h:Math.abs(p.y-areaStart.y)};drawAreas()});areaCanvas.addEventListener('pointerup',e=>{if(!areaStart)return;let p=areaPoint(e),x=Math.min(p.x,areaStart.x),y=Math.min(p.y,areaStart.y),w=Math.abs(p.x-areaStart.x),h=Math.abs(p.y-areaStart.y);areaStart=null;areaDraft=null;if(w<.01||h<.01){drawAreas();return}let f=state.fields.find(x=>x.id===areaFieldId);f.areas.push({id:ID(),type:areaType.value,x,y,w,h});drawAreas();renderAreaList();touch()});areaCanvas.addEventListener('pointercancel',()=>{areaStart=null;areaDraft=null;drawAreas()});function renderAreaList(){let f=state.fields.find(x=>x.id===areaFieldId);areaList.innerHTML=f.areas.map((a,i)=>`<div class="row"><span>${a.type==='allow'?'🟩 配置可能':a.type==='avoid'?'🟥 配置禁止':'🟨 配置優先'} ${Math.round(a.w*100)}×${Math.round(a.h*100)}%</span><button onclick="removeArea('${a.id}')">削除</button></div>`).join('')||'<p class="muted">まだエリアがありません。エリア未指定の場合は背景全体を使います。</p>'}function removeArea(id){let f=state.fields.find(x=>x.id===areaFieldId);f.areas=f.areas.filter(a=>a.id!==id);drawAreas();renderAreaList();touch()}function clearAreas(){if(confirm('この背景の配置エリアをすべて消しますか？')){state.fields.find(x=>x.id===areaFieldId).areas=[];drawAreas();renderAreaList();touch()}}
+const areaCanvas=document.getElementById('areaCanvas');
+const areaModal=document.getElementById('areaModal');
+const areaType=document.getElementById('areaType');
+const areaList=document.getElementById('areaList');
+const areaMode=document.getElementById('areaMode');
+const areaArt=document.getElementById('areaArt');
+const areaOverlay=document.getElementById('areaOverlay');
+let areaFieldId='', selectedArea='', gesture=null, areaTicket=0;
+let areaWidth=1, areaHeight=1;
+const areaField=()=>state.fields.find(f=>f.id===areaFieldId);
+const clampArea=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
+async function openAreaEditor(id){
+  const ticket=++areaTicket, field=state.fields.find(f=>f.id===id);
+  try {
+    const image=await loadImage(field.url);
+    if(ticket!==areaTicket)return;
+    areaFieldId=id; field.areas ||= []; gesture=null; selectedArea='';
+    areaWidth=image.naturalWidth; areaHeight=image.naturalHeight;
+    areaCanvas.setAttribute('viewBox',[0,0,areaWidth,areaHeight].join(' '));
+    areaCanvas.style.aspectRatio=areaWidth+' / '+areaHeight;
+    areaCanvas.style.width='min(100%, '+(65*areaWidth/areaHeight)+'vh)';
+    areaArt.setAttribute('width',areaWidth); areaArt.setAttribute('height',areaHeight);
+    areaArt.setAttribute('href',field.url);
+    areaMode.value='add';areaModal.classList.add('on');renderAreaList();drawAreas();
+  }catch(error){alert('背景を開けませんでした。画像を確認してください。')}
+}
+function closeAreaEditor(){++areaTicket;gesture=null;areaModal.classList.remove('on');renderFields()}
+function areaPoint(e){
+  const point=areaCanvas.createSVGPoint();
+  point.x=e.clientX;point.y=e.clientY;
+  const local=point.matrixTransform(areaCanvas.getScreenCTM().inverse());
+  return {x:clampArea(local.x/areaWidth),y:clampArea(local.y/areaHeight)};
+}
+const areaGrips=[['nw',0,0],['n',.5,0],['ne',1,0],['e',1,.5],['se',1,1],['s',.5,1],['sw',0,1],['w',0,.5]];
+function gripPositions(a){
+  return areaGrips.map(([key,u,v])=>({key,x:(a.x+u*a.w)*areaWidth,y:(a.y+v*a.h)*areaHeight}));
+}
+function svgScale(){return Math.max(.00001,Math.hypot(areaCanvas.getScreenCTM().a,areaCanvas.getScreenCTM().b))}
+function drawAreas(){
+  if(!areaField()||!areaModal.classList.contains('on'))return;
+  const items=areaField().areas.map(a=>gesture?.id===a.id?gesture.draft:a);
+  if(gesture?.action==='add')items.push(gesture.draft);
+  const colors={allow:'#15864b',avoid:'#c53737',priority:'#bc850b'};
+  let markup='';
+  for(const a of items){
+    const color=colors[a.type]||colors.allow;
+    markup+='<rect x="'+(a.x*areaWidth)+'" y="'+(a.y*areaHeight)+'" width="'+(a.w*areaWidth)+'" height="'+(a.h*areaHeight)+'" fill="'+color+'" fill-opacity=".23" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  }
+  const active=items.find(a=>a.id===selectedArea);
+  if(active&&areaMode.value==='edit'){
+    for(const g of gripPositions(active)){
+      markup+='<circle cx="'+g.x+'" cy="'+g.y+'" r="'+(5/svgScale())+'" fill="white" stroke="#075c84" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+    }
+  }
+  areaOverlay.innerHTML=markup;
+}
+function setAreaMode(mode){
+  gesture=null;areaMode.value=mode;
+  if(mode==='edit'&&!selectedArea)selectedArea=areaField()?.areas.at(-1)?.id||'';
+  drawAreas();renderAreaList();
+}
+areaMode.onchange=()=>setAreaMode(areaMode.value);
+function areaHit(p,e){
+  const list=areaField().areas,active=list.find(a=>a.id===selectedArea);
+  if(active){
+    const handles=gripPositions(active).map(g=>({...g,d:Math.hypot(g.x-p.x*areaWidth,g.y-p.y*areaHeight)*svgScale()})).sort((a,b)=>a.d-b.d);
+    if(handles[0].d<=(e.pointerType==='mouse'?9:17))return {area:active,action:handles[0].key};
+  }
+  const inside=a=>p.x>=a.x&&p.y>=a.y&&p.x<=a.x+a.w&&p.y<=a.y+a.h;
+  const area=active&&inside(active)?active:[...list].reverse().find(inside);
+  return area?{area,action:'move'}:null;
+}
+function dragArea(start,base,point,action){
+  const dx=point.x-start.x,dy=point.y-start.y;
+  if(action==='add')return {...base,x:Math.min(start.x,point.x),y:Math.min(start.y,point.y),w:Math.abs(dx),h:Math.abs(dy)};
+  if(action==='move')return {...base,x:clampArea(base.x+dx,0,1-base.w),y:clampArea(base.y+dy,0,1-base.h)};
+  let l=base.x,t=base.y,r=l+base.w,b=t+base.h;
+  const minW=Math.min(base.w,.01),minH=Math.min(base.h,.01);
+  if(action.includes('w'))l=clampArea(l+dx,0,r-minW);
+  if(action.includes('e'))r=clampArea(r+dx,l+minW,1);
+  if(action.includes('n'))t=clampArea(t+dy,0,b-minH);
+  if(action.includes('s'))b=clampArea(b+dy,t+minH,1);
+  return {...base,x:l,y:t,w:r-l,h:b-t};
+}
+areaCanvas.addEventListener('pointerdown',e=>{
+  if(gesture||e.button!==0)return;
+  const start=areaPoint(e),hit=areaMode.value==='edit'?areaHit(start,e):{action:'add',area:{type:areaType.value,x:start.x,y:start.y,w:0,h:0}};
+  if(!hit)return;
+  selectedArea=hit.area.id||'';
+  gesture={pointer:e.pointerId,start,base:{...hit.area},action:hit.action,id:hit.area.id,draft:{...hit.area}};
+  areaCanvas.setPointerCapture(e.pointerId);e.preventDefault();drawAreas();
+});
+function updateAreaDrag(e){
+  if(gesture?.pointer!==e.pointerId)return false;
+  gesture.draft=dragArea(gesture.start,gesture.base,areaPoint(e),gesture.action);return true;
+}
+areaCanvas.addEventListener('pointermove',e=>{if(updateAreaDrag(e))drawAreas()});
+areaCanvas.addEventListener('pointerup',e=>{
+  if(!updateAreaDrag(e))return;
+  const {draft,action,id}=gesture;gesture=null;
+  if(action==='add'){
+    if(draft.w>=.01&&draft.h>=.01){draft.id=ID();areaField().areas.push(draft);selectedArea=draft.id;touch()}
+  }else{
+    const area=areaField().areas.find(a=>a.id===id);
+    if(area){Object.assign(area,draft);touch()}
+  }
+  drawAreas();renderAreaList();
+});
+function cancelAreaDrag(e){if(gesture?.pointer===e.pointerId){gesture=null;drawAreas()}}
+areaCanvas.addEventListener('pointercancel',cancelAreaDrag);
+areaCanvas.addEventListener('lostpointercapture',cancelAreaDrag);
+window.addEventListener('resize',drawAreas);
+function renderAreaList(){
+  areaList.replaceChildren();
+  for(const [i,a] of areaField().areas.entries()){
+    const row=document.createElement('div');row.className='row';
+    const edit=document.createElement('button'),del=document.createElement('button');
+    const name={allow:'使用',avoid:'禁止',priority:'優先'}[a.type];
+    edit.textContent=(i+1)+' · '+name+'エリアを編集（'+Math.round(a.w*100)+' × '+Math.round(a.h*100)+'%）';
+    if(selectedArea===a.id&&areaMode.value==='edit')edit.className='primary';
+    edit.onclick=()=>{selectedArea=a.id;setAreaMode('edit')};
+    del.textContent='削除';del.onclick=()=>removeArea(a.id);
+    row.append(edit,del);areaList.append(row);
+  }
+  if(!areaField().areas.length)areaList.textContent='エリア未指定の場合は背景全体を使います。';
+}
+function removeArea(id){let f=state.fields.find(x=>x.id===areaFieldId);f.areas=f.areas.filter(a=>a.id!==id);drawAreas();renderAreaList();touch()}function clearAreas(){if(confirm('この背景の配置エリアをすべて消しますか？')){state.fields.find(x=>x.id===areaFieldId).areas=[];drawAreas();renderAreaList();touch()}}
 function spawnWeight(c,p){let a=Number(c.weight),b=Number(p.weight);return(Number.isFinite(a)?Math.max(0,a):1)*(Number.isFinite(b)?Math.max(0,b):1)}function seeded(seed){let a=0;for(let i=0;i<seed.length;i++)a=(Math.imul(a,31)+seed.charCodeAt(i))>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 async function generatePuzzle(){let field=state.fields.find(f=>f.id===pField.value),pool=state.characters.filter(c=>c.enabled&&c.poses.some(p=>p.enabled));if(!field||!pool.length){genMsg.textContent='背景と有効なポーズ画像が必要です。';return}let count=Math.max(1,Math.min(300,+pCount.value||25)),seed=pSeed.value||ID(),rnd=seeded(seed),mode=pDup.value,chosen=[],caps={},poseCaps={};while(chosen.length<count){let candidates=pool.flatMap(c=>c.poses.filter(p=>p.enabled&&spawnWeight(c,p)>0&&(!c.maxCount||(caps[c.id]||0)<c.maxCount)&&(!p.maxCount||(poseCaps[p.id]||0)<p.maxCount)&&(!chosen.some(x=>x.p.id===p.id)||mode==='free')&&(mode!=='char'||!chosen.some(x=>x.c.id===c.id))) .map(p=>({c,p})));if(!candidates.length)break;let total=candidates.reduce((n,x)=>n+spawnWeight(x.c,x.p),0),pick=rnd()*total,choice=candidates[0];for(const candidate of candidates){pick-=spawnWeight(candidate.c,candidate.p);if(pick<0){choice=candidate;break}}let {c,p}=choice;chosen.push({c,p});caps[c.id]=(caps[c.id]||0)+1;poseCaps[p.id]=(poseCaps[p.id]||0)+1}if(chosen.length<count){genMsg.textContent=`素材・重複条件により ${chosen.length}/${count} 体だけ配置可能です。条件は自動変更していません。`;if(!confirm(`希望${count}体に対し${chosen.length}体のみ生成できます。生成しますか？`))return}
 let W=field.width,H=field.height,short=Math.min(W,H),base=short*(+pSize.value||8)/100,variation=+pVar.value||0;
 const strips=fieldStrips(field.areas||[]), priority=(field.areas||[]).filter(a=>a.type==='priority');
-const placed=[], instances=[];
+const placed=[], instances=[], images=new Map();
+const limits={percent:Number(overlapNumber.value),style:overlapStyle.value,scale:1024/Math.max(W,H)};
 for (const {c,p} of chosen) {
   const size=base*(1+(rnd()*2-1)*variation)*(charSizeOn.checked?c.size:1)*(poseSizeOn.checked?(p.scale||1):1);
   const rotation=allowRotate.checked && c.allowRotate && p.allowRotate!==false ? (rnd()-.5)*.45 : 0;
@@ -125,11 +316,17 @@ for (const {c,p} of chosen) {
   const half=rotatedHalfSize(size,aspect,rotation,field);
   const cells=placementCells(strips,half);
   if(!cells.length){genMsg.textContent=c.name+'（'+p.name+'）が指定エリアに収まりません。共通サイズを小さくするか、使用エリアを広げてください。';return;}
-  const point=chooseVacancy(cells,half,field,placed,priority,rnd);
-  placed.push({...point,half});
+  let im=images.get(p.url);
+  try{if(!im){im=await loadImage(p.url);images.set(p.url,im)}}catch(error){genMsg.textContent=p.name+' の画像を読み込めません。';return}
+  const mask=makeMask(im,size,rotation,flip,limits.scale);
+  if(!mask.area){genMsg.textContent=p.name+' の描画部分が小さすぎます。サイズまたは素材を確認してください。';return;}
+  const result=chooseVacancy(cells,half,field,placed,priority,rnd,mask,limits);
+  if(!result){genMsg.textContent=placed.length+'/'+chosen.length+' 体の段階で配置候補が尽きました。サイズ・数を減らすか、許容率や使用エリアを広げて再生成してください。';return;}
+  const point={x:result.x,y:result.y};
+  placed.push({...point,half,stencil:result.stencil,hidden:0});
   instances.push({id:ID(),charId:c.id,poseId:p.id,src:p.url,...point,size,aspect,rotation,flip,layer:instances.length,locked:false,name:c.name,poseName:p.name});
 }
-let eligibleTargets=instances.map((x,i)=>({x,i})).filter(({x})=>{let c=state.characters.find(c=>c.id===x.charId),p=c?.poses.find(p=>p.id===x.poseId);return c?.searchable!==false&&p?.searchable!==false}),desiredTargets=Math.max(1,+tCount.value||3);if(!eligibleTargets.length){genMsg.textContent='探索対象にできる素材がありません。共通マスターの「探索対象可」を確認してください。';return}let targetN=Math.min(desiredTargets,eligibleTargets.length);if(targetN<desiredTargets&&!confirm(`探索対象にできる素材は${targetN}体です（希望 ${desiredTargets}体）。この数で生成しますか？`))return;let indices=eligibleTargets.map(z=>z.i).sort(()=>rnd()-.5).slice(0,targetN);lastPuzzle={id:ID(),name:pName.value||'マリンサーチ',fieldId:field.id,fieldName:field.name,background:field.url,width:W,height:H,seed,settings:{count,size:base,dup:mode},instances,targets:indices.map(i=>instances[i].id),createdAt:Date.now(),updatedAt:Date.now()};await drawPuzzle(lastPuzzle,false);renderTargets();genMsg.textContent=`生成完了：${instances.length}体 / 探索対象 ${indices.length}体 / シード ${seed}${targetN<desiredTargets?' / 探索対象不足':''}`}
+let eligibleTargets=instances.map((x,i)=>({x,i})).filter(({x})=>{let c=state.characters.find(c=>c.id===x.charId),p=c?.poses.find(p=>p.id===x.poseId);return c?.searchable!==false&&p?.searchable!==false}),desiredTargets=Math.max(1,+tCount.value||3);if(!eligibleTargets.length){genMsg.textContent='探索対象にできる素材がありません。共通マスターの「探索対象可」を確認してください。';return}let targetN=Math.min(desiredTargets,eligibleTargets.length);if(targetN<desiredTargets&&!confirm(`探索対象にできる素材は${targetN}体です（希望 ${desiredTargets}体）。この数で生成しますか？`))return;let indices=eligibleTargets.map(z=>z.i).sort(()=>rnd()-.5).slice(0,targetN);lastPuzzle={id:ID(),name:pName.value||'マリンサーチ',fieldId:field.id,fieldName:field.name,background:field.url,width:W,height:H,seed,settings:{count,size:base,dup:mode,overlapPercent:limits.percent,overlapStyle:limits.style},instances,targets:indices.map(i=>instances[i].id),createdAt:Date.now(),updatedAt:Date.now()};await drawPuzzle(lastPuzzle,false);renderTargets();genMsg.textContent=`生成完了：${instances.length}体 / 探索対象 ${indices.length}体 / シード ${seed}${targetN<desiredTargets?' / 探索対象不足':''}`}
 async function drawPuzzle(p,answer){let c=board,ctx=c.getContext('2d');c.width=p.width;c.height=p.height;let bg=await loadImage(p.background);ctx.drawImage(bg,0,0,c.width,c.height);for(const x of [...p.instances].sort((a,b)=>a.layer-b.layer)){let im=await loadImage(x.src),w=x.size,h=w*im.height/im.width;ctx.save();ctx.translate(x.x*c.width,x.y*c.height);ctx.rotate(x.rotation||0);ctx.scale(x.flip?-1:1,1);ctx.drawImage(im,-w/2,-h/2,w,h);if(answer&&p.targets.includes(x.id)){ctx.strokeStyle='#e60026';ctx.lineWidth=Math.max(c.width*.005,5);ctx.beginPath();ctx.ellipse(0,0,w*.58,h*.58,0,0,Math.PI*2);ctx.stroke()}ctx.restore()}}
 let editMode=false,dragging=null,selectedInstanceId='';function toggleEditMode(){editMode=!editMode;editToggle.textContent='配置を手動編集：'+(editMode?'ON':'OFF');board.style.touchAction=editMode?'none':'pan-x pan-y'}function boardPoint(e){let r=board.getBoundingClientRect();return{x:(e.clientX-r.left)*board.width/r.width,y:(e.clientY-r.top)*board.height/r.height}}function zoneViolationCount(){let f=state.fields.find(f=>f.id===lastPuzzle?.fieldId);if(!f||!lastPuzzle)return 0;const strips=fieldStrips(f.areas||[]);return lastPuzzle.instances.filter(x=>{
 const pose=state.characters.find(c=>c.id===x.charId)?.poses.find(p=>p.id===x.poseId);
@@ -138,12 +335,133 @@ return !safeRows(strips,x.x,half.w,half.h).some(([lo,hi])=>x.y>=lo-1e-10 && x.y<
 }).length}function warnZoneViolation(){let n=zoneViolationCount();if(n)genMsg.textContent=`配置エリア外または禁止エリア内のキャラクターが${n}体あります。手動移動後に位置を確認してください。`}function syncFineControls(){if(!lastPuzzle)return;instancePick.innerHTML=lastPuzzle.instances.map(x=>`<option value="${x.id}">${esc(x.name)}：${esc(x.poseName)}</option>`).join('');instancePick.value=selectedInstanceId;let x=lastPuzzle.instances.find(x=>x.id===selectedInstanceId);if(!x)return;let short=Math.min(lastPuzzle.width,lastPuzzle.height);fineX.value=(x.x*100).toFixed(1);fineY.value=(x.y*100).toFixed(1);fineSize.value=(x.size/short*100).toFixed(1);fineAngle.value=(x.rotation*180/Math.PI).toFixed(0)}function selectInstance(id){selectedInstanceId=id;syncFineControls()}function applyFineEdit(){let x=lastPuzzle?.instances.find(x=>x.id===selectedInstanceId);if(!x)return;x.x=Math.max(0,Math.min(1,(+fineX.value||0)/100));x.y=Math.max(0,Math.min(1,(+fineY.value||0)/100));x.size=Math.max(1,Math.min(Math.min(lastPuzzle.width,lastPuzzle.height),(+fineSize.value||.1)/100*Math.min(lastPuzzle.width,lastPuzzle.height)));x.rotation=(+fineAngle.value||0)*Math.PI/180;x.locked=true;drawPuzzle(lastPuzzle,false);warnZoneViolation();touch()}function nudgeSelected(dx,dy){let x=lastPuzzle?.instances.find(x=>x.id===selectedInstanceId);if(!x)return;x.x=Math.max(0,Math.min(1,x.x+dx/100));x.y=Math.max(0,Math.min(1,x.y+dy/100));syncFineControls();drawPuzzle(lastPuzzle,false);warnZoneViolation();touch()}board.addEventListener('pointerdown',e=>{if(!editMode||!lastPuzzle)return;let q=boardPoint(e),hit=[...lastPuzzle.instances].reverse().find(x=>Math.hypot(q.x-x.x*board.width,q.y-x.y*board.height)<x.size*.6);if(hit){dragging=hit;selectedInstanceId=hit.id;syncFineControls();board.setPointerCapture(e.pointerId);e.preventDefault()}});board.addEventListener('pointermove',e=>{if(!dragging)return;let q=boardPoint(e);dragging.x=Math.max(0,Math.min(1,q.x/board.width));dragging.y=Math.max(0,Math.min(1,q.y/board.height));syncFineControls();drawPuzzle(lastPuzzle,false);warnZoneViolation()});board.addEventListener('pointerup',()=>{if(dragging){dragging.locked=true;dragging=null;touch()}});board.addEventListener('pointercancel',()=>dragging=null);
 function renderTargets(){targetList.innerHTML=(lastPuzzle?.targets||[]).map(id=>{let x=lastPuzzle.instances.find(i=>i.id===id);return `<div class="targetrow"><img src="${x.src}"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.poseName)}</div></div></div>`}).join('');if(lastPuzzle){selectedInstanceId=lastPuzzle.instances[0]?.id||'';syncFineControls()}}
 async function savePuzzle(){if(!lastPuzzle)return alert('先に問題を生成してください');let clone=JSON.parse(JSON.stringify(lastPuzzle));clone.assets={};for(const x of clone.instances){let c=state.characters.find(c=>c.id===x.charId),p=c?.poses.find(p=>p.id===x.poseId);if(p&&!clone.assets[p.id])clone.assets[p.id]=await dataURL(p.blob);delete x.src}state.puzzles.unshift(clone);renderPuzzles();touch();toast('問題を保存しました')}
-function renderPuzzles(){puzzleList.innerHTML=state.puzzles.map(p=>`<div class="fieldcard"><div>🧩</div><div><b>${esc(p.name)}</b><div class="muted">${p.instances.length}体 ・ ${new Date(p.createdAt).toLocaleDateString('ja-JP')} ・ ${esc(p.fieldName)}</div></div><div class="actions row"><button onclick="loadPuzzle('${p.id}')">開く</button><button onclick="printSaved('${p.id}')">印刷</button><button class="danger" onclick="deletePuzzle('${p.id}')">削除</button></div></div>`).join('')||'<p class="muted">保存済み問題はありません。</p>'}async function loadPuzzle(id){lastPuzzle=structuredClone(state.puzzles.find(p=>p.id===id));for(const x of lastPuzzle.instances)x.src=lastPuzzle.assets?.[x.poseId]||'';await drawPuzzle(lastPuzzle,false);renderTargets();genMsg.textContent='保存済み問題を読み込みました。';document.querySelectorAll('.tab')[3].click()}function deletePuzzle(id){if(confirm('保存済み問題を削除しますか？')){state.puzzles=state.puzzles.filter(p=>p.id!==id);renderPuzzles();touch()}}
+function renderPuzzles(){puzzleList.innerHTML=state.puzzles.map(p=>`<div class="fieldcard"><div>🧩</div><div><b>${esc(p.name)}</b><div class="muted">${p.instances.length}体 ・ ${new Date(p.createdAt).toLocaleDateString('ja-JP')} ・ ${esc(p.fieldName)}</div></div><div class="actions row"><button onclick="loadPuzzle('${p.id}')">開く</button><button onclick="printSaved('${p.id}')">印刷</button><button class="danger" onclick="deletePuzzle('${p.id}')">削除</button></div></div>`).join('')||'<p class="muted">保存済み問題はありません。</p>'}async function loadPuzzle(id){lastPuzzle=structuredClone(state.puzzles.find(p=>p.id===id));overlapNumber.value=overlapRange.value=lastPuzzle.settings?.overlapPercent??state.settings.overlap?.percent??15;overlapStyle.value=lastPuzzle.settings?.overlapStyle||state.settings.overlap?.style||"spread";for(const x of lastPuzzle.instances)x.src=lastPuzzle.assets?.[x.poseId]||'';await drawPuzzle(lastPuzzle,false);renderTargets();genMsg.textContent='保存済み問題を読み込みました。';document.querySelectorAll('.tab')[3].click()}function deletePuzzle(id){if(confirm('保存済み問題を削除しますか？')){state.puzzles=state.puzzles.filter(p=>p.id!==id);renderPuzzles();touch()}}
 function renderDash(){stats.innerHTML=[['キャラクター',state.characters.length],['ポーズ',state.characters.reduce((n,c)=>n+c.poses.length,0)],['背景',state.fields.length],['保存済み問題',state.puzzles.length],['原画像容量',fmt(state.characters.flatMap(c=>c.poses).concat(state.fields).reduce((n,x)=>n+x.size,0))]].map(([k,v])=>`<div class="panel"><b>${v}</b><div class="muted">${k}</div></div>`).join('')}
 function fmt(n){return n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(2)} MB`}
 function newSeed(){pSeed.value=ID();generatePuzzle()}
-async function exportPrint(){if(!lastPuzzle)return alert('先に問題を生成してください');let problem=board.toDataURL('image/png');await drawPuzzle(lastPuzzle,true);let answer=board.toDataURL('image/png');await drawPuzzle(lastPuzzle,false);let w=window.open('','_blank');if(!w)return alert('ポップアップを許可してください');w.document.write(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>${esc(lastPuzzle.name)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:sans-serif;margin:0}.sheet{page-break-after:always}img{width:100%;max-height:175mm;object-fit:contain}.targets{display:flex;gap:14px;flex-wrap:wrap}figure{margin:3px;text-align:center}figure img{width:55px;height:55px;object-fit:contain}</style><section class="sheet"><h1>MARINE SEARCH　${esc(lastPuzzle.name)}</h1><div class="targets">${lastPuzzle.targets.map(id=>{let x=lastPuzzle.instances.find(i=>i.id===id);return `<figure><img src="${x.src}"><figcaption>${esc(x.name)}<br>${esc(x.poseName)}</figcaption></figure>`}).join('')}</div><img src="${problem}"></section><section><h1>解答</h1><img src="${answer}"></section><script>onload=()=>setTimeout(()=>print(),300)<\/script></html>`);w.document.close()}
-async function printSaved(id){await loadPuzzle(id);exportPrint()}
+// The PDF has two explicit A4 pages. Browser headers and HTML pagination do
+// not enter the document. Both pages use the same scene and target strip.
+function printLayout(puzzle, count) {
+  const margin=4, gap=2, ratio=puzzle.width/puzzle.height;
+  let best;
+  for(const [width,height] of [[297,210],[210,297]]) {
+    const innerW=width-2*margin, innerH=height-2*margin;
+    for(const side of [false,true]) {
+      const columns=side?(count>10?2:1):Math.max(1,Math.min(count,Math.floor(innerW/26)));
+      const rows=Math.max(1,Math.ceil(count/columns));
+      const stripW=side?columns*27:innerW, stripH=side?innerH:12+rows*20;
+      const availableW=innerW-(side?stripW+gap:0), availableH=innerH-(side?0:stripH+gap);
+      const w=Math.min(availableW,availableH*ratio), h=w/ratio;
+      if(w<=0||h<=0||best&&best.area>=w*h)continue;
+      best={width,height,area:w*h,columns,rows,stripW,stripH,side,
+        x:margin+(side?stripW+gap:0)+(availableW-w)/2,
+        y:margin+(side?0:stripH+gap)+(availableH-h)/2,w,h,margin};
+    }
+  }
+  return best;
+}
+function drawPrintScene(ctx,puzzle,layout,background,images) {
+  const {x,y,w,h}=layout;
+  ctx.save();ctx.translate(x,y);ctx.scale(w/puzzle.width,h/puzzle.height);
+  ctx.beginPath();ctx.rect(0,0,puzzle.width,puzzle.height);ctx.clip();
+  ctx.drawImage(background,0,0,puzzle.width,puzzle.height);
+  for(const item of [...puzzle.instances].sort((a,b)=>a.layer-b.layer)) {
+    const im=images.get(item.src), height=item.size*im.height/im.width;
+    ctx.save();ctx.translate(item.x*puzzle.width,item.y*puzzle.height);
+    ctx.rotate(item.rotation||0);ctx.scale(item.flip?-1:1,1);
+    ctx.drawImage(im,-item.size/2,-height/2,item.size,height);ctx.restore();
+  }
+  ctx.restore();
+}
+function drawPrintMarks(ctx,puzzle,layout,targets,images) {
+  ctx.save();ctx.translate(layout.x,layout.y);
+  ctx.beginPath();ctx.rect(0,0,layout.w,layout.h);ctx.clip();
+  const scale=layout.w/puzzle.width;
+  for(const item of targets){
+    const im=images.get(item.src),w=item.size*scale,h=w*im.height/im.width;
+    ctx.save();ctx.translate(item.x*layout.w,item.y*layout.h);ctx.rotate(item.rotation||0);
+    ctx.strokeStyle='#df143a';ctx.lineWidth=.8;ctx.beginPath();
+    ctx.ellipse(0,0,w*.58,h*.58,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  }
+  ctx.restore();
+}
+function drawPrintTargets(ctx,layout,targets,images,answer,title) {
+  const {margin,stripW,stripH,side,columns,rows}=layout;
+  ctx.fillStyle='#102d38';ctx.font='bold 4.6px sans-serif';
+  ctx.fillText(answer?'解答':'問題',margin,margin+5);
+  ctx.font='3.6px sans-serif';ctx.fillText(title||'MARINE SEARCH',margin+(side?0:13),margin+(side?10:5),side?stripW:stripW-14);
+  const cellW=side?stripW/columns:Math.min(stripW/columns,34);
+  const cellH=Math.min(24,(stripH-12)/rows);
+  targets.forEach((item,i)=>{
+    const im=images.get(item.src),x=margin+(i%columns)*cellW,y=margin+12+Math.floor(i/columns)*cellH;
+    const scale=Math.min((cellW-7)/im.width,(cellH-5)/im.height);
+    ctx.fillStyle='#183b47';ctx.font='bold 3.3px sans-serif';ctx.fillText(String(i+1),x,y+4);
+    ctx.drawImage(im,x+6+(cellW-7-im.width*scale)/2,y+(cellH-5-im.height*scale)/2,im.width*scale,im.height*scale);
+    ctx.font="3.2px sans-serif";ctx.fillText(item.name||"",x,y+cellH-1,cellW-1);
+  });
+}
+function printCanvasJPEG(canvas){
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('印刷画像の作成に失敗しました')),'image/jpeg',.97));
+}
+function twinPagePDF(jpegs,canvasW,canvasH,layout){
+  const parts=[],offsets=[0],encoder=new TextEncoder();let bytes=0;
+  function append(part){if(typeof part==='string')part=encoder.encode(part);parts.push(part);bytes+=part.size??part.byteLength;}
+  function object(id,body){offsets[id]=bytes;append(id+' 0 obj\n');body();append('\nendobj\n');}
+  append('%PDF-1.4\n');
+  object(1,()=>append('<< /Type /Catalog /Pages 2 0 R >>'));
+  object(2,()=>append('<< /Type /Pages /Count 2 /Kids [3 0 R 6 0 R] >>'));
+  const pw=(layout.width*72/25.4).toFixed(4),ph=(layout.height*72/25.4).toFixed(4);
+  jpegs.forEach((jpg,i)=>{
+    const page=3+i*3;
+    object(page,()=>append('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Sheet '+(page+1)+' 0 R >> >> /Contents '+(page+2)+' 0 R >>'));
+    object(page+1,()=>{append('<< /Type /XObject /Subtype /Image /Width '+canvasW+' /Height '+canvasH+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.size+' >>\nstream\n');append(jpg);append('\nendstream');});
+    const commands='q '+pw+' 0 0 '+ph+' 0 0 cm /Sheet Do Q\n';
+    object(page+2,()=>append('<< /Length '+commands.length+' >>\nstream\n'+commands+'endstream'));
+  });
+  const xref=bytes;append('xref\n0 9\n0000000000 65535 f \n');
+  offsets.slice(1).forEach(off=>append(String(off).padStart(10,'0')+' 00000 n \n'));
+  append('trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function exportPrint(puzzle=lastPuzzle){
+  if(!puzzle)return alert('先に問題を生成してください');
+  const win=window.open('','_blank');
+  if(!win)return alert('印刷プレビューを開くため、ポップアップを許可してください');
+  win.document.body.textContent='問題と解答のPDFを作成中…';
+  try{
+    const items=puzzle.instances.map(item=>({...item,src:item.src||puzzle.assets?.[item.poseId]}));
+    const snapshot={...puzzle,instances:items};
+    const targets=puzzle.targets.map(id=>items.find(item=>item.id===id));
+    if(targets.some(item=>!item))throw Error('探索対象の配置データを確認してください');
+    let bg;
+    try{bg=await loadImage(puzzle.background)}catch(error){
+      const field=state.fields.find(f=>f.id===puzzle.fieldId);
+      if(!field||!puzzle.background?.startsWith('blob:')||!confirm('保存時の背景を読み込めません。現在登録されている同じフィールドの背景で印刷しますか？'))throw error;
+      bg=await loadImage(field.url);
+    }
+    const images=new Map();
+    for(const item of items)if(!images.has(item.src))images.set(item.src,await loadImage(item.src));
+    const layout=printLayout(puzzle,targets.length),canvas=document.createElement('canvas');
+    canvas.width=Math.round(layout.width*300/25.4);canvas.height=Math.round(layout.height*300/25.4);
+    const ctx=canvas.getContext('2d');
+    ctx.scale(canvas.width/layout.width,canvas.height/layout.height);
+    ctx.fillStyle='white';ctx.fillRect(0,0,layout.width,layout.height);
+    drawPrintScene(ctx,snapshot,layout,bg,images);
+    drawPrintTargets(ctx,layout,targets,images,false,puzzle.name);
+    const problem=await printCanvasJPEG(canvas);
+    ctx.fillStyle='white';ctx.fillRect(layout.margin,layout.margin,layout.stripW,layout.stripH);
+    drawPrintTargets(ctx,layout,targets,images,true,puzzle.name);
+    drawPrintMarks(ctx,snapshot,layout,targets,images);
+    const answer=await printCanvasJPEG(canvas);
+    const pdf=twinPagePDF([problem,answer],canvas.width,canvas.height,layout);
+    canvas.width=canvas.height=1;
+    if(win.closed)return;
+    const url=URL.createObjectURL(pdf);win.location.replace(url);
+    const timer=setInterval(()=>{if(win.closed){clearInterval(timer);URL.revokeObjectURL(url)}},2000);
+  }catch(error){if(!win.closed)win.document.body.textContent='印刷できませんでした。'+error.message;}
+}
+function printSaved(id){return exportPrint(state.puzzles.find(p=>p.id===id))}
+
 async function imageBlobWebp(blob,max=2048,quality=.9){let url=URL.createObjectURL(blob),im=await loadImage(url),s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let out=await new Promise(r=>cv.toBlob(r,'image/webp',quality));URL.revokeObjectURL(url);return out||blob}
 function zipStore(files){let parts=[],central=[],offset=0,te=new TextEncoder(),crcTable=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;crcTable[n]=c>>>0}function crc(b){let c=-1;for(const v of b)c=crcTable[(c^v)&255]^(c>>>8);return(c^-1)>>>0}function u16(x){return[x&255,x>>>8&255]}function u32(x){return[x&255,x>>>8&255,x>>>16&255,x>>>24&255]}for(const f of files){let nm=te.encode(f.name),b=f.bytes instanceof Uint8Array?f.bytes:new Uint8Array(f.bytes),cs=crc(b),h=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0),...u32(cs),...u32(b.length),...u32(b.length),...u16(nm.length),...u16(0),...nm]);parts.push(h,b);central.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0),...u32(cs),...u32(b.length),...u32(b.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nm]));offset+=h.length+b.length}let size=central.reduce((a,b)=>a+b.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(size),...u32(offset),...u16(0)]);return new Blob([...parts,...central,end],{type:'application/zip'})}
 function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}async function serialized(){let s=structuredClone(state);for(const c of s.characters)for(const p of c.poses){delete p.url;if(p.blob instanceof Blob)p.blob=await dataURL(p.blob)}for(const f of s.fields){delete f.url;if(f.blob instanceof Blob)f.blob=await dataURL(f.blob)}return s}
